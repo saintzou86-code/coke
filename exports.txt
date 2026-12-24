@@ -26,7 +26,7 @@ glColor3b 24
 glColor3bv 25
 glColor3d 26
 glColor3dv 27
-glColor3f 28
+glColor3f 28 intercept
 glColor3fv 29
 glColor3i 30
 glColor3iv 31

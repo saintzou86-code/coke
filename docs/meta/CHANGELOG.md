@@ -20,7 +20,8 @@ Release notes for the Coke proxy.
   hotkeys. Set `orbit_keys=1` in `coke-camera.ini` to restore it.
 - Host API v9 adds `set_text_hook`: a mod can replace the engine's text line by
   line. It needs a profile with a `[text]` block (Final Blitzkrieg Steam).
-- Added the `coke-zhcn` prototype, Simplified Chinese for the main menu.
+- Added the `coke-zhcn` prototype, Simplified Chinese for the main menu and the
+  briefings of the three Final Blitzkrieg base game campaigns.
 
 ## 0.1.2
 

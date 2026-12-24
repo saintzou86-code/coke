@@ -425,6 +425,7 @@ pub extern "system" fn glRasterPos2i(x: i32, y: i32) {
     if real == 0 {
         return;
     }
+    text::flush();
     let f: unsafe extern "system" fn(i32, i32) = unsafe { core::mem::transmute(real) };
     if on_main_framebuffer() {
         let (sx, sy) = scale_xy();
@@ -446,6 +447,7 @@ pub extern "system" fn glRasterPos3f(x: f32, y: f32, z: f32) {
     if real == 0 {
         return;
     }
+    text::flush();
     let f: unsafe extern "system" fn(f32, f32, f32) = unsafe { core::mem::transmute(real) };
     if on_main_framebuffer() {
         let (sx, sy) = scale_xy();
@@ -747,6 +749,19 @@ pub extern "system" fn glCallList(list: u32) {
     }
 }
 
+/// The engine resets the color after every bitmap text run.
+#[unsafe(no_mangle)]
+pub extern "system" fn glColor3f(red: f32, green: f32, blue: f32) {
+    require_forwarding();
+    let real = REAL_GL_COLOR_3F.load(Ordering::Relaxed);
+    if real == 0 {
+        return;
+    }
+    text::flush();
+    let f: unsafe extern "system" fn(f32, f32, f32) = unsafe { core::mem::transmute(real) };
+    unsafe { f(red, green, blue) };
+}
+
 #[unsafe(no_mangle)]
 pub extern "system" fn glBindTexture(target: u32, texture: u32) {
     require_forwarding();
@@ -774,6 +789,7 @@ pub extern "system" fn glBegin(mode: u32) {
     if real == 0 {
         return;
     }
+    text::flush();
     let f: unsafe extern "system" fn(u32) = unsafe { core::mem::transmute(real) };
     perf::begin_end();
     unsafe { f(mode) };

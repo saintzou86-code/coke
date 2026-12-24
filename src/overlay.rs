@@ -670,7 +670,7 @@ impl<F: FnOnce()> Drop for Restore<F> {
     }
 }
 
-unsafe fn save_server_attributes() -> Option<Restore<impl FnOnce()>> {
+pub(crate) unsafe fn save_server_attributes() -> Option<Restore<impl FnOnce()>> {
     if gl_integer(0x0bb0) >= gl_integer(0x0d35) {
         return None;
     }

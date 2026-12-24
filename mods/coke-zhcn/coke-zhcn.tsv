@@ -10,3 +10,691 @@ Join Network Game	加入网络游戏	center
 Options	选项	center
 Scenario Editor	剧本编辑器	center
 End	退出	center
+
+# 简报栏目
+Situation	态势
+Mission	任务
+Friendly Forces	友军
+Enemy Forces	敌军
+Plan	计划
+Notes	备注
+
+# 战役 Courage Conquers 第 1 关 Hell for Leather
+Briefing:  Hell for Leather	简报：全速突进	center
+1150 Hours, December 23, 1944	1944年12月23日 11时50分
+Combat Command Reserve (CCR) has been ordered to protect the open right flank of CCA as they move north along the highway towards Bastogne. In order to accomplish that mission, the town of Bigonville 2.5 miles east of the Bastogne highway, must be wrested from the Germans. Located in a gap between the 4th Armored and 26th Infantry Divisions, Bigonville has become a target for infiltration by German forces.	A战斗群（CCA）正沿公路北上，向巴斯托涅推进，其右翼暴露。预备战斗群（CCR）奉命掩护这一侧翼。为此，必须从德军手中夺取比贡维尔镇，该镇位于巴斯托涅公路以东2.5英里（约4公里）处。比贡维尔地处第4装甲师与第26步兵师的结合部，已成为德军渗透的目标。
+Early on the morning of the 23rd, CCR departed the highway near Martelange onto a small road leading northeast. Hours were spent navigating treacherously icy roads to approach Bigonville from the south. Just south of Bigonville, Team B began to receive enemy fire from the vicinity of the crossroads of Flatzbourhof. This German screen must be dislodged before the attack on Bigonville can begin.	23日清晨，预备战斗群在马特朗日附近驶离公路，转入一条通往东北方向的小路。路面结冰，十分险滑，部队花了数小时才从南面接近比贡维尔。B队行至比贡维尔以南不远处时，遭到弗拉茨堡霍夫十字路口一带的敌军射击。必须先逐出这股德军警戒部队，才能进攻比贡维尔。
+Primary Objective: Capture and hold the Flatzbourhof crossroads, labeled OBJ ABLE 3.	主要目标：夺取并守住弗拉茨堡霍夫十字路口（OBJ ABLE 3）。
+Primary Objective: Touch checkpoints to secure the area: CP 10, 12, 14, and 15.	主要目标：抵达10、12、14、15号检查点（CP），确保该地域安全。
+Secondary Objective: Destroy enemy forces.	次要目标：消灭敌军。
+Secondary Objective: Minimize your own casualties.	次要目标：尽量减少己方伤亡。
+Team B (B/37 and B/53) is the main force for this mission.	本次任务的主力是B队（B/37 与 B/53）。
+The attack is led by the B/37 recon platoon.	B/37 侦察排担任进攻先导。
+The rest of the force will arrive as reinforcements:	其余兵力将作为增援陆续抵达：
+    B/37 (Tank company)	    B/37（第37坦克营B连）
+    B/37 mortar platoon	    B/37 迫击炮排
+    B/53 (Armored infantry company)	    B/53（第53装甲步兵营B连）
+Fire support is provided by M7 self-propelled howitzers from the 94th Armored Field Artillery Battalion. One battery is available immediately, and another battery will become available in 10-15 minutes.	火力支援由第94装甲野战炮兵营的M7自行榴弹炮提供。一个炮兵连可立即开火，另一个连将在10至15分钟后就绪。
+Division G-2 reported that German forces in the area are Fallschirmjäger from 15th Parachute Regiment, 5th Parachute Division. Enemy armor are known to be operating in the area, including at least one captured Sherman tank.	师情报处（G-2）报告，该地域德军为第5伞兵师第15伞兵团的伞兵。已知有敌装甲车辆在此活动，其中至少有一辆被缴获的“谢尔曼”坦克。
+(1) Seize Objective Able 3.	（1）夺取目标 ABLE 3。
+(2) Reconnoiter Check Points (CP's) 10, 12, 14, and 15 to ensure there are no by-passed forces that can later attack the company's supply trucks.	（2）侦察10、12、14、15号检查点（CP），确保没有被绕过的残敌，以免其日后袭击连队的补给卡车。
+(3) Destroy as many of the enemy as possible and do not allow them to fall back to Bigonville.	（3）尽可能多地歼灭敌军，不让其退回比贡维尔。
+REMINDER: You will receive limited or no resupply of ammunition during this campaign. Strictly ration use of valuable resources, such as Sherman 75mm HE ammo, or you may find yourself very low on ammo in later missions. Note: Off-map artillery, such as the M7 Priest batteries, are the only exception to this rule; artillery fully resupplies between all missions. Feel free to use all of your artillery ammunition!	提醒：本战役中弹药补给有限，甚至没有补给。“谢尔曼”75毫米高爆弹等宝贵资源务必严格节约，否则在后续任务中弹药可能严重不足。注意：唯一的例外是M7“牧师”炮兵连等地图外炮兵，每次任务之间都会补满弹药，炮弹可以放心打光！
+You also will not receive ANY refits, repairs, or replacements during the campaign. ALL player forces are core forces, and if they are lost they are gone for the entire campaign.	此外，战役期间不会有任何休整、维修或兵员补充。玩家的所有部队都是核心部队，一旦损失，在整个战役中都无法恢复。
+MISSION / MAP DESIGN:	任务与地图设计：
+DESIGNER NOTES:	设计者说明：
+The time limit of this scenario is 1 hour, 10 minutes plus variable time.	本关时限为1小时10分钟，外加浮动时间。
+HISTORICAL RESULT:	历史结果：
+By 1230 Flatzbourhof had been captured, but the Germans in the woods fought well, killing or wounding no less than eight tank commanders with aimed small arms fire. By the time CCR had dealt with defenders fading into and out of the woods, it was too dark to advance on Bigonville.	至12时30分，弗拉茨堡霍夫已被攻占，但林中的德军打得很顽强，以轻武器瞄准射击，毙伤至少八名坦克车长。等预备战斗群肃清在林中时隐时现的守军时，天色已暗，无法再向比贡维尔推进。
+
+
+
+
+
+
+
+
+
+# >>> Courage Conquers
+# 00 Courage Conquers
+CAMPAIGN Briefing:  Courage Conquers	战役简报：勇者必胜	center
+ Through the shells and gunfire a relief column emerges from Assenois and speeds north for Bastogne, leaving a desperate melee of American and German soldiers behind them. At 1650, the column encounters a group of 101st Airborne soldiers from the 326th Airborne Engineer Battalion. Later that night, hundreds of vehicles and ambulances loaded with supplies, escorted by D/37, began flowing into Bastogne. The relief of Bastogne has begun.	 一支解围纵队冒着炮火和弹雨冲出阿瑟努瓦，向北直奔巴斯托涅，身后的美德两军士兵仍在殊死混战。16时50分，纵队遇到第101空降师第326空降工兵营的一群士兵。当天深夜，数百辆满载补给的车辆和救护车在 D/37（第37坦克营D连）护送下，开始源源驶入巴斯托涅。巴斯托涅之围开始解除。
+ With the failure of CCR to establish a solid corridor to Bastogne, the task falls to CCA and CCB the next day.	 预备战斗群（CCR）未能建立一条通往巴斯托涅的稳固走廊，次日，这一任务转交A战斗群（CCA）和B战斗群（CCB）。
+December 21, 1944	1944年12月21日
+Belgium, 35 km south of Bastogne	比利时，巴斯托涅以南35公里
+Combat Command Reserve, 4th Armored Division, III Corps	第3军第4装甲师预备战斗群（CCR）
+A week ago the Germans unleashed their surprise offensive through the Ardennes. The enemy made rapid and major advances in some sectors, and 101st Airborne Division positions around the town of Bastogne were quickly enveloped. Bastogne is now completely surrounded by German infantry and armor. Although the German advance has now been ground to a halt in most areas, Bastogne will soon find itself in a grim situation as supplies dwindle.	一周前，德军出其不意，在阿登发动攻势。敌军在部分地段进展神速、突入很深，第101空降师在巴斯托涅镇周围的阵地很快遭到合围。如今，巴斯托涅已被德军步兵和装甲部队团团包围。德军的攻势在大部分地段已被遏止，但随着补给日渐耗尽，巴斯托涅很快将陷入危境。
+Third Army, led by General George S. Patton, has been tasked with attacking northward to relieve the besieged defenders of Bastogne. 4th Armored Division will serve as the vanguard of 3rd Army in the attack along the Arlon-Bastogne highway directly to Bastogne.	乔治·巴顿将军指挥的第3集团军奉命向北进攻，为被围的巴斯托涅守军解围。第4装甲师将担任第3集团军的先锋，沿阿尔隆—巴斯托涅公路直取巴斯托涅。
+Drive north and secure a corridor to Bastogne by any means necessary. Merely making contact with the 101st is not enough: we must open a relatively safe corridor along a road that can support logistics for evacuating casualties and brining in supplies.	向北推进，不惜一切手段打通一条通往巴斯托涅的走廊，并确保其安全。仅与第101空降师取得联系还不够：我们必须沿一条能够承担后勤运输的道路，打开一条相对安全的走廊，以便后送伤员、运入补给。
+You will command the Combat Command Reserve (CCR) of the 4th Armored Division. Although not usually used as a combat force in doctrine, in 4th Armored Division CCR has been used as a fighting force many times.	你将指挥第4装甲师预备战斗群（CCR）。按照条令，预备战斗群通常不作为作战部队使用，但在第4装甲师，它已多次投入战斗。
+CCR is composed of the following units:	预备战斗群下辖以下部队：
+    37th Tank Battalion, (Commander: Lt. Col. Creighton W. Abrams)	    第37坦克营（营长：克赖顿·艾布拉姆斯中校）
+        Headquarters	        营部
+            x3 M4 Sherman Tank	            3辆M4“谢尔曼”坦克
+        Headquarters Company	        营部连
+            x1 Assault Gun Platoon (x2 105mm Sherman)	            1个突击炮排（2辆105毫米“谢尔曼”）
+            x1 Recon Platoon	            1个侦察排
+            x1 Mortar Platoon (x3 M21 halftrack)	            1个迫击炮排（3辆M21半履带车）
+        A Company	        A连
+            x9 M4 Sherman tank	            9辆M4“谢尔曼”坦克
+        B Company	        B连
+            x7 M4 Sherman tank	            7辆M4“谢尔曼”坦克
+        C Company	        C连
+        D Company	        D连
+            x13 M5 Stuart light tank	            13辆M5“斯图亚特”轻型坦克
+    53rd Armored Infantry Battalion (Commander: Lt. Col. George Jaques)	    第53装甲步兵营（营长：乔治·雅克中校）
+            x1 Assault Gun Platoon (x3 75mm M8 HMC)	            1个突击炮排（3辆75毫米M8自行榴弹炮）
+            x1 Machinegun Platoon	            1个机枪排
+            Company HQ	            连部
+            x3 Armored Rifle Platoon	            3个装甲步兵排
+    94th Armored Field Artillery Battalion	    第94装甲野战炮兵营
+    x1 Battery, 177th Field Artillery Battalion	    第177野战炮兵营的1个炮兵连
+    C Company, 704th Tank Destroyer Battalion	    第704坦克歼击营C连
+Both battalions are severely understrength from constant operations. 53rd Armored Infantry Battalion is only at about 70% of their prescribed manpower, and the towed anti-tank platoons in each company have been disbanded to give more riflemen to the rifle platoons. 37th Tank Battalion is missing so many tanks that each company has been effectively reduced to an overstrength tank platoon.	由于连续作战，两个营都严重缺编。第53装甲步兵营的兵力仅为编制数的70%左右，各连的牵引式反坦克炮排已经撤销，人员补入步兵排充当步枪手。第37坦克营损失的坦克太多，每个连实际上只相当于一个超编的坦克排。
+CCR typically operates in two-company teams, with like-named companies from each line battalion working together as an integrated team:	预备战斗群通常以两个连编成一队，由两个营中代号相同的连混合编组、协同作战：
+    Team A:	    A队：
+        A Company, 37th Tank Battalion	        第37坦克营A连
+        A Company, 53rd Armored Infantry Battalion	        第53装甲步兵营A连
+    Team B:	    B队：
+        B Company, 37th Tank Battalion	        第37坦克营B连
+        B Company, 53rd Armored Infantry Battalion	        第53装甲步兵营B连
+    Team C:	    C队：
+        C Company, 37th Tank Battalion	        第37坦克营C连
+        C Company, 53rd Armored Infantry Battalion	        第53装甲步兵营C连
+Fire support through this operation will be supplied by the battalion mortars, the self-propelled M7 Priest howitzers of 94th Armored Field Artillery Battalion, and occasionally 155mm Long Toms from the 177th Field Artillery Battalion.	此次作战的火力支援由各营迫击炮和第94装甲野战炮兵营的M7“牧师”自行榴弹炮提供，第177野战炮兵营的155毫米“长汤姆”重炮有时也会参加支援。
+German force dispositions further south of Bastogne are relatively unknown, but we know the divisional units located in the area:	巴斯托涅以南更远处的德军部署，我们所知不多，但已查明该地区有以下师级部队：
+26th Volksgrenadier Division	第26国民掷弹兵师
+5th Parachute Division	第5伞兵师
+15th Panzergrenadier Division	第15装甲掷弹兵师
+Panzer Lehr Division	装甲教导师
+4th Armored Division will assemble in the Léglise-Arlon area on December 21. On the morning of December 22, the division will move north up the Arlon-Bastogne highway. This hard-topped road directly connects 4th Armored Division's assembly area with Bastogne, is only a short distance to drive, and securing it would effectively bisect enemy defenses south of Bastogne.	第4装甲师将于12月21日在莱格利斯—阿尔隆地区集结，12月22日上午沿阿尔隆—巴斯托涅公路北上。这条硬面公路把本师集结地域与巴斯托涅直接相连，车程很短；控制了它，就等于把巴斯托涅以南的敌军防御一分为二。
+The road connection to Bastogne will need to be effectively secured from enemy interference so that logistics to Bastogne can be reconnected. The Germans have amply demonstrated their proficiency at infiltrating back into previously clear towns and villages, so we will need to stop at each town along the way and thoroughly secure it. Higher HQ does not care which particular series of roads we use to get to Bastogne, all that matters is that a corridor is opened as soon as possible.	必须切实控制通往巴斯托涅的道路，使其不受敌军袭扰，才能恢复对巴斯托涅的补给运输。德军已多次证明，他们善于重新渗入已被肃清的城镇和村庄。因此，我们必须在沿途每个城镇停下来，彻底肃清残敌。至于走哪几条路去巴斯托涅，上级并不在意，唯一要紧的是尽快打通走廊。
+Each town encountered will given the usual CCR Treatment: Tanks, Infantry, and Artillery. Use your combined arms superiority to blast the Germans into submission wherever they stop to defend.	沿途每个城镇，都按预备战斗群的老办法招待：坦克、步兵、炮兵一齐上。德军在哪里停下来防守，你就在哪里发挥诸兵种协同的优势，把他们轰到屈服为止。
+You will receive limited or no resupply of ammunition during this campaign. Strictly ration use of valuable resources, such as Sherman 75mm HE ammo, or you may find yourself very low on ammo in later missions. Note: Off-map artillery, such as the M7 Priest batteries, are the only exception to this rule; artillery fully resupplies between all missions. Feel free to use all of your artillery ammunition!	本战役中弹药补给有限，甚至没有补给。“谢尔曼”75毫米高爆弹等宝贵资源务必严格节约，否则在后续任务中弹药可能严重不足。注意：唯一的例外是M7“牧师”炮兵连等地图外炮兵，每次任务之间都会补满弹药，炮弹可以放心打光！
+# 02 Bigonville
+Briefing:  Bigonville	简报：比贡维尔之战	center
+0800 hours, December 24th, 1944	1944年12月24日 8时
+After the delays forced by determined German defenders south of Bigonville, CCR spent the night preparing for a morning assault on the town. At first light, CCA moved out to attack with Team A leading and Team B following. At 0800, the first shots have been fired and the assault has begun in earnest. CCR must clear out Bigonville before the push towards Bastogne can continue.	比贡维尔以南的德军顽强防守，迟滞了我军行动。预备战斗群（CCR）连夜准备，定于次日早晨进攻该镇。天刚亮，部队出动，A队在前，B队随后。8时，第一阵枪声响起，进攻正式打响。预备战斗群必须先肃清比贡维尔，才能继续向巴斯托涅推进。
+Primary Objective: Capture and hold Bigonville ground objectives, labeled OBJ DOG 1, and OBJ CHARLIE 4.	主要目标：夺取并守住比贡维尔的两处地域目标（OBJ DOG 1、OBJ CHARLIE 4）。
+Primary Objective: Touch checkpoints to secure the area: CP 33, 40, 42, and 44.	主要目标：抵达33、40、42、44号检查点（CP），确保该地域安全。
+Secondary Objective: Rescue POWs.	次要目标：营救战俘。
+Team A (A/37 and A/53) leads the advance, with Team B (B/37 and B/53) following as reinforcements.	A队（A/37 与 A/53）担任进攻先导，B队（B/37 与 B/53）作为增援随后跟进。
+    A/37 (Tank company)	    A/37（第37坦克营A连）
+    B/37 (Tank company) (Reinforcements)	    B/37（第37坦克营B连）（增援）
+    A/53 (Armored infantry company)	    A/53（第53装甲步兵营A连）
+    B/53 (Armored infantry company) (Reinforcements)	    B/53（第53装甲步兵营B连）（增援）
+    37th Bn mortar platoon (Reinforcements)	    第37坦克营迫击炮排（增援）
+    53rd Bn mortar platoon (Reinforcements)	    第53装甲步兵营迫击炮排（增援）
+    37th Bn HQ (Reinforcements)	    第37坦克营营部（增援）
+    53rd Bn HQ (Reinforcements)	    第53装甲步兵营营部（增援）
+Fire support is provided by M7 self-propelled howitzers from the 94th Armored Field Artillery Battalion. Two batteries are available immediately, and another battery will become available in 10-15 minutes. One battery of Long Tom heavy howitzers from the 177th Field Artillery Battalion will be available in 15-20 minutes.	火力支援由第94装甲野战炮兵营的M7自行榴弹炮提供。两个炮兵连可立即开火，另一个连将在10至15分钟后就绪。第177野战炮兵营的一个“长汤姆”重炮连将在15至20分钟后就绪。
+Germans forces in the area are the same unit that we clashed with yesterday: Fallschirmjäger from the 15th Parachute Regiment, 5th Parachute Division. Bigonville's defenders are armed with small arms, mortars, and Panzerschrecks.	该地域德军就是昨天与我军交战的那支部队：第5伞兵师第15伞兵团的伞兵。比贡维尔守军装备有轻武器、迫击炮和“坦克杀手”。
+A battery of 155mm Long Tom artillery from the 177th Field Artillery Battalion is providing a prep fire on the southern approach to the town in the vicinity of CP 33.	第177野战炮兵营的一个155毫米“长汤姆”重炮连，正对镇南接近路上的33号检查点（CP 33）一带实施火力准备。
+(1) Seize Objectives Dog 1 and Charlie 4.	（1）夺取目标 DOG 1 和 CHARLIE 4。
+(2) Secure and recover possible Allied POWs. Do not destroy the building they are located in.	（2）镇内可能关押有盟军战俘，应找到并救回他们。不要摧毁关押战俘的建筑。
+(3) Reconnoiter Check Points (CP's) 44, 40, 33, and 42 to ensure that there are no by-passed forces remaining in the area.	（3）侦察44、40、33、42号检查点（CP），确保该地域没有被绕过的残敌。
+(4) Destroy as many of the enemy as possible.	（4）尽可能多地歼灭敌军。
+# 03 Bigonville
+1100 hours, December 24th, 1944	1944年12月24日 11时
+CCR suffered numerous setbacks taking the Flatzborhouf crossroads yesterday, and the evening's tenuous grasp on the area was undermined by a German night infiltration. The early and mid-morning were spent securing the crossroads again, by which time German armored reinforcements arrived. In late morning, CCA moved out to attack with Team A leading and Team B following. At 0800, the first shots have been fired and the assault began in earnest. CCR must clear out Bigonville before the push towards Bastogne can continue.	昨天，预备战斗群（CCR）在夺取弗拉茨堡霍夫十字路口时屡屡受挫，傍晚才勉强控制该地，夜间德军渗透，控制又告动摇。今天从清晨到上午，部队一直在重新夺取和巩固路口，德军的装甲增援却趁此时赶到。临近中午，部队出动进攻，A队在前，B队随后。11时，第一阵枪声响起，进攻正式打响。预备战斗群必须先肃清比贡维尔，才能继续向巴斯托涅推进。
+Germans forces in the area are the same unit that we clashed with yesterday: Fallschirmjäger from the 15th Parachute Regiment, 5th Parachute Division. Bigonville's defenders are armed with small arms, mortars, and Panzerschrecks. Some armored reinforcements in the form of StuG IIIs have been detected by scouts.	该地域德军就是昨天与我军交战的那支部队：第5伞兵师第15伞兵团的伞兵。比贡维尔守军装备有轻武器、迫击炮和“坦克杀手”。侦察兵还发现，敌军已得到一些三号突击炮的增援。
+# 04 Spearhead
+Briefing:  Spearhead	简报：矛头	center
+1200 hours, December 25, 1944	1944年12月25日 12时
+Despite being only a half hours drive from Bastogne, 4th Armored Division has had difficulty getting closer to its objective in light of fierce German resistance. CCR was forced to spend much of the 24th clearing out Bigonville, while CCB was heavily attrited after repeatedly fighting German forces at Chaumont. With the weakened state of the tank battalions, it has been deemed unrealistic to keep a quick advance along the Arlon-Bastogne highway; a change of path is in order.	第4装甲师距巴斯托涅虽只有半小时车程，但德军抵抗激烈，部队难以再向目标靠近。24日，预备战斗群（CCR）大半天都被迫用于肃清比贡维尔；B战斗群（CCB）则在肖蒙与德军反复交战，损失惨重。鉴于各坦克营实力大减，沿阿尔隆—巴斯托涅公路快速推进已不现实，必须另辟路线。
+In order to maneuver around the strong defenses along the Arlon-Bastogne highway, CCR has repositioned to the west flank of the 4th Armored Division in the vicinity of Neufchâteau. CCR's new orders are to push northeast along secondary roads, assisting the advance of CCB and protecting the left flank of 4th Armored Division and VIII Corps. The advance will begin Christmas morning.	为绕过阿尔隆—巴斯托涅公路沿线的坚固防御，预备战斗群已转移到第4装甲师西翼的讷沙托附近。新的命令是：沿次要道路向东北推进，协助B战斗群前进，并掩护第4装甲师和第8军的左翼。圣诞节早晨开始推进。
+Around noon on Christmas, the lead element of the column has reached the village of Petite Rosiére, where a small German force is outposted. It is critical to get the tanks through the village as quickly as possible to support the advance northeast while the infantry clears out the Germans.	圣诞节中午前后，纵队先头部队抵达小罗西耶村，村内有一小股德军据守前哨。关键是让坦克尽快穿过村子，支援部队向东北推进，村内德军则交由步兵肃清。
+Primary Objective: Exit all light tanks, tank destroyers, and armored cars from C/704 and D/37 off of the map through the Armor Route ground objective.	主要目标：将 C/704（第704坦克歼击营C连）和 D/37（第37坦克营D连）的全部轻型坦克、坦克歼击车和装甲车，经撤出目标 Armor Route（装甲车辆路线）驶出地图。
+Primary Objective: Secure Petite Rosiére by capturing ground objectives OBJ FOX 2, OBJ FOX 4, OBJ EASY 1, and OBJ EASY 3.	主要目标：夺取 OBJ FOX 2、OBJ FOX 4、OBJ EASY 1 和 OBJ EASY 3，控制小罗西耶。
+Primary Objective: Touch checkpoints to secure the area: CP 58, 60, 61, and 65.	主要目标：抵达58、60、61、65号检查点（CP），确保该地域安全。
+Leading the march is two armored infantry platoons from B/53 and one light tank platoon from D/37. Trailing behind them is 4th platoon B/53 and the B/53 company headquarters.	行军纵队的先头是 B/53 的两个装甲步兵排和 D/37 的一个轻型坦克排，其后是 B/53 第4排和连部。
+Following the armored infantry is a platoon of tank destroyers from C/704 and the main body of light tanks from D/37.	跟在装甲步兵之后的是 C/704 的一个坦克歼击车排和 D/37 的轻型坦克主力。
+A battery of M7 self-propelled howitzers from 94th Armored Field Artillery Battalion are moving into position and be ready to support the advance at approximately 1215 hours. One section of 81mm mortars from the battalion mortars are also present.	第94装甲野战炮兵营的一个M7自行榴弹炮连正在进入阵地，约12时15分可支援推进。营属迫击炮的一个81毫米迫击炮分排也已到位。
+German forces in the area are unknown, but are believed to be light infantry without any heavy support.	该地域德军情况不明，据信为轻步兵，没有重武器支援。
+(1) Seize Objectives Fox 2, Fox 4, Easy 1 and Easy 3.	（1）夺取目标 FOX 2、FOX 4、EASY 1 和 EASY 3。
+(2) Reconnoiter Check Points (CP's) 58, 60, 61, and 65 to ensure that there are no bypassed forces remaining in the area.	（2）侦察58、60、61、65号检查点（CP），确保该地域没有被绕过的残敌。
+(3) Exit all tanks, tank destroyers, and armored cars from C/704 and D/37 on the northern armor route as soon as possible.	（3）让 C/704 和 D/37 的全部坦克、坦克歼击车和装甲车，尽快经北面的装甲车辆路线驶出地图。
+The Germans will be awarded points for any light tanks, tank destroyers, and armored cars not exited off of the map by the end of the time limit.	时限结束时，凡未驶出地图的轻型坦克、坦克歼击车和装甲车，都会为德军计分。
+# 05 Assault on Remoiville
+Briefing:  Assault on Remoiville	简报：强攻雷穆瓦维尔	center
+1545 hours, December 25, 1944	1944年12月25日 15时45分
+After dealing with the defenders around Vaux-lez-Rosiéres, the nearby town of Remoiville is the next stop on the road. The town is believed to be full of German defenders, so both Team A and Team B, combined with plentiful artillery support have been tasked with clearing the town.	解决沃莱罗西耶一带的守军之后，沿途下一站是附近的雷穆瓦维尔镇。据信镇内满是德国守军，因此A队和B队奉命在充足的炮兵支援下共同肃清该镇。
+Primary Objective: Secure Remoiville by capturing ground objectives OBJ FOX 1 and OBJ EASY 2.	主要目标：夺取 OBJ FOX 1 和 OBJ EASY 2，控制雷穆瓦维尔。
+Primary Objective: Destroy the German battalion HQ located somewhere in Remoiville.	主要目标：摧毁设在雷穆瓦维尔镇内某处的德军营部。
+Team A leads the attack, with Team C following. 37th and 53rd Battalion HQs will also be present.	A队担任进攻先导，C队随后跟进。第37坦克营和第53装甲步兵营的营部也将到场。
+The 94th Armored Field Artillery Battalion is providing 105mm artillery support, along with both 37 and 53rd battalion mortars.	第94装甲野战炮兵营提供105毫米火炮支援，第37坦克营和第53装甲步兵营的迫击炮也参加支援。
+Germans forces in the area are Fallschirmjäger from 14th Parachute Regiment, 5th Parachute Division. The force defending Remoiville is roughly battalion strength, and armed with small arms, mortars, and Panzerschrecks.	该地域德军为第5伞兵师第14伞兵团的伞兵。雷穆瓦维尔守军约有一个营的兵力，装备有轻武器、迫击炮和“坦克杀手”。
+(1) Seize Objectives Fox 1 and Easy 2.	（1）夺取目标 FOX 1 和 EASY 2。
+(2) Find and destroy the German battalion HQ and gather as much intelligence as possible about the German offensive in Bastogne.	（2）找到并摧毁德军营部，尽可能多地搜集有关德军巴斯托涅攻势的情报。
+(3) Destroy as many of the enemy as possible.	（3）尽可能多地歼灭敌军。
+A preparatory barrage is planned to hit Objective Fox 1 at mission start.	任务开始时，我军炮兵将按计划对目标 FOX 1 实施火力准备。
+# 06 Assault on Remoiville
+15730 hours, December 25, 1944	1944年12月25日 17时30分
+Delays in clearing Vaux-lez-Rosiéres have put off the attack on Remoiville until early evening. CCR will have to deal with lower light levels and recently deployed German SPGs.	由于肃清沃莱罗西耶耗时过久，对雷穆瓦维尔的进攻推迟到傍晚。预备战斗群（CCR）将不得不面对昏暗的光线和德军新近部署的自行火炮。
+# 07 Crossroads
+Briefing:  Crossroads	简报：十字路口	center
+0945 hours, December 26, 1944	1944年12月26日 9时45分
+The town of Remoiville finally fell on the 25th, but the area was not secured until dusk. A well-placed crater on the road north prevented CCR from making any more gains for the night. Overnight, a plan was formed by Colonel Blanchard and his staff.	25日，雷穆瓦维尔终于攻克，但直到黄昏才完全控制该地。北上的道路上有一个大坑，位置刁钻，预备战斗群（CCR）当晚无法再前进。夜里，布兰查德上校与参谋人员拟定了计划。
+CCR will pass through Remichampagne to the north, then to Clochimont. CCR will then proceed northwest to Sibret, where the main line of German resistance has been detected by spotter planes. Once through the Germans, the way to Bastogne will be clear.	预备战斗群将向北穿过雷米尚帕涅，再到克洛希蒙，然后转向西北，直指锡布雷。校射飞机已发现德军主抵抗线就在锡布雷。一旦突破这道防线，通往巴斯托涅的道路就畅通了。
+In the morning, Team B and a platoon from D/37 take the lead for CCR as the advance on begins. While enroute toward Remichampagne, a traveling group of USAAF fighter bombers strikes the town. We can jump on the opportunity to quickly attack in order to mop up while the shock of the airstrikes is still present.	上午，预备战斗群开始推进，B队和 D/37（第37坦克营D连）的一个排担任先导。部队正向雷米尚帕涅开进时，一队路过的美国陆军航空队战斗轰炸机突袭了该镇。我们可以抓住这一机会，趁敌军在空袭后惊魂未定，迅速发起进攻，扫清残敌。
+Primary Objective: Secure Remichampagne by touching ground objectives OBJ FOX 2, OBJ FOX 3, OBJ GEORGE 1, and OBJ GEORGE 4.	主要目标：抵达 OBJ FOX 2、OBJ FOX 3、OBJ GEORGE 1 和 OBJ GEORGE 4，控制雷米尚帕涅。
+First in the order of march are the scout platoons of 37th and 53rd Battalions.	行军序列的最前面是第37坦克营和第53装甲步兵营的侦察排。
+Following behind the scout platoons is Team B.	B队紧随侦察排之后。
+D/37's light tanks and a section M16 MGMC halftracks bring up the rear of this attack.	D/37 的轻型坦克和一个分排的M16半履带自行高射机枪殿后。
+The 94th Armored Field Artillery Battalion is providing 105mm artillery support with two batteries. One battery is currently displacing and should be available in approximately 20-30 minutes.	第94装甲野战炮兵营以两个炮兵连提供105毫米火炮支援。其中一个连正在转移阵地，预计约20至30分钟后就绪。
+Germans forces in the area are expected to be in company strength and are part of the 104th PzG Regiment, 15th PzG Division. They are armed with small arms, mortars, and Panzerschrecks. No enemy armor, anti-tank guns, or artillery have been seen in the area, however mortar support should be expected. Watch out for land mines.	该地域德军预计有一个连的兵力，隶属第15装甲掷弹兵师第104装甲掷弹兵团，装备有轻武器、迫击炮和“坦克杀手”。该地域尚未发现敌军装甲车辆、反坦克炮或炮兵，但应预计敌军会有迫击炮支援。当心地雷。
+(1) Clear out all Objectives.	（1）肃清所有目标。
+(2) Clear the routes to Sibret and Assenois and be prepared to lead CCR towards Bastogne by either route.	（2）肃清通往锡布雷和阿瑟努瓦的道路，做好准备，随时率预备战斗群（CCR）经其中任一路线向巴斯托涅推进。
+# 08 Concentration Number Nine
+Briefing:  Concentration Number Nine	简报：九号集火	center
+1630 hours, December 26, 1944	1944年12月26日 16时30分
+Huddled over maps laid out on the back of a Jeep, the two battalion commanders, Abrams and Jaques, decide on CCR's next move. It will be dark soon and Bastogne is mere miles away. The next town on the agreed upon route is Sibret, but time is short and the town is known to have a strong enemy defense. The alternative route, Assenois, a small town to the north, is a straight shot to Bastogne. Abrams suggests a dash through Assenois to link up with the 101st, and Jaques agrees.	艾布拉姆斯和雅克两位营长俯身围着摊在吉普车后部的地图，商定预备战斗群（CCR）的下一步行动。天很快就要黑了，巴斯托涅已近在数英里之内。按既定路线，下一个城镇是锡布雷，但时间紧迫，而且已知该镇有敌军重兵防守。另一条路线经过北面的小镇阿瑟努瓦，从那里可直通巴斯托涅。艾布拉姆斯提议冲过阿瑟努瓦，与第101空降师会合，雅克表示同意。
+Without waiting for approval from higher HQ, CCR moves into position. Within hours arrangements are made for no less than four artillery battalions to provide covering fire for Team C as they dash through Assenois and head straight for the 101st at Bastogne, while the rest of CCR mops up in Assenois.	预备战斗群不等上级批准，便开始进入阵位。数小时内，已安排好至少四个炮兵营提供掩护火力。C队将在炮火掩护下冲过阿瑟努瓦，直奔巴斯托涅的第101空降师，预备战斗群其余部队则负责肃清阿瑟努瓦的残敌。
+As Team C reaches their jump off point, Colonel Abrams relays word to the artillery to begin their barrage: "Concentration Number Nine, play it soft and sweet."	C队抵达出发位置时，艾布拉姆斯中校向炮兵传令，开始炮击：“九号集火，奏得轻柔甜美些。”
+Primary Objective: Exit Team C tanks and 37th Bn HQ tanks off of the north map at the marked objective "Exit to Bastogne".	主要目标：将C队坦克和第37坦克营营部坦克，经地图北端的撤出目标“Exit to Bastogne”（通往巴斯托涅的出口）驶出地图。
+Primary Objective: Capture the Road to Bastogne ground objective.	主要目标：夺取 Road to Bastogne（巴斯托涅公路）地域。
+Primary Objective: Capture all four Assenois ground objectives.	主要目标：夺取阿瑟努瓦的全部四处地域目标。
+Secondary Objective: Capture the woodline ground objectives.	次要目标：夺取林缘（Woodline）各地域目标。
+Team C is the vanguard for this attack. Teams A, B, and the battalion HQs will follow behind and arrive over the next half hour.	C队是此次进攻的先锋。A队、B队和两个营的营部随后跟进，将在半小时内陆续抵达。
+Artillery batteries from the 22nd, 253rd, and 776th field artillery battalions have been arranged to provide cover fire for Team C's tank dash through Assenois. You will not have control of these artillery assets. They will fire a preparatory barrage of about and then cease fire.	已安排第22、第253和第776野战炮兵营的炮兵连提供掩护火力，支援C队坦克冲过阿瑟努瓦。这些炮兵不受你指挥，它们将实施一段时间的火力准备，随后停火。
+The 94th Armored Field Artillery Battalion will provide on-call support with three batteries. Heavy 155mm guns from the 177th will also be available.	第94装甲野战炮兵营的三个炮兵连将随时应召提供火力支援，第177野战炮兵营的155毫米重炮也可使用。
+The German force in the area is believed to consist of Volksgrenadiers and Fallschirmjäger. Enemy tanks are not believed to be in the area, but we have received anti-tank gun fire.	据信该地域德军由国民掷弹兵和伞兵组成。估计附近没有敌军坦克，但我军已遭到反坦克炮射击。
+(1) Exit Team C tanks and 37th Bn HQ tanks off of the north map at the marked objective "Exit to Bastogne". Exit as many vehicles as you can.	（1）将C队坦克和第37坦克营营部坦克，经地图北端的撤出目标“Exit to Bastogne”驶出地图。驶出的车辆越多越好。
+(2) Capture all Assenois and Road to Bastogne ground objectives.	（2）夺取阿瑟努瓦和 Road to Bastogne 的全部地域目标。
+(3) If time permits, capture the Woodline ground objectives.	（3）如时间允许，夺取林缘（Woodline）各地域目标。
+# 00 Courage Conquers
+CAMPAIGN DESIGN:	战役设计：
+SPECIAL THANKS:	特别鸣谢：
+# 02 Bigonville
+The time limit of this scenario is 1 hour, 50 minutes plus variable time.	本关时限为1小时50分钟，外加浮动时间。
+The Germans resisted fiercely, forcing the Americans to take the town building by building. However, they were isolated and outgunned by Sherman tanks. The town fell by about 1100, and was fully cleared late in the day.	德军顽强抵抗，迫使美军逐栋建筑夺取全镇。然而德军孤立无援，火力又不敌“谢尔曼”坦克。约11时该镇失守，当天晚些时候残敌被完全肃清。
+# 04 Spearhead
+The time limit of this scenario is 55 minutes.	本关时限为55分钟。
+The town was cleared by 1400 and 30-60 prisoners were taken. B/53, D/37, and C/704 took up positions just north of the town to protect the flank.	14时全镇肃清，俘敌30至60人。B/53、D/37和C/704在镇北侧占领阵地，掩护侧翼。
+# 05 Assault on Remoiville
+The time limit of this scenario is 1 hour, 10 minutes plus up to 15 minutes of variable time.	本关时限为1小时10分钟，外加最多15分钟浮动时间。
+The Americans pounded the town thoroughly with tanks and artillery, then sent in infantry to finish the job via house to house fighting. By 1700 the town was captured and over 300 prisoners were taken.	美军先以坦克和火炮猛轰全镇，再投入步兵逐屋争夺，结束战斗。17时该镇被攻占，俘敌300余人。
+# 07 Crossroads
+The time limit of this scenario is 1 hour plus up to 10 minutes of variable time. All objectives are touch objectives.	本关时限为1小时，外加最多10分钟浮动时间。所有目标均为触碰式目标，部队到达即算完成。
+The air strikes prior to CCR's arrival demoralized the Germans into quick surrender. CCR decided to skip Sibret and head straight for Bastogne through Assenois.	预备战斗群（CCR）抵达前的空袭瓦解了德军士气，德军很快投降。预备战斗群决定绕过锡布雷，经阿瑟努瓦直奔巴斯托涅。
+# 08 Concentration Number Nine
+The time limit of this scenario is 1.5 hours plus up to 10 minutes of variable time.	本关时限为1.5小时，外加最多10分钟浮动时间。
+Team C rushed straight into Assenois, calling for the artillery to stop at the edge of town but not waiting to see if it would. Aided by the suppression from the artillery, many of Team C's tanks blew through Assenois with little trouble. Some American artillery continued to land amongst the column, however, and combined with German troops recovering from their shock, the rest of Team C became bogged down in a wild fight throughout Assenois. Approximately five tanks made it to the 101st Airborne's lines at 1650. The rest of CCR spent the evening battling for control of Assenois and the nearby woods, eventually succeeding with over 500 prisoners.	C队径直冲入阿瑟努瓦，同时要求炮兵在弹幕到达镇边时停火，却没有等着看炮火是否真的停下。在炮火压制的帮助下，C队许多坦克没费多大力气就冲过了阿瑟努瓦。但仍有部分美军炮弹落在纵队中间，德军也从震撼中恢复过来，C队其余部队因此陷入遍及全镇的混战。16时50分，约5辆坦克抵达第101空降师防线。预备战斗群其余部队整晚都在争夺阿瑟努瓦和附近的树林，最终获胜，俘敌500余人。
+# <<< Courage Conquers
+
+# >>> Kampfgruppe Peiper
+# 00 Kampfgruppe Peiper
+CAMPAIGN Briefing:  Kampfgruppe Peiper	战役简报：派普战斗群	center
+ As the last of the American defenses finally crumble, the way to the Meuse is clear! Your Panzers rumble forward into the mist, their crews confident in the abilities of their commander to lead them through the trials ahead...	 美军的最后一道防线终于崩溃，通往默兹河的道路已经敞开！你的坦克隆隆驶入雾中，乘员们坚信，他们的指挥官有能力带领他们闯过前方的重重考验……
+ The advance has terminally stalled, ending our hopes of reaching the Meuse. Over the next week, Kampfgruppe Peiper is forced to defend in place against an ever-strengthening ring of American forces, as constant ground and artillery attacks wear us down in a battle of attrition that cannot be won. Vehicles have gone silent as fuel runs out, and the wounded can no longer properly be cared for. On a cold and dark December 24th morning, the survivors of the Kampfgruppe leave behind their tanks and heavy equipment to travel back to friendly lines on foot. The wounded were left in the cellars of La Gleize, along with the American prisoners. 800 men left to trudge through the snow and trees and infiltrate through American lines; 770 men would make the trek successfully and live to fight another day.	 推进彻底停滞，抵达默兹河的希望就此破灭。此后一周，派普战斗群被迫就地防御，美军的包围圈日益加强，地面进攻和炮击接连不断，我军在这场无法取胜的消耗战中逐渐耗尽力量。燃料用光，车辆再无声息，伤员也得不到应有的救治。12月24日清晨，天色昏暗，寒气逼人，战斗群的幸存者丢下坦克和重装备，徒步返回己方战线。伤员和美军战俘一起留在了拉格莱兹的地窖里。800人出发，在雪地和树林中跋涉，穿越美军防线；其中770人成功归队，得以活下来继续作战。
+December 16, 1944	1944年12月16日
+Blankenheim Wald, Germany	德国，布兰肯海姆森林
+Panzer Regiment 1, 1st SS Panzer Division Leibstandarte	党卫军第1“警卫旗队”装甲师第1装甲团
+As the Allies encroach on the borders of the Reich, a desperate plan has been concocted in secret; one final offensive in the West to drive the Allies from the war. Codenamed "Wacht am Rhein", this surprise offensive has the goal of slicing through the Allied lines and driving straight for Antwerp. If the operation is successful, the British 21st Army Group and American 9th Army will be cut off from supply. The ensuing military disaster will hopefully cause the Allies to negotiate a peace with Germany, leaving the military free to deal with the Soviet Union. Summoned and briefed mere days before the operation is scheduled to begin, most of your fellow commanders regard the plan as wildly unrealistic, but nevertheless the only hope left for salvaging the war in the West. This operation will be an all-or-nothing gamble. We will attempt to repeat our triumph in 1940 and throw the Allies back into the sea.	盟军正逼近帝国边境，一项孤注一掷的计划已在暗中拟定：在西线发动最后一次攻势，迫使盟军退出战争。这次突然进攻的代号是“守卫莱茵”，目标是切开盟军战线，直取安特卫普。行动如能成功，英军第21集团军群和美军第9集团军的补给将被切断。随之而来的军事灾难有望迫使盟军与德国议和，使军队得以腾出手来对付苏联。行动预定开始前几天，你才奉召前去听取任务简报。与你同级的指挥官大多认为这项计划极不现实，但要挽救西线战局，这已是仅存的希望。此次行动是一场要么全胜、要么全败的赌博。我们将力图重演1940年的胜利，把盟军重新赶下大海。
+The attack will take place at the Ardennes, Belgium. Full of forested hills, narrow winding roads, and steep river valleys, this region is inhospitable to armored breakthroughs: the perfect location for a surprise offensive. In fact, the Americans are so confident that the Ardennes is not in danger they have placed inexperienced and depleted units in the area for training and rest. Meanwhile, poor winter weather will keep the scourge of Allied aircraft out of the skies.	进攻将在比利时的阿登地区展开。这里山林密布，道路狭窄曲折，河谷陡峭，不利于装甲部队突破，因此正是发动突然进攻的绝佳地点。美军确信阿登没有危险，甚至把缺乏经验和损耗严重的部队放在这里训练、休整。与此同时，恶劣的冬季天气将使为祸已久的盟军飞机无法升空。
+The main attack on the north flank of the offensive will be carried out by Sixth Panzer Army. Consisting of the I SS Panzer Corps, II SS Panzer Corps, and the LXVII Corps, the Sixth Panzer Army is a powerful force of Panzer, Panzergrenadier, Volksgrenadier, and Fallschirmjäger divisions. After the initial breakthrough on 16 December, selected battle groups (Kampfgruppe) will drive for the sea with all due haste. You command one of these special formations, the most powerful single force in Wacht am Rhein, named Kampfgruppe Peiper.	攻势北翼的主攻由第6装甲集团军担任。该集团军下辖党卫军第1装甲军、党卫军第2装甲军和第67军，拥有装甲师、装甲掷弹兵师、国民掷弹兵师和伞兵师，实力强大。12月16日达成初步突破后，选定的几个战斗群（Kampfgruppe）将全速向海岸挺进。你指挥的正是其中之一，也是“守卫莱茵”行动中最强大的一支单独力量：派普战斗群。
+Kampfgruppe Peiper must reach the Meuse at all costs. The Meuse is an important river running north to south across France, and is the main terrain obstacle to reaching Antwerp. If the breakthrough and subsequent advance can be accomplished quickly enough, Kampfgruppe Peiper can put Panzers around bridges across the Meuse before the Allies can rush forces to establish a defensive line on the river. Once this is accomplished, following units from the II SS Panzer Corps will cross the Meuse and strike at Antwerp.	派普战斗群必须不惜一切代价抵达默兹河。默兹河是一条南北纵贯法国的重要河流，也是通往安特卫普途中的主要地形障碍。只要突破和随后的推进足够迅速，派普战斗群就能赶在盟军调兵沿河建立防线之前，把坦克开到默兹河各座桥梁周围。此后，党卫军第2装甲军的后续部队将渡过默兹河，直扑安特卫普。
+Kampfgruppe Peiper's core is formed from SS Panzer Regiment 1, belonging to the 1st SS Panzer Division Leibstandarte. Together with several attached units from I SS Panzer Corps, your Kampfgruppe is a powerful and self-sufficient battle formation, complete with heavy Panzers, Panzergrenadiers, Pioneers, artillery, and logistical support.	派普战斗群以党卫军第1“警卫旗队”装甲师所属的党卫军第1装甲团为核心，并得到党卫军第1装甲军若干部队的加强。你的战斗群实力强大，能够独立作战，重型坦克、装甲掷弹兵、工兵、炮兵和后勤支援一应俱全。
+Your command consists of the following formations*:	你指挥的部队编成如下*：
+Kampfgruppe Command Group	战斗群指挥组
+    Commander: Obersturmbannführer Joachim Peiper	    指挥官：党卫队中校约阿希姆·派普
+1st SS Panzer Battalion, 1st SS Panzer Regiment	党卫军第1装甲团第1装甲营
+    Commander: Sturmbannführer Werner Pötschke	    指挥官：党卫队少校维尔纳·波奇克
+    2nd Panzer Company (Panther)	    第2装甲连（“黑豹”）
+    6th Panzer Company (-) (Pz IV)	    第6装甲连（欠）（四号坦克）
+3rd Panzergrenadier Battalion, 2nd SS Panzer Regiment	党卫军第2装甲掷弹兵团第3营
+    Commander: Hauptsturmführer Jupp Diefenthal	    指挥官：党卫队上尉约瑟夫·迪芬塔尔
+    10th Panzergrenadier Company (-) (halftrack)	    第10装甲掷弹兵连（欠）（半履带车）
+    11th Panzergrenadier Company (-) (halftrack)	    第11装甲掷弹兵连（欠）（半履带车）
+    12th Heavy Weapons Company (halftrack)	    第12重武器连（半履带车）
+501st SS Heavy Panzer Battalion (Tiger II)	党卫军第501重装甲营（“虎王”）
+    Commander: Obersturmbannführer Heinz von Westernhagen	    指挥官：党卫队中校海因茨·冯·韦斯特恩哈根
+3rd SS Panzer Pioneer Company, 1st SS Pioneer Battalion	党卫军第1工兵营第3装甲工兵连
+    Commander: Obersturmführer Franz Sievers	    指挥官：党卫队中尉弗朗茨·西弗斯
+    x2 Pioneer platoons (halftrack)	    工兵排×2（半履带车）
+9th SS Panzer Pioneer Company, 1st SS Panzer Regiment	党卫军第1装甲团第9装甲工兵连
+    Commander: Hauptsturmführer Erich Rumpf	    指挥官：党卫队上尉埃里希·鲁姆普夫
+    x2 Pioneer platoons (halftracks)	    工兵排×2（半履带车）
+    x1 Pioneer platoon (dismounted)	    工兵排×1（徒步）
+10th SS Panzer Flak Company	党卫军第10装甲高射炮连
+    Commander: Obersturmnführer Karl-Heinz Vogler	    指挥官：党卫队中尉卡尔-海因茨·福格勒
+    x3 SPAA Platoons	    自行高射炮排×3
+*Note: This list contains only units seen in the campaign. For a full historical order of battle for Kampfgruppe Peiper, refer to the Designer Notes.	*注：此表仅列出战役中出现的部队。派普战斗群完整的历史战斗序列，请参阅设计者说明。
+Fire support comes from the 1st SS Panzer Artillery Regiment and an infantry gun company, consisting of 105mm howitzers, 155mm howitzers, and 150mm infantry guns.	火力支援由党卫军第1装甲炮兵团和1个步兵炮连提供，装备105毫米榴弹炮、155毫米榴弹炮和150毫米步兵炮。
+Spitze:	尖兵队（Spitze）：
+To aid in rapid movement, a special force called the "Spitze" (Advance Guard) has been formed from units within the Kampfgruppe. The Spitze will lead the Kampfgruppe during the initial advance through enemy territory. The Spitze consists of:	为加快行进速度，战斗群从所属部队中抽调兵力，组成了一支名为“尖兵队”（即前卫）的特别分队。在敌占区推进的最初阶段，尖兵队将走在战斗群最前面。尖兵队编成如下：
+x1 Panzer platoon (x2 Panther, x5 Pz IV)	装甲排×1（“黑豹”×2，四号坦克×5）
+    Commander: Obersturmführer Werner Sternebeck	    指挥官：党卫队中尉维尔纳·施特内贝克
+x1 Panzergrenadier company (10th Company, 3rd Panzergrenadier Battalion) (-)	装甲掷弹兵连×1（第3装甲掷弹兵营第10连）（欠）
+x1 Pioneer Platoon (from 9th SS Panzer Pioneer Company)	工兵排×1（来自党卫军第9装甲工兵连）
+x1 Cannon Platoon (from 12th Company, 3rd Panzergrenadier Battalion)	火炮排×1（来自第3装甲掷弹兵营第12连）
+In addition to the forces from Kampfgruppe Peiper, you will likely encounter other German forces in the area. These units include:	除派普战斗群所属部队外，你在这一地区还可能遇到其他德军部队，包括：
+1. Kampfgruppe Knittel	1. 克尼特尔战斗群
+This small, nimble Kampfgruppe is formed around Sturmbannführer Gustav Knittel's 1st SS Panzer Aufklärung (Reconnaissance) Battalion. Kampfgruppe Knittel has authorization to use any routes westward, making it likely that we will share the road at some point in the advance.	这个战斗群规模小而机动灵活，以党卫队少校古斯塔夫·克尼特尔的党卫军第1装甲侦察营为骨干组成。克尼特尔战斗群获准使用任何西进道路，因此在推进途中，我们很可能会与其共用同一条道路。
+2. 9th Fallschirmjäger Regiment	2. 第9伞兵团
+Elements of the 3rd Fallschirmjäger Division have been ordered to assist Kampfgruppe Peiper with the initial phase of the offensive.	第3伞兵师一部已奉命在攻势最初阶段协助派普战斗群。
+3. Panzer Brigade 150	3. 第150装甲旅
+A special 2,500-man unit formed from elements of the Heer, Waffen SS, Luftwaffe, and Kriegsmarine, Panzer Brigade 150 has been assigned the objective of capturing bridges on the Meuse river. Fallschirmjäger elements of the brigade will be operating in our area.	第150装甲旅是一支2500人的特殊部队，由陆军、武装党卫军、空军和海军人员混编而成，任务是夺取默兹河上的桥梁。该旅的伞兵分队将在我们所在地区活动。
+Due to the restrictive terrain and lack of wide roads, the Kampfgruppe will be spread out over a long distance. At any one time, only a portion of the Kampfgruppe's power can be brought to bear in a single battle.	由于地形受限，又缺少宽阔的道路，战斗群的队伍将拉得很长。无论何时，在任何一场战斗中，都只有部分兵力能够投入作战。
+The main enemy force in our path is the American 30th Infantry Division, consisting of the 117th, 119th, and 120th Infantry Regiments. The heaviest direct-fire weapon possessed by an American infantry division is the weak 57mm anti-tank gun, but American infantry divisions typically have access to crushing amounts of artillery. Operational speed will be key in avoiding their firepower. The American infantry are also aided by the fact that the terrain we are moving through is prime infantry defensive terrain: one well-placed anti-tank gun could hold up an entire Kampfgruppe for hours.	我军前进道路上的主要敌人是美军第30步兵师，下辖第117、第119和第120步兵团。美军步兵师威力最大的直射武器只是性能薄弱的57毫米反坦克炮，但通常能得到压倒性的炮兵支援。要避开敌军炮火，关键在于行动速度。此外，我们所经之处的地形极利于步兵防御，这也对美军步兵有利：一门位置得当的反坦克炮，就能把整个战斗群阻滞数小时。
+There are also some armored infantry units operating in the area, but intelligence has not made a positive identification. These units will be similar to the regular infantry, except that they will be supported by halftracks and self-propelled artillery.	这一地区还有一些装甲步兵部队在活动，但情报部门尚未查明其番号。这些部队与普通步兵相似，只是另有半履带车和自行火炮支援。
+We can expect the 30th Infantry Division to be supported by the following unit types. Although these forces may not be immediately encountered due to the surprise of our offensive, we can expect to encounter them deeper in the Ardennes as the Americans rush reinforcements to counter our advance.	预计美军第30步兵师会得到下列几类部队的支援。由于我军进攻突然，或许不会立即遇到这些部队；但随着我军深入阿登，美军必将紧急调来增援阻挡我军推进，届时就会与其遭遇。
+1. Independent tank battalions equipped with the Sherman tank.	1. 独立坦克营，装备“谢尔曼”坦克。
+2. Tank destroyer battalions equipped with towed 76mm anti-tank guns, M10 tank destroyers, or M36 tank destroyers.	2. 坦克歼击营，装备牵引式76毫米反坦克炮、M10坦克歼击车或M36坦克歼击车。
+3. Antiaircraft (AA) units equipped with emplaced AA guns.	3. 防空部队，装备固定阵地高射炮。
+Kampfgruppe Peiper assembled at the Blankenheim Wald (forest) on 12 December, and received these detailed orders on 14 December:	派普战斗群于12月12日在布兰肯海姆森林集结，并于12月14日接到如下详细命令：
+After the initial bombardment at 0530 on 16 December, infantry from the 12th Volksgrenadier and 3rd Fallschirmjäger Divisions will punch a hole through the American defenses at Losheim and Lanzerath, allowing Kampfgruppes Peiper, Knittel, Sandig, and Hansen to run straight for the Meuse along Rollbahns (routes) C and D. Peiper and Sandig will march on Rollbahn C, passing through Büllingen, Spa, and Remouchamps to reach the Meuse. Knittel and Hansen will move along Rollbahn D through Büllingen, Stavelot, Trois Ponts, and Werbomont.	12月16日5时30分，首轮炮火准备之后，第12国民掷弹兵师和第3伞兵师的步兵将在洛斯海姆和兰策拉特突破美军防线，打开缺口，使派普、克尼特尔、桑迪希和汉森4个战斗群得以沿C号和D号进军路线（Rollbahn）直奔默兹河。派普和桑迪希战斗群沿C号进军路线行进，经比林根、斯帕和勒穆尚抵达默兹河。克尼特尔和汉森战斗群沿D号进军路线行进，途经比林根、斯塔沃洛、特鲁瓦蓬和韦尔博蒙。
+Kampfgruppe Peiper must maintain the advance no matter what happens: when a town is captured, the Kampfgruppe must keep moving forward and let the following infantry secure the terrain in their wake.	无论发生什么情况，派普战斗群都必须保持推进：攻占一座城镇后，战斗群必须继续前进，身后的地域交由后续步兵控制。
+The mission is threatened by three great challenges that must be overcome:	此次任务面临三大难题，必须一一克服：
+1. Our fuel levels are very low: only 25% of the needed amount to reach the Meuse. We must hold our supply lines open, or depend on captured American fuel depots, to keep our Panzers driving towards the Meuse. If we run out of fuel, our mission is over.	1. 我军燃料严重不足，只有抵达默兹河所需数量的25%。我们必须保持补给线畅通，或者依靠缴获美军油库，才能让坦克继续驶向默兹河。一旦燃料耗尽，任务即告失败。
+2. We must move west with utmost speed in order to take advantage of the surprise offensive. Every delay allows the Americans a chance to blow bridges and plug the holes in their defenses, potentially stopping us from advancing further.	2. 我们必须以最快速度西进，充分利用进攻的突然性。每耽搁一次，美军就多一次炸毁桥梁、堵塞防线缺口的机会，我军就可能无法继续推进。
+3. The terrain is highly restrictive in many places along our advance, with narrow winding roads, steep hills, and deep rivers. Because of this terrain only a fraction of the Kampfgruppe's considerable firepower can be brought to bear at the front of the advance; the mission's success will often depend on the bravery and skill of a few men.	3. 推进途中许多地段地形极为狭窄，道路曲折，山坡陡峭，河流幽深。受此限制，战斗群强大的火力只有一小部分能在推进前沿发挥作用；任务能否成功，往往取决于少数人的勇气和本领。
+Good luck, commander. You will need it.	祝你好运，指挥官。你会需要它的。
+In order to successfully complete this campaign and reach the Meuse you will need to balance multiple competing priorities: speed, fuel, and fatigue. If the Kampfgruppe is stalled in one place for too long, the opportunity to drive on the Meuse will be lost. If fuel runs out, the operation is doomed to failure, however spending the time looking for American fuel depots to capture will cost you time. Fatigue is also an important factor: pushing your troops hard without stopping to rest will have benefits in moving faster, but it will also mean that combat effectiveness may fall as fatigue sets in.	要顺利完成这场战役并抵达默兹河，你必须在速度、燃料和疲劳这几项相互冲突的要求之间求得平衡。战斗群若在一处滞留过久，就会失去向默兹河突进的机会。燃料一旦耗尽，行动注定失败，但寻找并夺取美军油库又要花费时间。疲劳同样是重要因素：驱使部队不停歇地前进，可以加快速度，但随着疲劳加深，战斗力也可能下降。
+This campaign has multiple branches, and as the commander you will be asked several times to make decisions regarding the priorities of speed, fuel, and fatigue. There is no single correct answer that will lead to the best outcome, so multiple campaign playthroughs can be made to see all of the possibilities.	本战役有多条分支。作为指挥官，你将数次面临抉择，决定速度、燃料和疲劳孰先孰后。没有哪个答案是通往最佳结局的唯一正解，你可以多次重玩战役，体验各种可能。
+Every unit that you will command in battle is a core unit that may be used in multiple battles, so be mindful of your losses! You will receive partial personnel replacements, vehicle repairs, and ammunition resupply only once during the campaign, so you should think carefully about expending too many men or material in pursuit of a total victory for a mission.	你在战斗中指挥的每支部队都是核心部队，可能要参加多场战斗，因此务必留意损失！整场战役中，你只有一次机会得到部分兵员补充、车辆修理和弹药补给。所以，若想为某一关的完全胜利投入大量人员和物资，务必三思。
+Ground condition in all missions is set to Muddy, however this condition is partially mitigated by the freezing temperatures. Nevertheless, you should be very careful about moving vehicles through treacherous terrain such as stream beds, mud, and woods.	所有关卡的地面状况均设为“泥泞”（Muddy），不过严寒在一定程度上减轻了泥泞的影响。尽管如此，让车辆通过河床、泥地和树林等难行地形时，仍须格外小心。
+# 01 die Spitze
+Briefing:  die Spitze	简报：尖兵	center
+***NOT INTENDED FOR PLAY AS US***	***本关不宜由美军一方游玩***
+0715, December 17, 1944	1944年12月17日，7时15分
+After a night march to move Kampfgruppe Peiper into the final assembly area, the Wacht am Rhein offensive began on time at 0530 on December 16. While the Kampfgruppe was poised to quickly strike for the Meuse, units from the 12th Volksgrenadier and 3rd Fallschirmjäger Divisions failed miserably in their mission of quickly clearing the initial American defenses around Lanzerath and Losheimergraben. Most of the day was spent sitting and waiting, until finally orders were given to move through Lanzerath after the 12th Volksgrenadier Division failed to dislodge the Americans along the prescribed path; this was the first of what will likely be many changes in the plan.	派普战斗群连夜行军，进入最后集结地域。12月16日5时30分，“守卫莱茵”攻势准时开始。战斗群整装待发，准备迅速扑向默兹河，但第12国民掷弹兵师和第3伞兵师负责迅速肃清兰策拉特和洛斯海默格拉本周围的美军最初防线，却遭到惨败。这一天的大部分时间都在原地等待中度过。第12国民掷弹兵师始终未能赶走预定路线上的美军，战斗群这才接到命令，改道兰策拉特。计划今后恐怕还要多次变更，这只是第一次。
+The initial advance was slow and frustrating, with the Kampfgruppe forced to deal with a traffic-jammed highway and a detour around the now-destroyed Scheid Bridge. To make matters worse, the two Panthers in the Spitze were lost to mines during the detour. Finally arriving at Lanzerath at midnight, a furious Peiper learned that a mere 18 American soldiers had held up the 9th Fallschirmjäger Regiment for 16 hours. After hearing excuses that the enemy defenses were fortified with prepared machine gun positions and mines, Peiper ordered an attack at 0400 (18 hours late) that proceeded through the phantom defensive line without a single shot fired. The operation is not off to a good start.	最初的推进缓慢而令人恼火：公路上车辆拥堵，沙伊德桥又已被毁，战斗群只得绕行。更糟的是，尖兵队的两辆“黑豹”在绕行途中触雷损毁。午夜，派普终于抵达兰策拉特，得知区区18名美军士兵竟把第9伞兵团阻挡了16个小时，不禁大怒。对方辩称，敌军防线十分坚固，设有预先构筑的机枪阵地和地雷。派普听罢，下令于4时发起进攻，此时已比计划晚了18个小时。部队穿过了那道并不存在的防线，一枪未发。行动开局不利。
+The Spitze, leading Kampfgruppe Peiper, has driven through Lanzerath and Honsfeld past the unmanned anti-tank guns of a still-sleeping enemy. The next objective is the town of Büllingen, where the Americans are known to have a fuel dump. In the early morning mist, the Spitze has encountered an American roadblock between Honsfeld and Büllingen that must be cleared quickly to open the path forward.	尖兵队作为派普战斗群的先导，已驶过兰策拉特和洪斯费尔德。敌军仍在沉睡，反坦克炮旁空无一人。下一个目标是比林根镇，已知美军在那里设有油库。清晨薄雾中，尖兵队在洪斯费尔德与比林根之间遇到一处美军路障，必须迅速清除，打开前进道路。
+Destroy American forces manning the roadblock by no later than 0800. This will allow the Kampfgruppe to continue along Rollbahn C and capture the fuel dump at Büllingen.	最迟于8时前消灭据守路障的美军。这样，战斗群就能沿C号进军路线继续前进，夺取比林根的油库。
+Lead elements of the Spitze are in contact with the roadblock:	尖兵队先头分队已在路障处与敌接触：
+x2 Pz IV	四号坦克×2
+1st Platoon of 9th SS Pioneer Company	党卫军第9工兵连第1排
+10th Panzergrenadier Company (-)	第10装甲掷弹兵连（欠）
+x2 SPW 251/9 from 12th Heavy Company	第12重武器连的Sd.Kfz. 251/9半履带车×2
+You will not receive reinforcements.	你不会得到增援。
+Our probe half an hour ago determined that this is an infantry roadblock, equipped with machine guns and bazookas. They are occupying positions in the orchard and buildings just forward of the crossroads and extending at least 2-300m either side of the main route. As a roadblock, their goal will likely be to delay our advance while inflicting some casualties.	半小时前，我军经试探查明，这是一处由步兵据守的路障，配有机枪和“巴祖卡”火箭筒。敌军占据着十字路口前方的果园和建筑物，阵地沿主路两侧各延伸至少200至300米。既然只是路障，其目的很可能是迟滞我军推进，并造成一些伤亡。
+Peiper is demanding that the road be opened quickly. Capture the Crossroads ground objective and destroy any American forces found. The limited visibility will make it possible to approach the crossroads, but with visibility steadily improving take care not to be caught exposed out in the open.	派普要求迅速打通道路。占领Crossroads（十字路口）地面目标，消灭发现的一切美军。能见度有限，有利于接近十字路口；但能见度正在稳步好转，注意不要暴露在开阔地上。
+The high ground to the left of the main road is covered with soft peat and marsh. The low ground to the right carries a stream and is again soft and marshy. While dismounted infantry can be pushed through these areas, there is a good chance that vehicles will become bogged in the soft ground.	主路左侧的高地遍布松软的泥炭和沼泽。右侧低地有一条溪流经过，同样松软泥泞。徒步步兵可以通过这些地段，车辆则很可能陷入软地。
+The early morning darkness, mist, and rain has limited visibility to around 80 meters. As the sun rises, visibility will increase to around 280 meters over the next 45 minutes.	清晨天色昏暗，又有薄雾和降雨，能见度仅约80米。随着太阳升起，能见度将在45分钟内增至约280米。
+# 02 Command Decisions
+Briefing:  Command Decisions	简报：临阵抉择	center
+1600, December 17, 1944	1944年12月17日，16时
+After dismantling the American roadblock past Honsfeld, the Spitze continued into Büllingen earlier this morning. After a chaotic drive through the town and several wrong turns, the Kampfgruppe continued west. Intelligence gathered from prisoners indicated that an American command post was at Ligneuville; this caused a change in direction, as the Spitze moved to a road system between Rollbahns C and D in order to capture the post. After fighting through a small defensive position, the Spitze arrived at the Ligneuville hotel only moments too late, with the command staff's cigars still smoldering in the dining room. The hotel manager assured us that the Americans would be back by Christmas. In the confusion of capturing Ligneuville, Peiper in his Kübelwagon was almost blown up by an American Sherman tank, but the town was quickly cleared and the Kampfgruppe continued the advance west.	今天早些时候，尖兵队摧毁洪斯费尔德以西的美军路障，继续开进比林根。部队在镇内一片混乱地穿行，几次拐错弯，随后战斗群继续西进。从战俘口中得到的情报表明，利尼厄维尔设有美军指挥所；尖兵队因此改变方向，转入C号与D号进军路线之间的道路网，以夺取该指挥所。尖兵队打垮一处小型防御阵地，赶到利尼厄维尔的旅馆，却只晚了片刻：餐厅里，指挥所人员的雪茄还在冒烟。旅馆经理向我们断言，美国人圣诞节前就会回来。攻占利尼厄维尔时一片混乱，派普乘坐的“桶车”险些被一辆美军“谢尔曼”坦克击毁，但该镇很快便被肃清，战斗群继续向西推进。
+With little resistance detected to the west, Kampfgruppe Peiper will continue driving along the Ligneuville-Stavelot-Trois Ponts-Werbomont road instead of moving back onto Rollbahn C. The next town to our west is Stavelot, which possesses a critical bridge across the Ambleve river. As the lead elements of the Spitze climb the last hill to Stavelot, an American sentry yells out "Halt!" and small arms fire is exchanged. After pausing to survey the area, scouts report that there is a high amount of vehicle activity in Stavelot. Darkness is fast approaching, and you do not know what awaits you around the bend in the road. You have a decision to make: does the Kampfgruppe press on to attack Stavelot in the evening, or will you stop to rest, reorganize, and scout over the night?	西面几乎没有发现抵抗，派普战斗群将继续沿利尼厄维尔—斯塔沃洛—特鲁瓦蓬—韦尔博蒙公路前进，不再返回C号进军路线。西面的下一座城镇是斯塔沃洛，那里有一座横跨昂布莱沃河的关键桥梁。尖兵队先头分队爬上通往斯塔沃洛的最后一座山丘时，一名美军哨兵大喊“站住！”，双方随即以轻武器交火。部队停下来观察周围情况，侦察兵报告说，斯塔沃洛镇内车辆活动频繁。夜幕即将降临，你不知道道路转弯处后面有什么在等着你。现在你必须作出抉择：战斗群是继续前进，当晚就进攻斯塔沃洛，还是停下来休息、整顿，并在夜间进行侦察？
+IF YOU WISH TO STOP FOR THE NIGHT AND REST/REORGANIZE:	若要停下过夜，休息整顿：
+- Capture Lodomez and then stop. DO NOT capture Richard. After capturing Lodomez, Cease Fire to end the scenario prematurely. You will still earn a victory.	- 占领Lodomez（洛多梅）后停止前进，切勿占领Richard（里夏尔）。占领Lodomez后按“Cease Fire”（停火），提前结束本关，仍可取得胜利。
+IF YOU WISH TO PUSH FORWARD AND ATTACK STAVELOT IMMEDIATELY:	若要继续前进，立即进攻斯塔沃洛：
+- Capture both objectives: Lodomez and Richard. You MUST hold BOTH objectives in order to follow this decision!	- 占领两个目标：Lodomez和Richard。必须同时守住两处目标，这一决定才会生效！
+x1 Platoon Pz IV	四号坦克排×1
+x1 Engineer Squad	工兵班×1
+x1 Rifle Platoon of 10th Company	第10连的步兵排×1
+10th Company HQ	第10连连部
+We do not have any information on the enemy in front of us. So far only small arms fire has been reported in front of the column, but there is heavy vehicle traffic in Stavelot.	我们对前方敌军一无所知。迄今为止，纵队前方只报告有轻武器射击，但斯塔沃洛镇内车辆往来频繁。
+Move forward cautiously and take the village of Lodomez. You will not have any indirect fire support, so tank cannons and machine guns will have to suffice. Beware of bends in the road, which are perfect places for anti-tank ambushes. The terrain is steep and the ground is treacherous, so it is advisable to stay close to the road.	谨慎前进，拿下洛多梅村。你没有任何间瞄火力支援，只能依靠坦克炮和机枪。警惕道路转弯处，那里是反坦克伏击的绝佳地点。这里地势陡峭，地面难行，最好不要远离道路。
+You have a decision to make:	你必须作出抉择：
+STOP FOR THE NIGHT:	停下过夜：
+- Accomplished by capturing Lodomez.	- 条件：占领Lodomez。
+- PROS: The Kampfgruppe will be able to reorganize and rest, while getting a better picture of what American forces are defending Stavelot. Troops fatigue levels will be improved over the next several days, while ammunition resupply, vehicle repair, and personnel replacement will be slightly better.	- 利：战斗群可以整顿、休息，同时更清楚地掌握斯塔沃洛守军的情况。今后几天，部队的疲劳状况会有所改善，弹药补给、车辆修理和兵员补充也会略好一些。
+- CONS: However, this course of action will cost the Kampfgruppe precious time that the Americans can use to better organize their defenses.	- 弊：这一方案将耗费战斗群的宝贵时间，美军可以借此更好地组织防御。
+PUSH FORWARD AND ATTACK STAVELOT:	继续前进，进攻斯塔沃洛：
+- Accomplished by capturing Richard in addition to Lodomez.	- 条件：占领Lodomez，并占领Richard。
+- PROS: This decision will allow us to attack Stavelot this evening, potentially saving the Kampfgruppe many hours. In this operation, time saved is invaluable. The faster we can move, the harder it will be for the Americans to form an effective defense.	- 利：我们今晚就能进攻斯塔沃洛，有可能为战斗群节省许多小时。在这次行动中，省下的时间无比宝贵。我们前进得越快，美军就越难组织起有效防御。
+- CONS: Attacking, capturing, and securing Stavelot will take the better part of the night to accomplish. Your men are already braced for many sleepless nights in the days ahead. Fatigue levels for the following days will be increased, reducing the effectiveness of many units under your command. We also do not know what American forces are in the town ahead of us.	- 弊：进攻、占领并控制斯塔沃洛，将耗去大半个夜晚。你的部下已经准备好在今后几天里熬过许多不眠之夜。此后几天，疲劳程度将会加重，你麾下许多部队的战斗力会因此下降。我们也不知道前方镇内有哪些美军部队。
+# 03 Command Decisions
+Despite the trouble posed by an American roadblock near Büllingen, rapid progress was made after the roadblock was finally cleared. After a chaotic drive through Büllingen and several wrong turns, the Kampfgruppe continued west. Intelligence gathered from prisoners indicated that an American command post was at Ligneuville; this caused a change in direction, as the Spitze moved to a road system between Rollbahns C and D in order to capture the post. After fighting through a small defensive position, the Spitze arrived at the Ligneuville hotel only moments too late, with the command staff's cigars still smoldering in the dining room. The hotel manager assured us that the Americans would be back by Christmas. In the confusion of capturing Ligneuville, Peiper in his Kübelwagon was almost blown up by an American Sherman tank, but the town was quickly cleared and the Kampfgruppe continued the advance west.	比林根附近的一处美军路障带来了麻烦，但路障终被清除之后，部队进展迅速。部队在比林根镇内一片混乱地穿行，几次拐错弯，随后战斗群继续西进。从战俘口中得到的情报表明，利尼厄维尔设有美军指挥所；尖兵队因此改变方向，转入C号与D号进军路线之间的道路网，以夺取该指挥所。尖兵队打垮一处小型防御阵地，赶到利尼厄维尔的旅馆，却只晚了片刻：餐厅里，指挥所人员的雪茄还在冒烟。旅馆经理向我们断言，美国人圣诞节前就会回来。攻占利尼厄维尔时一片混乱，派普乘坐的“桶车”险些被一辆美军“谢尔曼”坦克击毁，但该镇很快便被肃清，战斗群继续向西推进。
+- Capture both objectives: Lodomez and Richard.	- 占领两个目标：Lodomez和Richard。
+# 04 Bridge over the Ambleve: Part 1
+Briefing:  Bridge over the Ambleve: Part 1	简报：昂布莱沃河桥（上）	center
+0730, December 18, 1944	1944年12月18日，7时30分
+With the decision made to stop for the night on the hill to the east of Stavelot, the Kampfgruppe received a welcome opportunity to rest and reorganize. The march order of the column was reorganized, with 11th Panzergrenadier Company and 2nd Panzer Company taking the lead in place of the Spitze. This arrangement has been made in preparation for a dawn assault on Stavelot. The capture of Stavelot is essential for the continuation of the mission, as the town contains a bridge crossing the Ambleve river.	战斗群决定在斯塔沃洛以东的山丘上停下过夜，得到了难得的休息和整顿机会。纵队的行军序列经过调整，由第11装甲掷弹兵连和第2装甲连取代尖兵队打头阵，为拂晓突击斯塔沃洛做好准备。斯塔沃洛镇内有一座横跨昂布莱沃河的桥梁，要继续执行任务，就必须攻占该镇。
+The attack on Stavelot will happen in two phases. Beginning at 0500, 11th Panzergrenadier Company, supported by 9th Pioneer Company and 12th Heavy Company, will advance towards Stavelot. Aided by the morning low visibility, the advance will secure the south bank of the river and the southeast portion of Stavelot, and contest ownership of the bridge. After this mission is accomplished, the second phase will begin and 2nd Panzer Company accompanied by Panzergrenadiers will attack across the bridge and open a corridor through Stavelot to the west.	对斯塔沃洛的进攻分两个阶段进行。5时起，第11装甲掷弹兵连在第9工兵连和第12重武器连支援下，向斯塔沃洛推进。部队将借助清晨的低能见度，控制河流南岸和斯塔沃洛东南部，并争夺桥梁。完成这一任务后，第二阶段随即开始：第2装甲连在装甲掷弹兵伴随下冲过桥梁，打通一条穿过斯塔沃洛向西的走廊。
+Secure the south side of the Ambleve bridge by capturing and occupying the three South Bank objectives.	占领3个South Bank（南岸）目标并派兵据守，控制昂布莱沃河桥南侧。
+Touch the bridge objective to verify that it is clear of demolitions.	到达桥梁目标处，确认桥上没有安放炸药。
+If possible, establish a foothold on the north bank by capturing the buildings immediately past the bridge. Accomplishing this objective is optional, but will put us on a better footing in the following attack on Stavelot.	如有可能，占领紧靠桥梁另一端的建筑物，在北岸建立立足点。这是可选目标，但若能完成，我们在随后进攻斯塔沃洛时将处于更有利的位置。
+11th Panzergrenadier Company forms the core of the force:	第11装甲掷弹兵连是主力：
+    x1 11th Company HQ	    第11连连部×1
+    x2 Rifle Platoon (mounted)	    步兵排×2（乘车）
+    x1 Heavy Platoon	    重武器排×1
+We also have support from 12th Heavy Company:	第12重武器连也提供支援：
+    x1 12th Company HQ	    第12连连部×1
+    x1 Cannon Section (x2 SPW 251/9 Stummel)	    火炮分排×1（Sd.Kfz. 251/9“短管”×2）
+    x1 Heavy Mortar Platoon	    重型迫击炮排×1
+1st Platoon of the 9th Pioneer Company is also in support:	第9工兵连第1排也提供支援：
+    x2 Pioneer Squad (mounted)	    工兵班×2（乘车）
+Fire support consists of the company medium mortars and the battalion heavy mortars.	火力支援包括连属中型迫击炮和营属重型迫击炮。
+You will not receive any reinforcements for this mission.	本关你不会得到任何增援。
+Due to the early morning darkness and mist, we do not have detailed information on American forces in Stavelot. Scouting during the night revealed that most American forces detected last evening were in motion towards the north, and are now gone. Infantry and combat engineers manned several roadblocks south of the river, but these were withdrawn during the night. No tanks have been detected in the area. However, several hours ago the sounds of motorized transport were heard arriving in the town: it is likely that the Americans have just received reinforcements.	清晨天色昏暗，又有薄雾，我们没有掌握斯塔沃洛美军的详细情况。夜间侦察表明，昨晚发现的美军大部正在向北移动，现已离开。步兵和战斗工兵曾在河南岸据守几处路障，但已在夜间撤走。这一地区没有发现坦克。不过，几小时前传来汽车运输队驶入镇内的声音，美军很可能刚刚得到增援。
+Visibility is severely restricted, so you will have to advance carefully lest your forces blunder into American positions. Capture the three South Bank objectives and eject the Americans from the south side of the river. You will need to comb the objectives thoroughly for any enemy troops hiding in buildings.	能见度极低，必须小心前进，以免部队误入美军阵地。占领3个South Bank目标，把美军逐出河南岸。你需要仔细搜索各目标，找出藏在建筑物里的敌军。
+After the south bank has been secured, touch the bridge objective. It does not need to be occupied. The bridge will certainly be heavily defended.	控制南岸后，派部队到达桥梁目标处，无须据守。桥梁必定有重兵防守。
+After securing the south bank and touching the bridge, you will need to decide whether you want to attempt to make a foothold on the north side of the bridge. Doing so will put the next attack on Stavelot in a better position, but you risk inflicting too many casualties on 11th Company, which has many battles still in the future. This is an optional objective; you can still accomplish your mission without capturing the north bank.	控制南岸并到达桥梁目标处之后，你必须决定是否尝试在桥北建立立足点。这样做可以使下一次进攻斯塔沃洛处于更有利的位置，但第11连有可能伤亡过大，而该连今后还有许多仗要打。这是可选目标；即使不占领北岸，你仍能完成任务。
+DO NOT attempt to push further and capture Stavelot. The following Panzer attack in the next mission will accomplish that.	切勿试图继续前进、攻占斯塔沃洛。这项任务将由下一关的坦克进攻完成。
+Early morning darkness and mist has restricted visibility to almost point-blank ranges. Your units will hear the enemy before they see them. However, units firing their weapons will become visible from a further distance due to muzzle flash, so gunfights may suddenly happen over longer distances.	清晨天色昏暗，又有薄雾，能见度几乎只剩抵近距离。你的部队会先听到敌人，然后才看到敌人。不过，部队开火时，枪口焰和炮口焰会使其在更远处暴露，因此较远距离上也可能突然爆发交火。
+DECISION LOG:	决策记录：
+1. You decided to stop to rest and reorganize on the night of December 17 before attacking Stavelot. Troops fatigue levels, ammunition resupply, vehicle repair, and personnel replacement levels are improved. However, this stop has cost you time.	1. 你决定在12月17日夜间停下休息整顿，之后再进攻斯塔沃洛。部队的疲劳状况、弹药补给、车辆修理和兵员补充均有所改善。但是，这次停留耗费了时间。
+# 05 Bridge Over The Ambleve: Part 2
+Briefing:  Bridge Over The Ambleve: Part 2	简报：昂布莱沃河桥（下）	center
+0845, December 18, 1944	1944年12月18日，8时45分
+The attack on Stavelot is underway, and the decisive phase is about to begin. Earlier this morning, 11th Panzergrenadier Company drove through the fog and began the attack on Stavelot. 11th Company promptly crippled two American infantry platoons that blundered into their advance southeast of the town. Although unable to capture the bridge and establish a foothold on the north bank, 11th Company has secured the southern side of the Ambleve river in Stavelot and has verified that the bridge is free of explosives.	对斯塔沃洛的进攻正在进行，决定性阶段即将开始。今天清晨，第11装甲掷弹兵连穿过浓雾，开始进攻斯塔沃洛。两个美军步兵排在镇东南误打误撞，闯入第11连的前进路线，很快便被该连重创。第11连虽未能夺取桥梁并在北岸建立立足点，但已控制斯塔沃洛的昂布莱沃河南岸，并确认桥上没有炸药。
+2nd Panzer Company has been dispatched to join the assault and strike across the Stavelot bridge. A passage through Stavelot to the west must be secured as soon as possible. Securing the Bridge, Passage, Junction, and Exit objectives will clear a road through the town so that a rapid advance can begin immediately.	第2装甲连已奉命加入突击，冲过斯塔沃洛桥。必须尽快打通一条穿过斯塔沃洛向西的通道。控制Bridge（桥梁）、Passage（通道）、Junction（路口）和Exit（出口）目标，就能肃清一条穿镇道路，以便立即开始快速推进。
+IF YOU WISH TO PRIORITIZE MOVING WEST THROUGH STAVELOT (EMPHASIZE SPEED):	若要优先穿过斯塔沃洛西进（速度优先）：
+- Secure a corridor through south Stavelot by capturing and holding the Bridge, Passage, Junction, and Exit objectives. DO NOT capture the Square objective. You will still earn a victory.	- 占领并守住Bridge、Passage、Junction和Exit目标，在斯塔沃洛南部打通一条走廊。切勿占领Square（广场）目标，仍可取得胜利。
+IF YOU WISH TO EXPLORE NORTH FOR FUEL DEPOTS TO CAPTURE (EMPHASIZE FUEL):	若要向北搜寻并夺取油库（燃料优先）：
+- Capture all marked ground objectives. You MUST capture all objectives (Bridge, Corridor, Junction, Exit, and Square) in order activate this decision.	- 占领所有标出的地面目标。必须占领全部目标：Bridge、Corridor（即Passage）、Junction、Exit和Square，这一决定才会生效。
+11th Panzergrenadier Company is already in contact with the enemy and established on the south bank of the Ambleve river. Supporting them is at the town is 1st Platoon of the 9th Pioneer Company. Located further up the hill are elements of the 12th Heavy Company.	第11装甲掷弹兵连已与敌军接触，并在昂布莱沃河南岸站稳脚跟。第9工兵连第1排在镇内支援该连。第12重武器连一部位于后方山坡更高处。
+1st Platoon of 2nd Panzer Company, 1st Battalion, 1st SS Panzer Regiment, has arrived on the road up the hill. The rest of 2nd Panzer Company, two more platoons of Panthers, are snarled up with traffic on the narrow road. They, along with Wirbelwind flak support and more combat engineers, will arrive at the battlefield from the east over the next 10-30 minutes.	党卫军第1装甲团第1营第2装甲连第1排已到达山坡上方的道路。第2装甲连其余兵力，即另外两个“黑豹”排，因道路狭窄而堵在车流中。这些坦克将与提供防空支援的“旋风”自行高射炮和更多战斗工兵一起，在10至30分钟内从东面抵达战场。
+Initial fire support consists of the company and battalion mortars, plus the regimental cannon company. Towed artillery assets are still deploying forward to provide fires, and two 105mm batteries will be available within 30 minutes.	最初的火力支援包括连属和营属迫击炮，以及团属步兵炮连。牵引式火炮仍在前移展开，准备提供火力；30分钟内将有两个105毫米炮兵连可用。
+Prisoners captured from the American platoons fought earlier this morning tell us that we are fighting the C Company of the 202nd Engineer Battalion, and A Company of the 526th Armored Infantry Battalion. C/202 and A/526 were badly damaged in the fighting earlier today, but they have now been reinforced with troops from a tank destroyer battalion.	今天清晨与我军交战的美军步兵排中，有人被俘。据战俘供称，我们的对手是第202工兵营C连和第526装甲步兵营A连。C/202和A/526在今天早些时候的战斗中损失惨重，但现已得到一个坦克歼击营部分兵力的增援。
+The fighting earlier today revealed that the engineers have placed anti-tank mines at choke points within Stavelot.	今天早些时候的战斗表明，敌军工兵已在斯塔沃洛镇内的咽喉地段布设反坦克地雷。
+WARNING: You are in direct contact with the enemy at scenario start! Although the early morning mist is currently hiding troops within concealed positions, any sort of gun fight or move across the bridge will trigger a firefight. Place your units at setup accordingly.	警告：本关一开始，你就与敌军直接接触！清晨的薄雾目前掩护着隐蔽阵地内的部队，但任何交火或过桥的举动都会引发激战。请据此在部署阶段安排部队。
+The Stavelot Bridge must be captured first in order to cross the river. The square will likely be the most heavily defended location, but only needs to be captured if you plan to scout north for fuel. Afterwards you will need to proceed west through the town, capturing each marked objective, and thoroughly clearing it for American soldiers. Caution will need to be balanced with speed because of the fog and tight quarters within the town.	要渡河，必须先夺取斯塔沃洛桥。广场很可能是防守最严密的地点，但只有打算向北搜寻燃料时才需要占领。随后须向西穿过镇区，逐一占领标出的目标，并彻底肃清其中的美军士兵。镇内有雾，街巷狭窄，必须兼顾谨慎与速度。
+An American tank destroyer unit is operating somewhere in the area. Watch your flanks as the sun rises and visibility increases.	一支美军坦克歼击部队正在这一地区某处活动。太阳升起、能见度提高后，要注意侧翼。
+IMMEDIATELY MOVE WEST THROUGH STAVELOT (EMPHASIZE SPEED):	立即穿过斯塔沃洛西进（速度优先）：
+- Accomplished by NOT capturing the Square objective.	- 条件：不占领Square目标。
+- PROS: The Kampfgruppe will immediately head west after clearing a corridor through Stavelot. This allows us to keep moving to our objectives before the Americans can organize a more effective defense.	- 利：在斯塔沃洛打通走廊后，战斗群将立即西进。我们可以继续向目标前进，不给美军组织更有效防御的时间。
+- CONS: Moving west immediately will eliminate any chances of finding more American fuel dumps to pillage. We will have to keep the supply lines through Stavelot open at all costs, or we will run out of fuel within days.	- 弊：立即西进，就再无机会找到更多可供夺取的美军油库。我们必须不惜一切代价保持穿过斯塔沃洛的补给线畅通，否则燃料几天内就会耗尽。
+EXPLORE NORTH FOR FUEL DEPOTS TO CAPTURE (EMPHASIZE FUEL):	向北搜寻并夺取油库（燃料优先）：
+- Accomplished by capturing ALL ground objectives: Bridge, Corridor, Junction, Exit, and Square.	- 条件：占领全部地面目标：Bridge、Corridor（即Passage）、Junction、Exit和Square。
+- PROS: If we can locate an American fuel dump to capture, we will have some degree of freedom from supply lines for the short term. Our Panzers will be to more flexibly maneuver without having to worry about running out of fuel, which will allow us to push more King Tigers to the front of the advance.	- 利：如能找到并夺取一座美军油库，我们短期内就可在一定程度上摆脱对补给线的依赖。坦克能够更灵活地机动，不必担心燃料耗尽，我们也就能把更多“虎王”调到推进前沿。
+- CONS: We will have to clear American defenses in the northern half of Stavelot in order to scout north. This will doubtless cost us more casualties that will be missed in the coming battles. In addition, it will take time to locate any fuel dumps, secure their fuel, and bring it back to the Kampfgruppe. This is time that could have been spent moving west, and time that the Americans will use to marshal more forces.	- 弊：要向北侦察，就必须肃清斯塔沃洛北半部的美军防御。这无疑会增加伤亡，而在今后的战斗中，我们将痛感兵力不足。此外，寻找油库、控制燃料并运回战斗群都需要时间。这些时间本可用来西进，美军也会趁机集结更多兵力。
+Visibility is currently at about 450 meters with a light mist, but the sun is starting to rise and with it visibility will increase. Muzzle flashes will be visible from longer distances, so gunfights may suddenly expand.	目前有轻雾，能见度约450米，但太阳正在升起，能见度将随之提高。枪口焰和炮口焰在更远处也能看见，因此交火范围可能突然扩大。
+# 06 Bridge Over The Ambleve: Part 2
+The attack on Stavelot is underway, and the decisive phase is about to begin. Earlier this morning, 11th Panzergrenadier Company drove through the fog and began the attack on Stavelot. 11th Company promptly crippled two American infantry platoons that blundered into their advance southeast of the town. 11th Company was able to capture the bridge across the Ambleve river and establish a foothold on the north bank, while also verifying that the bridge is free of explosives.	对斯塔沃洛的进攻正在进行，决定性阶段即将开始。今天清晨，第11装甲掷弹兵连穿过浓雾，开始进攻斯塔沃洛。两个美军步兵排在镇东南误打误撞，闯入第11连的前进路线，很快便被该连重创。第11连成功夺取昂布莱沃河上的桥梁，在北岸建立了立足点，并确认桥上没有炸药。
+11th Panzergrenadier Company is already in contact with the enemy and established on the south bank of the Ambleve river, along with a foothold adjacent to the bridge on the north bank. Supporting them is at the town is 1st Platoon of the 9th Pioneer Company. Located further up the hill are elements of the 12th Heavy Company.	第11装甲掷弹兵连已与敌军接触，并在昂布莱沃河南岸站稳脚跟，在北岸桥头也有一处立足点。第9工兵连第1排在镇内支援该连。第12重武器连一部位于后方山坡更高处。
+WARNING: You are in direct contact with the enemy at scenario start! Although the early morning mist is currently hiding troops within concealed positions, any sort of gun fight or move across open ground will trigger a firefight. Place your units at setup accordingly.	警告：本关一开始，你就与敌军直接接触！清晨的薄雾目前掩护着隐蔽阵地内的部队，但任何交火或穿越开阔地的举动都会引发激战。请据此在部署阶段安排部队。
+# 07 Rushing Stavelot
+Briefing:  Rushing Stavelot	简报：强袭斯塔沃洛	center
+1700, December 17, 1944	1944年12月17日，17时
+The decision has been made to press on and attack Stavelot immediately. The capture of Stavelot is essential for the continuation of the operation, as the town contains a bridge crossing the Ambleve river.	我们已决定继续前进，立即进攻斯塔沃洛。斯塔沃洛镇内有一座横跨昂布莱沃河的桥梁，要继续执行作战行动，就必须攻占该镇。
+A passage through Stavelot to the west must be secured before darkness stops the attack. Securing the Bridge, Passage, Junction, and Exit objectives will clear a road through the town so that a rapid advance can begin in the morning.	必须赶在天黑迫使进攻停止之前，打通一条穿过斯塔沃洛向西的通道。控制Bridge（桥梁）、Passage（通道）、Junction（路口）和Exit（出口）目标，就能肃清一条穿镇道路，以便明早开始快速推进。
+The Panzerspitze and Spitze Company are still leading the Kampfgruppe. Without time to reorganize the column, or wait for the rest to catch up before darkness falls, they must lead the attack on Stavelot without support from the rest of the Kampfgruppe.	装甲尖兵和尖兵连仍走在战斗群最前面。天黑之前，已来不及调整纵队，也来不及等待其余部队跟上。他们必须在没有战斗群其他部队支援的情况下，率先进攻斯塔沃洛。
+The entire Spitze is present for the attack:	尖兵队全员参加进攻：
+x1 Pz IV Platoon	四号坦克排×1
+Fire support consists of the company medium mortars. Because of the rapid advance and difficult terrain, battalion and Kampfgruppefire firesupport assets will not be set up in time to assist with the attack.	火力支援只有连属中型迫击炮。由于推进迅速、地形难行，营属和战斗群的火力支援兵器来不及展开，无法支援此次进攻。
+The Kampfgruppe captured a few prisoners from the roadblock that preceeded the town, and learned that elements of a combat engineer company defend the town. In the darkness, headlights can be seen travelling through Stavelot, moving within and around the town, heading generally north. No other information on the enemy is available.	战斗群在镇外的路障处抓获几名战俘，得知守卫该镇的是一个战斗工兵连的部分兵力。黑暗中，可以看到车灯在斯塔沃洛镇内和四周移动，大体向北驶去。除此之外，没有其他敌情。
+The Stavelot Bridge must be captured first in order to cross the river. The bridge will likely be the most heavily defended spot. Afterwards you will need to proceed west through the town, capturing each marked objective, and thoroughly clearing it for American soldiers. The fighting will be close quarters but caution will need to be balanced with speed because darkness is rapidly closing in, and Panzers will vanish into a dark town containing enemy infantry.	要渡河，必须先夺取斯塔沃洛桥。桥梁很可能是防守最严密的地点。随后须向西穿过镇区，逐一占领标出的目标，并彻底肃清其中的美军士兵。战斗将在近距离进行，但必须兼顾谨慎与速度：夜幕正迅速降临，坦克一旦驶入藏有敌军步兵的漆黑镇区，就会有去无回。
+We believe that motorized American forces of unknown composition are on the move in the area, either moving into Stavelot or moving north to Malmedy. Be on the lookout for moving convoys from any road.	我们认为，有编成不明的美军摩托化部队正在这一地区移动，不是开进斯塔沃洛，就是向北前往马尔默迪。留意任何道路上行进的车队。
+Visibility is currently at about 250 meters, but night is rapidly falling. The air is relatively clear, so muzzle flashes will be visible from any distance: gunfights may suddenly expand to long distances.	目前能见度约250米，但夜幕正迅速降临。空气较为清澈，任何距离上都能看见枪口焰和炮口焰，因此交火可能突然扩展到远距离。
+This is the last mission you will use the Spitze formations in this campaign.	本关是你在这场战役中最后一次使用尖兵队各分队。
+1. You decided to attack Stavelot immediately on the evening of December 17. Your troops will experience higher fatigue and disruptions to resupply and replacements. However, we have gained valuable time by making a speedy capture of Stavelot.	1. 你决定在12月17日傍晚立即进攻斯塔沃洛。你的部队将更加疲劳，补给和兵员补充也会受到干扰。但是，我们迅速攻占斯塔沃洛，赢得了宝贵时间。
+# 08 Storm on Stoumont
+Briefing:  Storm on Stoumont	简报：斯图蒙风暴	center
+0720, December 19, 1944	1944年12月19日，7时20分
+The past 24 hours have been eventful. A corridor was swiftly opened through Stavelot and the Kampfgruppe began flowing west across the Ambleve river. The American forces to the north were left unmolested in order to emphasize a speedy dash to the Meuse river. Later in the day, the Americans withdrew north of their own according. A scout force from the Kampfgruppe eventually followed them up the Francorchamps road, and found a massive American fuel dump that had been set on fire to prevent us from capturing it. If our Panzers will continue to run, we will have to keep the Stavelot corridor open for resupply.	过去24小时波折不断。我军迅速打通穿过斯塔沃洛的走廊，战斗群开始源源不断地渡过昂布莱沃河西进。为了全速冲向默兹河，我们没有理会北面的美军。当天晚些时候，美军自行向北撤退。战斗群的一支侦察分队后来沿弗朗科尔尚公路跟踪北上，发现一座巨大的美军油库，但敌军为防止其落入我军之手，已将它点燃。要让坦克继续行驶，我们就必须保持斯塔沃洛走廊畅通，以便补给。
+After pushing through Stavelot, lead elements of the Kampfgruppe quickly reached Trois Ponts, where American engineers blew up the bridges leading west, mere minutes before capture. Unable to fix these bridges, the Kampfgruppe detoured and turned right to follow the north side of the Ambleve river. Upon reaching La Gleize, the Kampfgruppe turned southwest and crossed the Ambleve, aiming to return to the Werbomont road. At Cheneux the cloud cover cleared, and our Flakpanzers protected us from marauding Allied aircraft for hours. Despite the best efforts of the Flakpanzers, the Kampfgruppe column was badly damaged and more hours were lost.	穿过斯塔沃洛后，战斗群先头部队迅速抵达特鲁瓦蓬。就在我军即将夺取西去的桥梁前几分钟，美军工兵将桥炸毁。战斗群无法修复这些桥梁，只得绕道右转，沿昂布莱沃河北岸前进。到达拉格莱兹后，战斗群转向西南，渡过昂布莱沃河，打算重返韦尔博蒙公路。在舍讷，云层散开，盟军飞机四处袭扰，自行高射炮连续数小时掩护我军。尽管自行高射炮竭尽全力，战斗群的纵队仍遭重创，又损失了几个小时。
+After reorganizing at Cheneux, the Kampfgruppe arrived at Habiemont to cross the Lienne bridge, which would have put us back on track to the Meuse. As the bridge came into view, however, disaster struck. American engineers were already at the bridge, and blew it up right in the face of our tanks. An enraged Peiper shouted, "Those damned engineers! Those damned engineers!"	在舍讷整顿后，战斗群抵达阿比耶蒙，准备经利安河桥过河，重新踏上通往默兹河的道路。然而，桥梁刚刚映入眼帘，灾难便降临了。美军工兵早已守在桥边，当着我军坦克的面把桥炸毁。派普怒不可遏，大喊：“该死的工兵！该死的工兵！”
+With no other bridges available that could support the weight of our Panzers, the Kampfgruppe backtracked to La Gleize, and the plan turned to driving west through Stoumont, along the north bank of the Ambleve. Darkness was falling, and the forces at La Gleize stopped for the night. On a dark and foggy December 19 morning, the Kampfgruppe has struck out to assault Stoumont.	附近再没有其他桥梁能够承受我军坦克的重量，战斗群只得折回拉格莱兹，计划也改为沿昂布莱沃河北岸经斯图蒙西进。夜幕降临，拉格莱兹的部队停下过夜。12月19日清晨，天色昏暗，浓雾弥漫，战斗群已经出动，准备强攻斯图蒙。
+Primary objective: Capture and hold all marked ground objectives.	主要目标：占领并守住所有标出的地面目标。
+Secondary objective: Destroy American forces.	次要目标：消灭美军。
+Secondary objective: Minimize your own casualties. Capturing ground has priority.	次要目标：尽量减少自身伤亡。以占领地面目标为先。
+FAILING THIS MISSION WILL RESULT IN IMMEDIATE CAMPAIGN LOSS.	本关失败将直接导致整场战役失败。
+The backbone of the assault is 11th Panzergrenadier Company and 2nd Panzer Company, accompanied by a company of Fallschirmjäger from Panzer Brigade 150. Lacking transport and picked up by Peiper during the advance, these parachute infantry are hitching a ride on our Panzers. 12th Heavy Company and 9th Pioneer Company are also accompanying the assault.	此次突击以第11装甲掷弹兵连和第2装甲连为骨干，并有第150装甲旅的一个伞兵连随同作战。这些伞兵没有运输车辆，是派普在推进途中收编的，现搭乘我军坦克前进。第12重武器连和第9工兵连也随同突击。
+The attack will be personally supervised by Obersturmbannführer Peiper, accompanied by 3rd Panzergrenadier Battalion commander Hauptsturmführer Diefenthal, and 1st Panzer Battalion commander Sturmbannführer Poetschke.	此次进攻由党卫队中校派普亲自督战，随行的有第3装甲掷弹兵营营长、党卫队上尉迪芬塔尔，以及第1装甲营营长、党卫队少校波奇克。
+Force:	兵力：
+    11th Panzergrenadier Company	    第11装甲掷弹兵连
+    12th Heavy Company	    第12重武器连
+    12th Company, Fallschirmjäger Regiment z.b.V., Panzer Brigade 150	    第150装甲旅z.b.V.特种伞兵团第12连
+    10th Flak Company (-)	    第10高射炮连（欠）
+    9th Pioneer Company	    第9工兵连
+    x2 Forward Observer Section	    前进观察员分排×2
+This force will arrive in several waves.	以上兵力将分几批抵达。
+Your fire support consists of five medium mortars, the battalion heavy mortars, and two batteries of 105mm howitzers from the 1st SS Panzer Artillery Battalion. In approximately 45 minutes, another artillery battery will become available to you.	你的火力支援包括5门中型迫击炮、营属重型迫击炮，以及党卫军第1装甲炮兵营的两个105毫米榴弹炮连。大约45分钟后，还有一个炮兵连可供你使用。
+Reconnaissance conducted over the previous night has revealed that American infantry, approximately battalion strength, arrived overnight at Stoumont and have set up defenses within the town to block us from advancing west. It is unknown what support they have.	昨夜的侦察表明，约一个营的美军步兵已连夜抵达斯图蒙，并在镇内设防，阻挡我军西进。其支援兵力不明。
+An early morning reconnaissance hit a minefield deployed just to the east of the town, losing one vehicle. You should be prepared for mines in the open field and along road entrances to the town.	今天清晨，一支侦察分队在镇东不远处闯入雷区，损失一辆车。开阔地和入镇道路沿线都可能有地雷，应有所准备。
+A sizeable American force holds the town, and is in good defensive terrain. Winning this battle will require a determined and deliberate assault. The morning darkness and mist will allow you to close into close ranges before coming under fire.	镇内有一支规模可观的美军据守，占有利于防御的地形。要打赢这一仗，必须坚决而有条不紊地发起突击。清晨的昏暗和薄雾将使你能够在遭到射击之前逼近敌军。
+Prep the American defenses with artillery fire, and place your TRPs in the interior of the town, at likely defensive hubs. Tanks and infantry should slowly dismantle the American defenses building by building, using the low visibility to mass as much firepower against small pieces of the enemy at one time. Time is on your side for now, so don't rush this and take unnecessary casualties: the men will be needed in the future...	先以炮火打击美军防御，并把目标参考点（TRP）设在镇内可能的防御枢纽处。坦克和步兵应逐栋建筑、稳步瓦解美军防御，利用低能见度，每次集中尽可能多的火力对付小股敌军。目前时间对你有利，不要急于求成，徒增伤亡：今后还用得着这些士兵……
+Your mortars and on-map forces will not receive any resupply again during the campaign. You may want to ration your mortar ammunition in order to save some for the next mission.	在战役余下的时间里，你的迫击炮和地图内部队不会再得到任何补给。迫击炮弹药最好节约使用，为下一关留一些。
+2.You decided to move west immediately through Stavelot. The Kampfgruppe has gained valuable time with the speedy advance, but you will need to keep your supply lines open or you will run out of fuel.	2. 你决定立即穿过斯塔沃洛西进。战斗群迅速推进，赢得了宝贵时间，但你必须保持补给线畅通，否则燃料将会耗尽。
+# 09 Storm on Stoumont
+The past 24 hours have been eventful. A corridor was swiftly opened through Stavelot, but we delayed our advance west long enough to clear the rest of Stavelot and scout the routes north. This venture paid off, as we discovered a massive fuel dump on the Francorchamps road before the Americans could destroy it. We now have enough fuel for our lead elements to reach the Meuse, even if supply lines are temporarily cut. The additional fuel is also a boon for the King Tigers of 501st SS Heavy Panzer Battalion, who can now push some of their fuel-hungry vehicles to the front of the advance.	过去24小时波折不断。我军迅速打通穿过斯塔沃洛的走廊，但为了肃清斯塔沃洛其余地区并侦察北面道路，推迟了西进。这番冒险得到了回报：我们在弗朗科尔尚公路上发现一座巨大的油库，美军还没来得及将其销毁。现在，即使补给线暂时中断，我们的燃料也足以让先头部队抵达默兹河。对党卫军第501重装甲营的“虎王”来说，这批额外的燃料同样是一大助益，该营现在可以把部分耗油惊人的坦克调到推进前沿。
+    x2 King Tigers, 501st SS Heavy Panzer Battalion	    “虎王”×2，党卫军第501重装甲营
+2.You decided to scout north of Stavelot, and located a massive fuel dump! The captured fuel is enough to drive your Panzers all the way to the Meuse, even without an intact supply line. The extra fuel also means that several King Tigers can accompany the spearhead of your advance.	2. 你决定侦察斯塔沃洛以北，并找到一座巨大的油库！即使补给线中断，缴获的燃料也足以让你的坦克一路开到默兹河。有了这批额外的燃料，几辆“虎王”也能随你的先头部队一同前进。
+# 10 Storm on Stoumont
+1345, December 18, 1944	1944年12月18日，13时45分
+The past morning has been eventful. Last evening, the Panzerspitze hastily attacked Stavelot and caught the Americans off guard. A corridor was swiftly opened through Stavelot and the Kampfgruppe began flowing west across the Ambleve river. The American forces to the north were left unmolested in order to emphasize a speedy dash to the Meuse river. During the night, the Americans withdrew north of their own according. A scout force from the Kampfgruppe eventually followed them up the Francorchamps road in the early morning, and found a massive American fuel dump that had been set on fire to prevent us from capturing it. If our Panzers will continue to run, we will have to keep the Stavelot corridor open for resupply.	今天上午波折不断。昨晚，装甲尖兵仓促进攻斯塔沃洛，打了美军一个措手不及。我军迅速打通穿过斯塔沃洛的走廊，战斗群开始源源不断地渡过昂布莱沃河西进。为了全速冲向默兹河，我们没有理会北面的美军。夜间，美军自行向北撤退。战斗群的一支侦察分队后来于清晨沿弗朗科尔尚公路跟踪北上，发现一座巨大的美军油库，但敌军为防止其落入我军之手，已将它点燃。要让坦克继续行驶，我们就必须保持斯塔沃洛走廊畅通，以便补给。
+Beginning at first light, the Kampfgruppe left Stavelot, heading west. Lead elements of the Kampfgruppe quickly reached Trois Ponts, where American engineers blew up the bridges leading west, mere minutes before capture. Unable to fix these bridges, the Kampfgruppe detoured and turned right to follow the north side of the Ambleve river. Upon reaching La Gleize, the Kampfgruppe turned southwest and crossed the Ambleve, aiming to return to the Werbomont road.	天刚亮，战斗群便离开斯塔沃洛西进。战斗群先头部队迅速抵达特鲁瓦蓬。就在我军即将夺取西去的桥梁前几分钟，美军工兵将桥炸毁。战斗群无法修复这些桥梁，只得绕道右转，沿昂布莱沃河北岸前进。到达拉格莱兹后，战斗群转向西南，渡过昂布莱沃河，打算重返韦尔博蒙公路。
+After passing through Cheneux, the Kampfgruppe arrived at Habiemont to cross the Lienne bridge, which would have put us back on track to the Meuse. As the bridge came into view, however, disaster struck. American engineers were already at the bridge, and blew it up right in the face of our tanks. An enraged Peiper shouted, "Those damned engineers! Those damned engineers!"	穿过舍讷后，战斗群抵达阿比耶蒙，准备经利安河桥过河，重新踏上通往默兹河的道路。然而，桥梁刚刚映入眼帘，灾难便降临了。美军工兵早已守在桥边，当着我军坦克的面把桥炸毁。派普怒不可遏，大喊：“该死的工兵！该死的工兵！”
+With no other bridges available that could support the weight of our Panzers, the Kampfgruppe backtracked to La Gleize, and the plan turned to driving west through Stoumont, along the north bank of the Ambleve. After a short reorganization at La Gleize, the assault on Stoumont is slated to begin.	附近再没有其他桥梁能够承受我军坦克的重量，战斗群只得折回拉格莱兹，计划也改为沿昂布莱沃河北岸经斯图蒙西进。在拉格莱兹短暂整顿后，对斯图蒙的突击即将开始。
+Your initial fire support consists of five medium mortars, the battalion heavy mortars. Two batteries of 105mm howitzers from the 1st SS Panzer Artillery Battalion are currently deploying to support your advance, and will become available later in the battle.	你最初的火力支援包括5门中型迫击炮和营属重型迫击炮。党卫军第1装甲炮兵营的两个105毫米榴弹炮连正在展开，准备支援你推进，将在战斗后段投入使用。
+A quick reconnaissance conducted over the previous night has revealed that American infantry, approximately battalion strength, are located in the vicinity of Stoumont. They are supported by anti-tank guns and the sound of tanks is audible in the distance.	昨夜的一次快速侦察表明，约一个营的美军步兵位于斯图蒙附近。敌军有反坦克炮支援，远处还能听到坦克的声音。
+A sizeable American force holds the town, and is in good defensive terrain. Winning this battle will require a determined and deliberate assault. You will have the high ground where you can rain fire into Stoumont, but this can be a double-edged sword since much of the town's defenders will be able to see anyone on the hill.	镇内有一支规模可观的美军据守，占有利于防御的地形。要打赢这一仗，必须坚决而有条不紊地发起突击。你将占据高地，可以居高临下向斯图蒙倾泻火力，但这也是一把双刃剑，因为镇内许多守军都能看见山上的人。
+Prep the American defenses with artillery fire, and place your TRPs in the interior of the town, at likely defensive hubs. Tanks and infantry should slowly dismantle the American defenses building by building, while a sizeable base of fire on the high ground can attack defenses from a distance. Time is on your side for now, so don't rush this and take unnecessary casualties: the men will be needed in the future...	先以炮火打击美军防御，并把目标参考点（TRP）设在镇内可能的防御枢纽处。坦克和步兵应逐栋建筑、稳步瓦解美军防御，同时在高地上部署强大的火力基点，从远处打击敌军防御。目前时间对你有利，不要急于求成，徒增伤亡：今后还用得着这些士兵……
+# 11 Storm on Stoumont
+The past morning has been eventful. A corridor was swiftly opened through Stavelot, but we delayed our advance west long enough to clear the rest of Stavelot and scout the routes north. This venture paid off, as we discovered a massive fuel dump on the Francorchamps road before the Americans could destroy it. We now have enough fuel for our lead elements to reach the Meuse, even if supply lines are temporarily cut. The additional fuel is also a boon for the King Tigers of 501st SS Heavy Panzer Battalion, who can now push some of their fuel-hungry vehicles to the front of the advance.	今天上午波折不断。我军迅速打通穿过斯塔沃洛的走廊，但为了肃清斯塔沃洛其余地区并侦察北面道路，推迟了西进。这番冒险得到了回报：我们在弗朗科尔尚公路上发现一座巨大的油库，美军还没来得及将其销毁。现在，即使补给线暂时中断，我们的燃料也足以让先头部队抵达默兹河。对党卫军第501重装甲营的“虎王”来说，这批额外的燃料同样是一大助益，该营现在可以把部分耗油惊人的坦克调到推进前沿。
+# 12 Lifeline
+Briefing:  Lifeline	简报：生命线	center
+1300, December 19, 1944	1944年12月19日，13时
+While the leading elements of the Kampfgruppe were engaged at Stoumont, American infantry of the 117th Infantry Regiment counterattacked from the north against Stavelot. By noon, the Americans had completely regained control of the northern side of Stavelot, including the bridge over the Ambleve River. Kampfgruppe Peiper elements south of the river have been unsuccessful in retaking the bridge, being hampered by long range tank destroyer fire and concentrated artillery barrages, some of which are direct fire from the hills to the north.	战斗群先头部队在斯图蒙交战之际，美军第117步兵团的步兵从北面反击斯塔沃洛。到中午，美军已完全夺回斯塔沃洛北部，包括昂布莱沃河上的桥梁。派普战斗群在河南岸的部队试图夺回桥梁，但受到坦克歼击车远程射击和密集炮火的阻碍，未能成功；其中部分炮火是从北面山丘直接瞄准射来的。
+Kampfgruppe Knittel, a Panzer reconnaissance battalion led by Sturmbannführer Gustav Knittel, has been trailing behind the lead elements of Kampfgruppe Peiper near Stoumont. Upon news of the loss of Stavelot, division headquarters has ordered Kampfgruppe Knittel to backtrack west along the north bank of the Ambleve and once again force open the corridor through southern Stavelot.	克尼特尔战斗群是由党卫队少校古斯塔夫·克尼特尔率领的装甲侦察营，一直跟随派普战斗群先头部队，位于斯图蒙附近。得知斯塔沃洛失守后，师部命令克尼特尔战斗群沿昂布莱沃河北岸向东折返，再次强行打通穿过斯塔沃洛南部的走廊。
+This mission must succeed. If the Americans are not quickly ejected from southern Stavelot, they will blow the bridge across the Ambleve. If that happens, the vital supply line to Kampfgruppe Peiper will be cut forever, and our Panzers will be doomed to run out of fuel.	此次任务必须成功。如果不能迅速把美军逐出斯塔沃洛南部，他们就会炸毁昂布莱沃河上的桥梁。果真如此，通往派普战斗群的重要补给线将被永远切断，我军坦克注定会耗尽燃料。
+Primary objective: Secure a corridor through south Stavelot by capturing and holding the Highway Screen, SW Stavelot, Intersection, and SE Stavelot, and Stavelot Bridge objectives.	主要目标：占领并守住Highway Screen（公路警戒线）、SW Stavelot（西南）、Intersection（路口）、SE Stavelot（东南）和Stavelot Bridge（桥），打通斯塔沃洛南部走廊。
+Primary objective: Destroy American self-propelled howitzers positioned on the hillside north of Stavelot.	主要目标：摧毁部署在斯塔沃洛以北山坡上的美军自行榴弹炮。
+Secondary objective: Destroy the American screen southwest of Stavelot by capturing and holding the Highway Screen objective.	次要目标：占领并守住Highway Screen目标，消灭斯塔沃洛西南的美军警戒部队。
+Secondary objective: Destroy American forces in the vicinity of southern Stavelot.	次要目标：消灭斯塔沃洛南部附近的美军。
+Lead elements of Kampfgruppe Knittel are poised to attack. The Kampfgruppe has also taken command of several Panzers that were in the area: two Pz VIB King Tigers from the 501st SS Heavy Panzer Battalion and a single Panther.	克尼特尔战斗群先头部队已做好进攻准备。战斗群还接管了附近的几辆坦克：党卫军第501重装甲营的两辆六号B型“虎王”，以及一辆“黑豹”。
+The available force is:	可用兵力如下：
+Kampfgruppe Knittel (-):	克尼特尔战斗群（欠）：
+    KG Knittel HQ (x1 PSW 234/1)	    克尼特尔战斗群指挥部（Sd.Kfz. 234/1装甲车×1）
+    Support Platoon (x3 PSW 234/3)	    支援排（Sd.Kfz. 234/3装甲车×3）
+    Armored Car Platoon (x6 PSW 234/2 Puma)	    装甲车排（Sd.Kfz. 234/2“美洲狮”×6）
+    2nd Recon Company (halftrack mounted)	    第2侦察连（搭乘半履带车）
+    4th Heavy Company (-), (x4 Stummels, x1 Pioneer platoon)	    第4重武器连（欠）（“短管”×4，工兵排×1）
+Attached Tanks:	配属坦克：
+    x2 Pz VIB King Tigers	    六号B型“虎王”×2
+    x1 Panther VG	    “黑豹”G型×1
+Your available fire support is very light, in the form of two 81mm halftrack mortars assigned to 2nd Company. You will need to rely on direct fire from your Panzers, and 75mm fire from the Support Platoon and Stummels.	可用的火力支援十分薄弱，只有配属第2连的两门81毫米半履带车载迫击炮。你只能依靠坦克的直射火力，以及支援排和“短管”的75毫米炮火。
+Thanks to the ongoing battle southeast of Stavelot, and our own dismounted reconnaissance conducted a short while ago, we have an excellent picture of the American force at Stavelot. At least two rifle companies from the 117th Infantry Regiment are located in Stavelot. Some of those infantry are arrayed to the southwest in a screen covering the road.	斯塔沃洛东南的战斗仍在继续，我们自己不久前也派出了徒步侦察，因此对斯塔沃洛的美军情况了如指掌。镇内至少有第117步兵团的两个步兵连。其中部分步兵部署在西南面，担任警戒，封锁道路。
+The hill north of Stavelot is infested with antitank guns and machineguns. Worse still, an American self-propelled howitzer battery (x6 M7 Priests) has installed themselves on the same slopes and are direct firing into German positions with devastating effect. These howitzers must be destroyed if we are to reopen our supply lines.	斯塔沃洛以北的山丘上布满反坦克炮和机枪。更糟的是，一个美军自行榴弹炮连（M7“牧师”自行榴弹炮×6）也在这片山坡上占领阵地，正以直接瞄准方式轰击德军阵地，效果极具毁灭性。要重新打通补给线，就必须摧毁这些榴弹炮。
+The Americans are also supported by an overwhelming amount of artillery. Be very wary of keeping your forces in one place for too long.	美军还有压倒性的炮兵支援。务必警惕，不要让部队在一处停留过久。
+Our forces are currently masked by the spur running south from the large wooded hill west of Stavelot, giving us plenty of room to maneuver and organize in safety. Once the hill or spur is crested, however, our forces are exposed to American defenses within Stavelot and on the slope to the north.	斯塔沃洛以西有一座林木茂密的大山丘，一条山脊由此向南延伸，目前遮蔽着我军，使我们有充足的空间安全机动和整队。但是，一旦越过山丘或山脊的顶部，我军就会暴露在斯塔沃洛镇内和北面山坡上的美军防御火力之下。
+The antitank guns and artillery battery on the hill north of Stavelot must be dealt with before the attack on Stavelot can begin. You can reduce the American defenses there with long range fire from the highway, indirect mortar fire, a flanking attack from the wooded hill, or a combination of the above.	进攻斯塔沃洛之前，必须先解决镇北山丘上的反坦克炮和炮兵连。你可以从公路上进行远程射击，以迫击炮间瞄射击，从林木茂密的山丘发起侧翼进攻，或将上述手段结合使用，削弱那里的美军防御。
+Once the way to Stavelot is clear, attack the town from the south or southwest and capture the marked terrain objectives on the south end of the town. You will need to use your vehicles to provide direct HE fire support for the infantry attacking the town, as your infantry are recon troops and lightly equipped.	通往斯塔沃洛的道路畅通后，从南面或西南面进攻该镇，占领镇南端标出的地形目标。你的步兵是侦察部队，装备较轻，攻入镇内时，需要用车辆发射高爆弹，提供直射火力支援。
+Avoid the center and north side of Stavelot: that area is heavily defended by American infantry, and its capture is not necessary to ensure the immediate safety of the bridge.	避开斯塔沃洛中部和北部：那里有美军步兵重兵防守，而且要保证桥梁眼下的安全，并不需要占领该区域。
+Visibility is unlimited.	能见度不受限制。
+Cease fire after you are satisfied that you have captured all marked terrain objectives, and destroyed as many of the M7 Priests as you can. The Americans will not surrender to end the battle.	确信已占领所有标出的地形目标，并尽可能多地摧毁M7“牧师”之后，即可按“Cease Fire”（停火）。美军不会投降，战斗不会自动结束。
+# 13 Lifeline
+Cease fire after you are satisfied that you have captured all marked terrain objectives, and destroyed as many of the M7 Priests as you can. The Americans may not surrender to end the battle.	确信已占领所有标出的地形目标，并尽可能多地摧毁M7“牧师”之后，即可按“Cease Fire”（停火）。美军可能不会投降，战斗未必会自动结束。
+# 14 Lifeline
+1000, December 19, 1944	1944年12月19日，10时
+While the leading elements of the Kampfgruppe were engaged at Stoumont, American infantry of the 117th Infantry Regiment counterattacked from the north against Stavelot. By morning, the Americans had completely regained control of the northern side of Stavelot, including the bridge over the Ambleve River. Kampfgruppe Peiper elements south of the river have been unsuccessful in retaking the bridge, being hampered by long range tank destroyer fire and concentrated artillery barrages, some of which are direct fire from the hills to the north.	战斗群先头部队在斯图蒙交战之际，美军第117步兵团的步兵从北面反击斯塔沃洛。到早晨，美军已完全夺回斯塔沃洛北部，包括昂布莱沃河上的桥梁。派普战斗群在河南岸的部队试图夺回桥梁，但受到坦克歼击车远程射击和密集炮火的阻碍，未能成功；其中部分炮火是从北面山丘直接瞄准射来的。
+Visibility at 1000: ~ 1,000 m	10时能见度：约1000米
+# 16 To the Meuse
+Briefing:  To the Meuse	简报：挺进默兹河	center
+The last enemy defense between us and the Meuse are around the bend in the road. Stoumont fell earlier this morning amid hard fighting, and even now much of the Kampfgruppe is still occupied with mopping up American resistance in the vicinity of the town. As the Americans began to withdraw from Stoumont, 11th Panzergrenadier Company and 2nd Panzer Company were ordered to pursue them west of the town, along a narrow road that winds through a steep valley alongside the Ambleve river, snaking west and north to the Meuse river and our ultimate objective.	敌军在我们与默兹河之间的最后一道防线，就在前方道路转弯处后面。今天清晨，我军经激战攻占斯图蒙，战斗群许多部队至今仍在镇子附近肃清美军残余抵抗。美军开始撤出斯图蒙时，第11装甲掷弹兵连和第2装甲连奉命向镇西追击。追击路线是一条狭窄的道路，沿昂布莱沃河在陡峭的河谷中蜿蜒，向西再向北通往默兹河，也就是我们的最终目标。
+Visibility is still low due to fog, and it is almost impossible to see far through the thick, sloped woodlines ahead of us. Beginning at Stoumont Station, 2nd Panzer Company discovered that a new American unit has arrived and set up a blocking position along the road. A 90mm gun and some infantry were destroyed at Stoumont Station, and fresh enemy infantry and tanks were discovered around the bend in the road.	由于有雾，能见度仍然很低，前方山坡上林木茂密，几乎无法看远。第2装甲连从斯图蒙车站开始，发现一支新到的美军部队已沿路设下阻击阵地。我军在斯图蒙车站消灭了一门90毫米炮和一些步兵，又在道路转弯处后面发现了新的敌军步兵和坦克。
+The situation is grim. Visibility is low, the terrain is perfect for defense, and the enemy is a strong combined arms force. We cannot afford to wait for better conditions, or the opportunity to reach the Meuse will be lost forever. Breaking through will require everything of the men at the tip of the spear.	形势严峻。能见度低，地形极利于防御，敌军又是一支强大的诸兵种合成部队。我们等不起更好的条件，否则抵达默兹河的机会将永远失去。要实现突破，矛头最前端的官兵必须竭尽全力。
+Primary objective: Secure the road by capturing and holding the marked ground objectives.	主要目标：占领并守住标出的地面目标，控制道路。
+Secondary objective: Destroy American forces while keeping your own losses under control. However, taking ground objectives has priority!	次要目标：消灭美军，同时控制自身损失。但是，应以占领地面目标为先！
+After a short reorganization, lead elements of Kampfgruppe Peiper are lined up on the road, ready to attack. Because of the narrow road and valley, your force will have to arrive in waves keep traffic congestion to a minimum.	经过短暂整顿，派普战斗群先头部队已在道路上列队，做好进攻准备。由于道路和河谷狭窄，你的部队必须分批抵达，以尽量减少交通拥堵。
+Your starting force:	你的初始兵力：
+    2nd Platoon, 2nd Panzer Company	    第2装甲连第2排
+    11th Panzergrenadier Company (-)	    第11装甲掷弹兵连（欠）
+    Cannon section, 12th Panzergrenadier Company	    第12装甲掷弹兵连火炮分排
+    Forward Observer Section	    前进观察员分排
+Group #1 arrives in 10 minutes:	第1批，10分钟后抵达：
+    1st Platoon, 2nd Panzer Company	    第2装甲连第1排
+    2nd Platoon, 12th Company FJ Regiment z.b.V. Panzer Brigade 150	    第150装甲旅z.b.V.特种伞兵团第12连第2排
+    9th Panzer Pioneer Company	    第9装甲工兵连
+Group #2 arrives in 25 minutes:	第2批，25分钟后抵达：
+    2nd Panzer Company HQ	    第2装甲连连部
+    Battalion HQ, 1st Panzer Battalion, 1st Panzer Regiment	    第1装甲团第1装甲营营部
+    Battalion HQ, 3rd Battalion 2nd Panzergrenadier Regiment	    第2装甲掷弹兵团第3营营部
+    12th Panzergrenadier Company HQ	    第12装甲掷弹兵连连部
+    1st Platoon, 12th Company FJ Regiment z.b.V. Panzer Brigade 150	    第150装甲旅z.b.V.特种伞兵团第12连第1排
+Group #3 arrives in 40 minutes:	第3批，40分钟后抵达：
+    3rd Platoon, 2nd Panzer Company	    第2装甲连第3排
+    3rd Platoon, 12th Company FJ Regiment z.b.V. Panzer Brigade 150	    第150装甲旅z.b.V.特种伞兵团第12连第3排
+Your fire support consists of the company medium mortars and battalion heavy mortars, as well as two batteries of 105mm howitzers.	你的火力支援包括连属中型迫击炮和营属重型迫击炮，以及两个105毫米榴弹炮连。
+We are facing a combined arms defense in depth, consisting of American infantry dug in along the wooded slopes beside the road. They are backed up by tank destroyers, medium tanks and artillery. We have not had time to conduct a reconnaissance, so this is the most information available.	我们面对的是诸兵种合成的纵深防御，美军步兵在道路旁林木茂密的山坡上掘壕据守，后面有坦克歼击车、中型坦克和炮兵支援。我们来不及进行侦察，目前只有这些情报。
+This will be a tough slog. The extremely restrictive terrain will be both a blessing and a curse: while you will have difficulty bringing a significant portion of your force's firepower to bear at any one location, so will the enemy. The battle will be a series of point-blank small unit melees. When you near the enemy, dismount your infantry and approach through the woods, while your Panzers cautiously approach down the road and railroad tracks. Halftracks will not survive long at the front of the advance, so it is recommended that you lead with your Panthers, which have a better chance of absorbing a hit.	这将是一场苦战。极度狭窄的地形有利也有弊：你很难在任何一处发挥大部分火力，敌军也是如此。整场战斗将是一连串小分队之间的抵近混战。接近敌军时，让步兵下车穿过树林前进，坦克则沿公路和铁路谨慎接近。半履带车在推进前沿支撑不了多久，因此建议以“黑豹”打头阵，它们中弹后更有可能挺住。
+Visibility is about 200-400 meters, but the heavy fog and muzzle flashes will make spotting distances unreliable.	能见度约200至400米，但浓雾、枪口焰和炮口焰会使发现距离难以预料。
+This is the last mission in the campaign. Capturing terrain objectives takes priority over force preservation.	本关是战役的最后一关。占领地形目标比保存兵力更重要。
+# 17 To the Meuse
+    King Tigers, 501st SS Heavy Panzer Battalion	    “虎王”，党卫军第501重装甲营
+This will be a tough slog with zero finesse. The extremely restrictive terrain will be both a blessing and a curse: while you will have difficulty bringing a significant portion of your force's firepower to bear at any one location, so will the enemy. The battle will be a series of point-blank small unit melees. When you near the enemy, dismount your infantry and approach through the woods, while your Panzers cautiously approach down the road and railroad tracks. Halftracks will not survive long at the front of the advance, so it is recommended that you lead with your King Tigers and Panthers, which have a better chance of absorbing a hit.	这将是一场毫无技巧可言的苦战。极度狭窄的地形有利也有弊：你很难在任何一处发挥大部分火力，敌军也是如此。整场战斗将是一连串小分队之间的抵近混战。接近敌军时，让步兵下车穿过树林前进，坦克则沿公路和铁路谨慎接近。半履带车在推进前沿支撑不了多久，因此建议以“虎王”和“黑豹”打头阵，它们中弹后更有可能挺住。
+# 18 To the Meuse!
+Briefing:  To the Meuse!	简报：直取默兹河！	center
+1400, December 19, 1944	1944年12月19日，14时
+The last enemy defense between us and the Meuse are around the bend in the road. Stoumont fell late yesterday amid hard fighting, and it took the rest of the evening to secure the area. In the morning, with open roads ahead, the Kampfgruppe moved past Stoumont and turned onto the Werbomont road, travelling through winding hilly roads.	敌军在我们与默兹河之间的最后一道防线，就在前方道路转弯处后面。昨天晚些时候，我军经激战攻占斯图蒙，此后又花了一整晚才控制周围地区。今天早晨，前方道路畅通，战斗群驶过斯图蒙，转入韦尔博蒙公路，在蜿蜒起伏的山路上行进。
+After capturing an OP, the Kampfgruppe paused just short of Werbomont to send a scout party ahead to recon the area. The scouts located an emergency blocking force defending Werbomont, composed of American paratroopers and tank destroyers.	攻占一处观察所后，战斗群在韦尔博蒙前方不远处停下，派出侦察分队前去查明情况。侦察兵发现，一支紧急调来的阻击部队正守卫韦尔博蒙，由美军伞兵和坦克歼击车组成。
+There is no time to find another path as the middle and rear of the Kampfgruppe's column report increasing American pressure from every direction. We cannot afford to wait for better conditions, or the opportunity to reach the Meuse will be lost forever. Breaking through will require everything of the men at the tip of the spear.	战斗群纵队的中段和后段报告，各个方向的美军压力都在增大，已没有时间另寻道路。我们等不起更好的条件，否则抵达默兹河的机会将永远失去。要实现突破，矛头最前端的官兵必须竭尽全力。
+Primary objective: Secure a passage through Werbomont by capturing and holding the marked ground objectives.	主要目标：占领并守住标出的地面目标，打通穿过韦尔博蒙的通道。
+After a short reorganization, lead elements of Kampfgruppe Peiper are ready to attack. Because of the narrow roads and valleys leading up to the battle, your force will have to arrive in waves keep traffic congestion to a minimum.	经过短暂整顿，派普战斗群先头部队已做好进攻准备。由于通往战场的道路和河谷狭窄，你的部队必须分批抵达，以尽量减少交通拥堵。
+Werbomont is defended by 2-3 companies of American paratroopers. They have likely had the night to settle in, so expect entrenchments, and fire support dialed in on pre-designated targets.	韦尔博蒙由2至3个连的美军伞兵防守。他们很可能已有一整夜时间巩固阵地，因此预计会遇到堑壕工事，以及已对预定目标完成试射的支援火力。
+Supporting the paratroopers are tank destroyers. Their composition is unknown.	伞兵有坦克歼击车支援，编成不明。
+Unlike most of your battles thus far, there is plenty of maneuver room to attack Werbomont. Spread out to mitigate any American artillery or particularly well sighted tank destroyers. Focus fire on any sighted American positions.	与你此前的大多数战斗不同，进攻韦尔博蒙有充足的机动空间。部队应疏散开来，以减轻美军炮击或占据有利射击位置的坦克歼击车造成的威胁。集中火力打击已发现的美军阵地。
+# 00 Kampfgruppe Peiper
+A. Due to the narrow roads and restrictive terrain, Kampfgruppe Peiper was at times spread out over a distance of about 25 kilometers. Many independent actions were conducted and battles fought along the length of this column. This campaign focuses on the front of the Kampfgruppe's advance, during the initial stages of the Battle of the Bulge, when Kampfgruppe Peiper had some chance at success in their mission. The Kampfgruppe's historical timeline extended past the end of this campaign, but by that point Peiper had run out of fuel, was cut off, and was doomed to defend in place. For these reasons, the player controlled units in this campaign are limited to the units that saw action at the front of the column, with the exception of Kampfgruppe Knittel.	A. 由于道路狭窄、地形受限，派普战斗群有时前后拉开约25公里，纵队沿线发生过许多各自独立的行动和战斗。本战役着重表现突出部战役初期战斗群的先头部队，当时派普战斗群尚有一定机会完成任务。历史上，战斗群的行动在本战役结束之后仍在继续，但那时派普已耗尽燃料，后路被切断，注定只能就地防御。因此，除克尼特尔战斗群外，本战役中由玩家指挥的部队仅限于曾在纵队前方参战的部队。
+B. Many players may be surprised to see that snow is not present in this campaign! It is a common myth that Kampfgruppe Peiper's actions were fought in snow. This belief probably originates from the photos that were taken of the battle area, and especially of Panther and King Tiger wrecks, days after the action. However, the snow in the photos had fallen between the time of the battle and when the photos were taken. German photos taken during the actual battles (especially the attack on Stoumont) show ground free of snow. While it is true that some snow was present, it was in very small quantities, and not enough to justify setting the ground conditions to Snow instead of Muddy.	B. 许多玩家也许会惊讶：本战役里竟然没有雪！派普战斗群在雪地中作战，是一种流传很广的误解。这种看法大概源于战场照片，尤其是战斗数日之后拍摄的“黑豹”和“虎王”残骸照片。然而，照片中的雪是在战斗结束之后、拍照之前落下的。德军在战斗期间拍摄的照片（尤其是进攻斯图蒙时的照片）显示，地面上没有积雪。当时确实有少量的雪，但数量极少，不足以把地面状况设为积雪而不是泥泞。
+C. The ranks of some historical leaders in the campaign will not exactly match the historical record. This is an unavoidable side effect of the game TO&E system, which follows the official authorized formation TO&E for commander ranks, whereas in real life a shortage of suitably ranked leaders meant that officers and NCOs were often given command of larger units than their rank would imply.	C. 战役中部分历史指挥官的军衔与史实不完全相符。这是游戏编制装备表（TO&E）机制不可避免的副作用：游戏按官方核定的编制确定指挥官军衔，而现实中军衔相称的指挥官不足，军官和士官常常要指挥超出其军衔级别的部队。
+D. Players familiar with Kampfgruppe Peiper's organization will note that the Spitze is missing two Panthers in the campaign missions. The Panthers were lost to mines at the very beginning of the operation, before the Kampfgruppe had seen combat and before the beginning of the campaign. For this reason, the two Spitze Panthers have been left out of the campaign.	D. 熟悉派普战斗群编成的玩家会注意到，战役各关中的尖兵队少了两辆“黑豹”。这两辆“黑豹”在行动刚开始时就触雷损失，当时战斗群尚未参战，本战役也还没有开始。因此，战役中没有编入尖兵队的这两辆“黑豹”。
+KAMPFGRUPPE PEIPER FULL ORDER OF BATTLE:	派普战斗群完整战斗序列：
+    x2 Panzer companies equipped with Panthers	    装甲连×2（“黑豹”）
+    x2 Panzer companies equipped with Pz IVs	    装甲连×2（四号坦克）
+    x3 Panzergrenadier companies equipped with halftracks	    装甲掷弹兵连×3（半履带车）
+    x1 Heavy weapons company	    重武器连×1
+    x1 Infantry gun company (self-propelled)	    步兵炮连×1（自行）
+501st SS Heavy Panzer Battalion	党卫军第501重装甲营
+    x3 Heavy Panzer companies equipped with King Tigers	    重装甲连×3（“虎王”）
+1st SS Panzer Artillery Battalion, 1st SS Panzer Regiment	党卫军第1装甲团，党卫军第1装甲炮兵营
+    Commander: Hauptsturmführer Ludwig Kalischko	    指挥官：党卫队上尉路德维希·卡利施科
+    x3 Batteries 105mm howitzers	    105毫米榴弹炮连×3
+    x1 Battery 150mm howitzers	    150毫米榴弹炮连×1
+    x2 Pioneer platoons equipped with halftracks	    工兵排×2（半履带车）
+    x2 Pioneer platoons equipped with trucks	    工兵排×2（卡车）
+    x1 Pioneer platoon equipped with trucks	    工兵排×1（卡车）
+84th Luftwaffe Flak Battalion	空军第84高射炮营
+    Commander:  Major von Sacken	    指挥官：冯·扎肯少校
+SS Panzer Supply Company	党卫军装甲补给连
+    Commander: Sturmbannführer Unger	    指挥官：党卫队少校翁格尔
+SS Panzer Repair Company	党卫军装甲修理连
+    Commander: Obersturmführer Ratschko	    指挥官：党卫队中尉拉奇科
+WAR CRIMES COMMITTED BY KAMPFGRUPPE PEIPER:	派普战斗群犯下的战争罪行：
+The topic of Kampfgruppe Peiper cannot (or should not) be covered without a mention of war crimes perpetrated by the unit, and the subsequent investigations.	谈到派普战斗群，就不能（也不应）不提该部队犯下的战争罪行，以及随后的调查。
+Most infamous was the incident that became known as the Malmedy Massacre, which actually occurred at the Baugnez crossroads near Malmedy. On 17 December advancing elements of the Kampfgruppe captured an American convoy from a field artillery observation battalion. These and prisoners from various other units were gathered in a nearby field. Sometime later the German captors opened fire on the prisoners with small arms and machine guns, followed by the point blank execution of wounded. 84 soldiers were killed in the incident. Smaller numbers of American prisoners were similarly executed in Büllingen, Honsfeld, and elsewhere along the advance, eventually totaling over 300 prisoners of war. Over 100 Belgian civilians were also murdered during the operation.	其中最臭名昭著的是后来所称的“马尔默迪屠杀”，实际发生在马尔默迪附近的博涅路口。12月17日，战斗群先头部队俘获了美军一个野战炮兵观测营的车队。这些战俘与其他部队的战俘一起，被集中到附近的一片田野里。过了一段时间，看押的德军用轻武器和机枪向战俘开火，随后又抵近处决伤员。84名士兵在这一事件中遇害。在比林根、洪斯费尔德以及推进沿途的其他地方，也有人数较少的美军战俘以类似方式被处决，遇害战俘总数最终超过300人。行动期间，还有100多名比利时平民惨遭杀害。
+The well documented crimes do contrast with the account of Lieutenant Colonel Hal McCown, an American officer captured by the Kampfgruppe at La Gleize. McCown testified at a military tribunal that prisoners captured in his area (La Gleize and Stoumont) were treated well, receiving rations and medical treatment even as the situation grew desperate.	这些证据确凿的罪行，与美军中校哈尔·麦科恩的叙述形成了反差。麦科恩在拉格莱兹被战斗群俘虏，他在军事法庭上作证说，在他所在的地区（拉格莱兹和斯图蒙），战俘受到良好对待，即使在局势日益危急时，仍能得到口粮和医治。
+After the war 74 defendants from the 6th Panzer Army were put on trial as part of the Dachau Trials. Among the defendants were senior officers of the 6th Panzer Army, Peiper, and other former members of the Kampfgruppe. All but one defendant were found guilty. Most, including Peiper, were sentenced to death by hanging, while the rest received prison sentences.	战后，第6装甲集团军的74名被告在达豪审判中受审，其中包括该集团军的高级军官、派普以及战斗群的其他前成员。除一人外，所有被告都被判有罪。包括派普在内的多数人被判处绞刑，其余的人被判处监禁。
+More than a year after the trial, controversy over alleged methods used to obtain information and confessions used for the trial, including torture, beatings, deprivation, and mock trials/executions, caused a re-examination of the proceedings. In the following years all of the death sentences were commuted to life sentences, and eventually all of the men were released from prison, with Peiper being the last to be freed in 1956.	审判结束一年多以后，有人指控当局以酷刑、殴打、剥夺生活必需、模拟审判和假处决等手段获取情报和供词，用于审判。由此引发的争议促使当局重新审查诉讼过程。此后数年，所有死刑均减为终身监禁，最终所有人都获释出狱。派普于1956年最后一个获释。
+BIBLIOGRAPHY:	参考书目：
+# 01 die Spitze
+Visibility at 0715: ~ 80 meters	7时15分能见度：约80米
+Visibility at 0800: ~ 220 meters	8时能见度：约220米
+The American forces manning the roadblock suffered heavy losses and were quickly overrun by the Germans. One Pz IV from the Spitze was lost to a bazooka. A nearby makeshift airfield for observation aircraft was destroyed and the advance to Büllingen continued.	据守路障的美军伤亡惨重，很快被德军击溃。尖兵队的一辆四号坦克被“巴祖卡”火箭筒击毁。附近一处供观测机使用的简易机场被摧毁，德军继续向比林根推进。
+# 02 Command Decisions
+Visibility at 1600: 1,000 + meters	16时能见度：1000米以上
+This mission deviates from the historical record. In reality, only a US engineer squad was involved and there was no real firefight, as the squad quickly pulled back to Stavelot. The location of the incident has also been moved a few hundred meters: in reality the incident happened closer to Stavelot at a narrow bend in the road.	本关与史实有出入。实际上当时只有美军一个工兵班，而且很快就撤回斯塔沃洛，并未发生真正的交火。事件地点也移动了几百米：实际地点更靠近斯塔沃洛，位于道路的一处狭窄弯道。
+Peiper did not know that only a paltry force of engineers was around the bend. Coupled with the activity in town (which was actually retreating US units), and the quickly approaching darkness, he decided to halt for the night to rest and reorganize.	派普并不知道弯道后面只有寥寥几名工兵。镇内又有部队活动（其实是正在撤退的美军），加上天色很快就要暗下来，他决定停止前进，过夜休息并整顿部队。
+# 04 Bridge over the Ambleve: Part 1
+Visibility at 0730: Less than 50 meters, further if gunfire is visible.	7时30分能见度：不足50米；如有开火，可在更远处看到。
+The Panzergrenadiers of 11th Company made short work of the American platoons south of the river, but met heavy resistance at the bridge. The Pioneers managed to verify that the bridge was clear of explosives, but the Germans could not establish a bridgehead on the north side. The 11th Company stopped on the south bank and waited for the follow-up attack by the Panzers of 2nd Company.	第11连的装甲掷弹兵迅速击溃了河南岸的美军各排，但在桥头遭到顽强抵抗。工兵查明桥上没有炸药，德军却未能在北岸建立桥头堡。第11连停在南岸，等待第2连的坦克随后发起进攻。
+# 05 Bridge Over The Ambleve: Part 2
+Visibility at 0845: ~ 100 meters, 450 meters if gunfire is visible.	8时45分能见度：约100米；如有开火，可达450米。
+The Panzers of 2nd Company arrived at the south bank of Stavelot, joining 11th Panzergrenadier Company there. Both companies assaulted across the bridge and cleared a corridor through the southern half of Stavelot, leaving the American defenses in the northern half of the town relatively intact. Kampfgruppe Peiper began moving west through Stavelot, with lead elements reaching Trois Ponts at 1100.	第2连的坦克抵达斯塔沃洛南岸，与那里的第11装甲掷弹兵连会合。两个连冲过桥梁，在斯塔沃洛南半部打开一条走廊，但镇北半部的美军防御基本未受损失。派普战斗群开始穿过斯塔沃洛西进，先头部队于11时抵达特鲁瓦蓬。
+# 06 Bridge Over The Ambleve: Part 2
+Note: This mission branch is hypothetical. Historically 11th Company did not manage to establish a foothold on the north bank of the bridge, instead settling onto the south bank and waiting for 2nd Panzer Company to arrive.	注：本关这一分支为假想情况。历史上，第11连未能在桥北岸取得立足点，而是在南岸停下，等待第2装甲连到来。
+# 07 Rushing Stavelot
+Visibility at 1700: ~ 250 meters, 1,000+ meters if gunfire is visible.	17时能见度：约250米；如有开火，可达1000米以上。
+This is a fictional scenario.	本关为虚构。
+# 08 Storm on Stoumont
+Immobilised M-36's have been used to represent the two M1 90mm AA guns present in Stoumont not otherwise available in the game.	斯图蒙当时有两门M1型90毫米高射炮，游戏中没有这种装备，因此用无法行动的M36坦克歼击车代替。
+REFERENCES:	参考资料：
+# 12 Lifeline
+Visibility: Unlimited.	能见度：不受限制。
+It is more probable that the artillery on the hill were towed 105mm howizters, but I have substituted them with M7 Priests.	山上的火炮更可能是牵引式105毫米榴弹炮，这里用M7“牧师”自行榴弹炮代替。
+Knittel's Kampfgruppe struck east along the road to attack Stavelot, making contact with American infantry around 1300. 2nd Company, accompanied by the three Panzers, moved along the highway while the Pioneer platoon climbed the large hill to the north to deal with the artillery battery. Elements of 2nd Company reached the outskirts of Stavelot and occupied a dozen houses on the southwestern edge, but the attack was stalled by concentrated American artillery fire. Stavelot would stay in American hands, and the lifeline to Peiper was cut.	克尼特尔战斗群沿公路向东进攻斯塔沃洛，约13时与美军步兵接触。第2连在3辆坦克伴随下沿公路推进，工兵排则爬上北面的大山，对付那里的炮兵连。第2连一部抵达斯塔沃洛镇边，占领了西南边缘的十几栋房屋，但进攻被美军密集炮火阻止。斯塔沃洛仍在美军手中，通往派普的生命线就此被切断。
+# 14 Lifeline
+(note: this scenario is a hypothetical alternative to the historical result below)	（注：本关是假想情况，与下述历史结果不同）
+# 16 To the Meuse
+Visibility at 1300: ~ 200-400 meters, heavy fog and muzzle flashes will make spotting distances unreliable.	13时能见度：约200至400米；浓雾和炮口焰会使发现距离难以预料。
+Historically, Ropeter's Panther was knocked out and Knappich's Panther was damaged by a 90mm gun set up near Stoumont Station. However, this happens just before the scenario begins and I didn't feel that it was fair for the player to lose core units to circumstances outside their control. For this reason, the player will have these Panthers available in the game, provided that they were not destroyed in a previous mission.	历史上，斯图蒙车站附近的一门90毫米炮击毁了罗佩特的“黑豹”，并击伤了克纳皮希的“黑豹”。但此事恰好发生在本关开始之前，我认为让玩家因无法控制的情况损失核心部队并不公平。因此，只要这两辆“黑豹”没有在前面的关卡中被击毁，玩家在本关仍可使用。
+Historically, Kampfgruppe Peiper would have been doomed to fail even if the American defenses had been broken along this road, since the supply line had been cut at Stavelot and the Panzers were critically low on fuel. However, in this campaign the player's force still has a chance to accomplish their mission because the player succeeded in Mission 6 and kept the road through Stavelot open, allowing a chance to refuel.	历史上，即使突破了这条路上的美军防御，派普战斗群也注定失败，因为补给线已在斯塔沃洛被切断，坦克燃料也严重不足。但在本战役中，玩家在第6关取得胜利，保住了穿过斯塔沃洛的道路，部队得以补充燃料，因此仍有机会完成任务。
+1/119th Infantry Battalion were set up in excellent defensive positions around the bend in the road west of Stoumont Station, and the terrain was extremely inhospitable to tanks. The Germans were readily repulsed with heavy casualties by American infantry and tanks guarding the road. Later in the afternoon, the Americans mounted a counterattack and drove Kampfgruppe Peiper's lead elements all the way back to Stoumont. Stoumont Station would be the furthest point that Kampfgruppe Peiper would ever reach.	第119步兵团第1营在斯图蒙车站以西的公路弯道周围占据了极佳的防御阵地，地形也极不利于坦克行动。守卫公路的美军步兵和坦克轻松击退了德军，并使其伤亡惨重。当天下午晚些时候，美军发起反击，把派普战斗群先头部队一路赶回斯图蒙。斯图蒙车站成为派普战斗群到达的最远地点。
+# 18 To the Meuse!
+N/A	无
+This is a fictional mission.	本关为虚构。
+# <<< Kampfgruppe Peiper
+
+# >>> Knock 'em all Down!
+# 00 Knock 'em all Down!
+CAMPAIGN Briefing:  Knock 'em all Down!	战役简报：统统推平！	center
+ The German forces have been defeated in Aachen. The first city in Germany has fallen. On to Berlin!	 亚琛德军已被击败，德国本土的第一座城市宣告陷落。向柏林前进！
+ You have failed, and are being sent back to the States due to exhaustion. Pack your bags.	 你未能完成任务，且已精疲力竭，即将被送回美国。收拾行李吧。
+October 15 1944. 13:30 hours. Your force consists of the 3rd Battalion, 26th Infantry Regiment, 1st Infantry Division.	1944年10月15日，13时30分。你指挥第1步兵师第26步兵团第3营。
+The assault on Aachen has begun. The 3rd Battalion will lead the assault on the city itself- the first city in Germany to come under direct ground attack. The remainder of the 1st Infanttry Division fights to seal up the encirclement of the city. Fighting rages from Verlautenheide in the south to Übach in the north.	亚琛攻城战已经打响。第3营将担任主攻，率先攻入市区，这是第一座遭到地面部队直接进攻的德国城市。第1步兵师其余部队正在奋战，力求彻底封闭对该城的包围圈。南起费尔劳滕海德，北至于巴赫，战斗异常激烈。
+German counterattacks are fiercely attempting to keep the few remaining gaps to the city of Aachen open. The good news for HQ is that the Germans seem intent on sending troops into the city, rather than withdrawing men from it. Needless to say, this could make for a tough go of it in the city.	通往亚琛的缺口已所剩无几，德军正猛烈反击，力图保住这些通道。对上级来说，好消息是德军似乎一心往城里增兵，而不是把人撤出来。不用说，这也意味着城内会有一场苦战。
+Your mission is to fight through the north-eastern and eastern areas of Aachen, towards the north of the urban center itself. The outlying areas include suburban areas and an industrial zone. The center of the city that falls within your area of operations is both urban and park areas that surround the once grand Hotel Quellenhof. The city has seen extensive damage, so be on guard against getting bogged down. HQ does not want a "Stalingrad on the Wurm" situation. Strike from afar when able, then use the infantry to mop up. Support your armor at all costs in the maze-like streets.	你的任务是打穿亚琛东北部和东部，向市区北部推进。外围有郊区住宅区和一片工业区；你作战地域内的市中心部分既有街区，也有公园，公园环绕着昔日豪华的奎伦霍夫酒店（Hotel Quellenhof）。城市损毁严重，要防止部队陷在里面动弹不得。上级不希望出现“武尔姆河畔的斯大林格勒”。能远距离打击就先远距离打击，再用步兵清剿残敌。街道错综如迷宫，务必不惜一切代价掩护好你的装甲车辆。
+Secure all possible objectives, but bear in mind that force preservation is critical to our success. Each Company has its area of operations, but the final battle for the city itself will be with the bulk of the reunited Battalion. You will need every man and tank for securing the central urban areas.	尽可能夺取所有目标，但务必牢记，保存兵力是取胜的关键。各连都有自己的作战地域，但最后的市区决战将由重新集结的全营主力来打。要控制市中心街区，你需要每一个人、每一辆坦克。
+Your available forces for this mission consist of elements of the 3rd Battalion, 26th Infantry Regiment. Your forces are fairly fresh, so expect a good performance from them, but don't stress their capabilities too hard, as the coming days will be difficult given recent German resistance.	本次任务你可动用第26步兵团第3营所属部队。部队体力尚足，可望有良好表现，但不要过度消耗：从德军近来的抵抗看，今后几天会很艰难。
+You have the following core units available for the coming battles:	在接下来的战斗中，你可以使用以下核心部队：
+-E, F, G, and D Companies/3 Btn./26 Infantry Regiment with armor in support (2 Sherman tanks and 2 M18 Hellcats)	-第26步兵团第3营E、F、G、D连，配属装甲支援（2辆“谢尔曼”坦克、2辆M18“地狱猫”）
+-The Battalion Pioneer Platoon, equipped with extra demolitions and flamethrowers	-营属工兵排，加强有炸药和火焰喷射器
+-Elements of the 101st Engineer Battalion	-第101工兵营一部
+You have an attached battery of 105mm artillery allocated to the attack.	另有一个105毫米炮兵连配属给你，支援此次进攻。
+Another battery of 155 Howitzers will be available for some operations, as well as air support as the weather and situation permits.	部分战斗中还可得到一个155毫米榴弹炮连的支援；天气和战况允许时，也会有空中支援。
+Enemy forces consist of the 246th Volksgrenadier Division. Expect these forces to be partially dug in, with AT capabilities. We have reports of isolated support panzers in the area, we expect these to be self-propelled guns. These seem very scarce, however and it could be that these have been allocated elsewhere for defense of the outer ring of the city.	敌军为第246国民掷弹兵师。预计部分敌军已构筑工事，并有反坦克能力。有报告称该地区有零星的装甲车辆支援，我们判断是自行火炮。不过数量似乎极少，可能已调往别处，用于防守城市外围防线。
+# 01 Aachen- Crawling from the Wreckage
+Briefing:  Aachen- Crawling from the Wreckage	简报：亚琛：爬出废墟	center
+October 15 1944. 13:30 hours. Wind is gentle and coming from the NW.	1944年10月15日，13时30分。微风，西北风。
+The assault on the environs directly around Aachen has begun. The 3rd Battalion will bear the brunt of the fighting over the next few days. Secure the objectives, but bear in mind that force preservation is critical to our success. Each Company has its area of operations, but the final battle for the city itself will be with the bulk of the reunited Battalion.	对亚琛近郊的进攻已经开始。今后几天，第3营将承担最艰巨的战斗。夺取各目标，但务必牢记，保存兵力是取胜的关键。各连都有自己的作战地域，但最后的市区决战将由重新集结的全营主力来打。
+Secure the central area of the industrial complexes NE of the city. This will secure the eastern flank of the main axis of attack on the center of Aachen itself. The critical areas to control of the complex are: the Iron Works, Rubber (Buna) Factory, Gas Works and the Administration Building.	控制城市东北面工业区的中心地带，以确保亚琛市中心主攻方向的东翼安全。厂区内必须控制的要点有：Iron Works（钢铁厂）、Rubber (Buna) Factory（布纳橡胶厂）、Gas Works（煤气厂）和Administration Building（办公楼）。
+You have the following units available for the push for the factory areas:	你可以使用以下部队向厂区推进：
+-F Company/3 Btn./26 Infantry Regiment with armor in support (2 Sherman tanks and 2 M18 Hellcats)	-第26步兵团第3营F连，配属装甲支援（2辆“谢尔曼”坦克、2辆M18“地狱猫”）
+You have a battery of 105mm artillery allocated to the attack. Another battery of 155 Howitzers are available, but are low on ammo after working through the morning softening the area up. The area has been heavily shelled over the last day, and is cratered and rubbled to a great extent.	一个105毫米炮兵连负责支援此次进攻。另有一个155毫米榴弹炮连可用，但该连整个上午都在进行火力准备，弹药已不多。过去一天，该地区遭到猛烈炮击，到处是弹坑和瓦砾。
+Enemy forces are expected to a company-plus support sized element of the 246th Volksgrenadier Division. Expect these forces to be partially dug in, with AT capabilities. We have reports of isolated support panzers in the area, we expect these to be self-propelled guns. There is a known mine field at the center of the open area in front of the Foundry and Iron Works, so a flank attack is the best method of attack.	预计敌军为第246国民掷弹兵师一部，兵力一个连有余，并有支援分队。预计部分敌军已构筑工事，并有反坦克能力。有报告称该地区有零星的装甲车辆支援，我们判断是自行火炮。Foundry（铸造厂）和Iron Works（钢铁厂）前方开阔地中央已查明有一片雷场，因此最好从侧翼进攻。
+Destroy the enemy from the flanks in. A single or two-pronged approach at the flanks is the best method to avoid the minefield at center. German resistance is stiffening. Expect a tough fight, but clear the nests of enemy and keep moving as the main goal of taking the first city in Germany is close at hand.	从两翼向内歼灭敌军。要避开中央的雷场，最好从侧翼进攻，单路或两路并进均可。德军的抵抗正在增强，预计会有一场硬仗。肃清敌军各个据点，不断向前推进：攻占德国第一座城市这一主要目标已近在眼前。
+# 02 Aachen- The Underpass
+Briefing:  Aachen- The Underpass	简报：亚琛：铁路桥洞	center
+October 15 1944. 1400 hours. Weather conditions are light rain with a gentle wind coming from the west.	1944年10月15日，14时。小雨，微风，西风。
+The assault on the environs directly around Aachen continues. The 3rd Battalion continues to bear the brunt of the fighting for the city. Secure the objectives, but bear in mind that	对亚琛近郊的进攻仍在继续，第3营依旧承担着攻城战中最艰巨的战斗。夺取各目标，但务必牢记：
+force preservation is critical to our success. Each Company has its area of operations, but the final battle for the city itself will be with the bulk of the reunited Battalion.	保存兵力是取胜的关键。各连都有自己的作战地域，但最后的市区决战将由重新集结的全营主力来打。
+German forces were expecting an attack on Aachen from the west- we have flanked them from the east. This attack is a crucial element of the assault on the city. Counterattacks are ferocious to our north, however.	德军原以为我军会从西面进攻亚琛，而我们已从东面迂回到其侧翼。此次进攻是攻城战的关键一环。不过，在我们北面，敌军的反击十分凶猛。
+If forces are able to break through in number, we may have our work cut out for ourselves.	如果敌军大批突破进来，我们恐怕就有硬仗要打了。
+G and a portion of D Company are tasked with clearing the Rothe Erde area, which lies directly east of central Aachen. The rail line delineates the border of the city. Advance deliberately, removing enemy forces	G连和D连一部负责肃清罗特埃尔德（Rothe Erde）地区。该地区位于亚琛市中心正东，铁路线就是市区的边界。稳步推进，
+as you cover ground. This is a key area of operations, but there are choke-points to be aware of. The rail line is raised for much of the attack axis, and impassable to vehicles and tanks. There are a few ways	边前进边清除敌军。这里是关键作战地域，但要留意几处咽喉要道。在进攻轴线上，铁路大部分路段筑有高路基，车辆和坦克无法翻越。
+over these raised areas- the underpass of the small Rothe Erde rail station, the main rail underpass, and the flat region where the rail lines split into the terminus. Expect these areas to be covered by small	穿过高路基的通道只有几处：罗特埃尔德小火车站的桥洞、铁路干线的桥洞，以及铁路分岔进入终点站的平坦地段。预计这些地方都处于敌军
+arms and AT weapons. The route of attack is up to you, but clearing the small station is crucial to follow up-forces.	轻武器和反坦克武器的火力之下。进攻路线由你决定，但肃清小火车站对后续部队至关重要。
+Your available forces for this mission consist of elements of the 3rd Battalion, 26th Infantry Regiment. Your forces are fairly fresh, so expect a good performance from them, but don't stress their capabilities	本次任务你可动用第26步兵团第3营所属部队。部队体力尚足，可望有良好表现，但不要过度消耗：
+too hard, as the coming days will be difficult given recent German resistance.	从德军近来的抵抗看，今后几天会很艰难。
+You have the following units available for the attack on Rothe Erde:	你可以使用以下部队进攻罗特埃尔德：
+-G Company/3 Btn./26 Infantry Regiment with armor in support (2 Sherman tanks and 2 M36 Jacksons)	-第26步兵团第3营G连，配属装甲支援（2辆“谢尔曼”坦克、2辆M36“杰克逊”）
+-Elements of D Company (Weapons)	-D连（重武器连）一部
+You have a battery of 105mm artillery allocated to the attack. The area has also been shelled over the last few days, with mixed results. Artillery and air assets have primarily worked over the factories and the	一个105毫米炮兵连负责支援此次进攻。过去几天该地区也遭到炮击，但效果好坏不一。炮兵和航空兵主要轰击的是工厂区和
+city center, so damage will be lighter in your areas of operation	市中心，因此你作战地域内的损毁会轻一些。
+Enemy forces are expected to a company-plus support sized element of the 246th Volksgrenadier Division. Expect these forces to have moderate AT capabilities. There are no reports of enemy armor in these eastern	预计敌军为第246国民掷弹兵师一部，兵力一个连有余，并有支援分队，具备一定的反坦克能力。在城市东郊，
+suburbs of the city.	尚未接到发现敌军装甲车辆的报告。
+Destroy the enemy where he is found. Expect a tenacious enemy presence. The local German command structure seems to be unraveling, however. Enemy forces are showing to be a mixed bag of regular army, demoralized	发现敌军，就地歼灭。预计敌军会顽强抵抗，不过当地德军的指挥体系似乎正在瓦解。种种迹象表明，敌军是一支杂牌部队，既有正规陆军，
+ad hoc units, and even local police forces pressed into service. This mixed bag can still put up a fight, but apply pressure severely to specific points, and the eastern portion of the city will be clear.	也有士气低落的临时拼凑部队，甚至还有被强征参战的当地警察。这支杂牌部队仍有一战之力，但只要对关键地点狠狠施压，就能肃清城市东部。
+# 04 Aachen- Ghosts in the Mist
+Briefing:  Aachen- Ghosts in the Mist	简报：亚琛：雾中幽灵	center
+October 15 1944. 1750 hours. There is a light rain falling and a gentle breeze from the SW.	1944年10月15日，17时50分。小雨，微风，西南风。
+Force preservation is critical to our success. Each Company has its area of operations, but the final battle for the city itself will be with the bulk of the reunited Battalion.	保存兵力是取胜的关键。各连都有自己的作战地域，但最后的市区决战将由重新集结的全营主力来打。
+German counterattacks north of the city are increasing in ferocity. Seizing the high ground at the north of the city environs is crucial if we are to hold the urban center. We will attack through the large cemetery (the Ostfriedhof) just to the east of the elevated park areas that we must take. This will clear the areas that we need as a launch-pad for the final attack.	德军在城北的反击日益猛烈。要守住市区，就必须夺取城市北缘的高地。我们将穿过大型墓地东公墓（Ostfriedhof）发起进攻，它就在我们必须夺取的公园高地东侧。此举将肃清所需地域，作为最后进攻的出发阵地。
+E Company is tasked with clearing the Ostfriedhof. There will be additional support by elements of the Pioneer Platoon. Use these engineers to open holes in the high cemetery walls where needed. Flanking left will yield urban combat situations that may be best left for the next days battle, but it could also allow your forces to get behind the enemy. Flanking right will be attacking through open ground, but could also allow for an advantageous attack situation. Fighting your way through the cemetery will be the bulk of the task at hand, regardless of the route, so "hey diddle diddle, straight up the middle" may be the most direct route to dislodging the enemy.	E连负责肃清东公墓，工兵排一部提供加强支援。公墓围墙很高，必要时用工兵炸开缺口。从左翼迂回会陷入巷战，这种仗也许最好留到明天再打，但也可能让你的部队绕到敌军背后。从右翼迂回要通过开阔地，但也可能形成有利的进攻态势。无论走哪条路线，主要任务都是一路打穿公墓，所以要赶走敌军，最直接的办法也许就是那句老话：“嘿，别绕弯，直冲中间！”
+We attack as light is fading, and fog and rain have begun to descend. Your men are fresh, however- so make the most of the time available and clear the cemetery.	我们发起进攻时天色渐暗，已经起雾，雨也下了起来。不过你的部下体力充沛，要充分利用现有时间，肃清公墓。
+You have the following units available for the attack on the Ostfiredhof:	你可以使用以下部队进攻东公墓：
+-E Company/3 Btn./26 Infantry Regiment	-第26步兵团第3营E连
+-Elements of the Regimental Pioneer Platoon	-团属工兵排一部
+You will need to rely on your E Company mortars for artillery support. Any larger caliber would be danger close.	炮火支援只能依靠E连自己的迫击炮。口径再大，就会危及己方部队。
+Enemy forces are expected to portions of a company sized element of the 246th Volksgrenadier Division. There are two pillboxes at the western corners of the cemetery. This should be dealt with after clearing the main objectives.	预计敌军为第246国民掷弹兵师一部，兵力不足一个连。公墓西侧两角各有一座碉堡，应在肃清主要目标之后再行处理。
+Uproot the enemy from the cemetery. This will be a grim, close action fight. Tell your men to prepare grenades and small arms, and to use them with extreme violence against the enemy.	把敌军从公墓里连根拔除。这将是一场残酷的近战。命令部下备好手榴弹和轻武器，对敌军狠狠地打，毫不留情。
+# 06 Aachen- Endgame
+Briefing:  Aachen- Endgame	简报：亚琛：终局之战	center
+October 16 1944. 0820 hours. Ground conditions are wet (due to the rain last evening), with a gentle breeze from the NW.	1944年10月16日，8时20分。昨晚下过雨，地面潮湿。微风，西北风。
+The assault on the city has begun, and your 3rd Battalion will play the key role in securing the northern sector.	攻城战已经打响，你的第3营将在夺取城北地区的战斗中发挥关键作用。
+3rd Battalion is tasked with clearing the remains of northern Aachen. 2nd Battalion is fighting to our immediate south, pushing into the city center. We will attack west, through the city and parks surrounding the Hotel Quellenhof. Your forces are arriving from their various areas of action just to the north and east and forming up for the assault. Clearing the city blocks is important, but which ones and in what order is up to your discretion. The Hotel and the two hills to the west (Lousberg and Salvatorberg) are also of utmost importance. The parks are wooded, with tennis courts and gardens. Those areas may provide a somewhat covert approach to the objectives, but the southern urban area will provide the best cover. That also presents lots of ambush opportunities for the German forces.	第3营负责肃清亚琛北部的剩余地区。第2营紧靠我们南面作战，正向市中心推进。我们将向西进攻，穿过奎伦霍夫酒店（Hotel Quellenhof）周围的街区和公园。你的部队正从北面和东面不远处的各个作战地域赶来，集结编组，准备进攻。肃清各街区十分重要，但先打哪些、按什么顺序打，由你自行决定。酒店和西面的两座山，即卢斯贝格山（Lousberg）和萨尔瓦托贝格山（Salvatorberg），同样至关重要。公园里林木茂密，还有网球场和花园，或许可以较为隐蔽地接近目标，但南面的街区掩护最好。不过，那里也给德军提供了大量伏击机会。
+Your available forces for this mission consist of the 3rd Battalion, 26th Infantry Regiment. Your forces are depleted from the previous days of fighting, but they must clear the objectives.	本次任务你可动用第26步兵团第3营。经过前几天的战斗，部队已有减员，但仍必须肃清各目标。
+You have the following units available for the attack on the northern environs of urban Aachen:	你可以使用以下部队进攻亚琛市区北部：
+Companies D (Weapons), E, F, and G. Elements of the Pioneer Platoon have been allocated directly to each Company for greater house clearing punch. These men have flamethrowers and demo charges.	D连（重武器连）、E连、F连和G连。工兵排的兵力已直接配属到各连，以增强逐屋清剿的突击力。这些工兵配有火焰喷射器和炸药包。
+High command has also agreed to attach three M12 self-propelled guns to Battalion HQ. Use these to deal with enemy forces in buildings. They are fragile and HQ doesn't want a single loss of any of them, so hold them back and hit the enemy from afar with HE.	上级还同意为营部配属3辆M12自行火炮，用来对付建筑物内的敌军。这种火炮防护薄弱，上级一辆也不愿损失，因此要把它们留在后方，用高爆弹远距离轰击敌军。
+You have 2 batteries of artillery available for softening up the enemy forces- one of 155mm and one of 105mm. There is also one last P-47 sortie allocated directly to the attack. Previous ones have severely damaged the city, along with a sustained bombardment.	你有2个炮兵连可用于对敌火力准备，155毫米和105毫米各一个。另有最后一个架次的P-47直接支援此次进攻。此前的多次空袭和持续炮击已使城市遭到严重破坏。
+Enemy forces are expected to be the remnants of the 246th Volksgrenadier Division. Expect pillboxes along the high ground, and possibly within the city itself. Expect the Hotel Quellenhof and the hills to be the backbone of the German defense. The enemy is expected to be a scratch force - we have taken prisoners from local police forces that have been press-ganged into service, as well as veteran infantrymen. We do expect enemy AT and AAA to be present as part of the defense. Some will run when pressure is applied, others will make a stand, so approach with caution and blast them from a distance when able.	预计敌军为第246国民掷弹兵师残部。高地沿线预计有碉堡，市区内也可能有。奎伦霍夫酒店和那两座山预计是德军防御的支柱。敌军应是一支临时拼凑的部队：我们抓到的俘虏中，既有被强征入伍的当地警察，也有久经战阵的步兵。预计敌军的防御中还有反坦克炮和高射炮。施加压力后，有些敌人会逃跑，有些则会死守，因此接近时要谨慎，能远距离轰击就远距离轰击。
+The enemy has cleared a small path to the NW of Aachen, and has been able to send reinforcements into the city. Expect these forces to either stiffen the defense, or even launch local counterattacks. This force is expected to be a small but well-armed kampfgruppe (KG Rink). They may have some armor left, so expect a more motivated and well armed foe when they are encountered. Hit them back if so, and use the opportunity to destroy them in the pocket that we have formed.	敌军已在亚琛西北打通一条狭窄通道，得以向城内派出增援。预计这些部队会加强防御，甚至发动局部反击。这应是一支规模不大但装备精良的战斗群，即林克战斗群（KG Rink）。他们可能还剩一些装甲车辆，因此一旦遭遇，对手的斗志会更强，装备也更好。如果他们来攻，就把他们打回去，并趁机将其歼灭在我们已形成的包围圈里。
+Uproot the enemy from the city. Clear the city block by block. If they hole up in an area of buildings, knock 'em all down.	把敌军从城里连根拔除。逐个街区肃清全城。他们要是躲进哪片楼房死守，就把那片楼房统统推平。
+# 00 Knock 'em all Down!
+Aachen Campaign Design Notes	亚琛战役设计说明
+I have taken a few liberties towards playability with this campaign, but I think that the general impression of what the battle was like from the US viewpoint holds up. The main departure from the historical situation is the combining the 2nd and 3rd Battalions of the 26th IR into a single battalion. The two battalions fought through the Aachen city limits (with various support elements), but to have two entire battalion OOB's switching back and forth would have been incredibly messy. So I have amalgamated them into a single force for playability and narrative, linked campaign play.	为了可玩性，我在本战役中作了一些变通，但我认为，从美军视角展现这场战斗的总体面貌仍然站得住脚。与史实的主要不同，是把第26步兵团的第2营和第3营合并成了一个营。这两个营在各种支援部队配合下打遍了亚琛市区，但如果让两个营的完整战斗序列来回切换，就会极其混乱。因此，为了可玩性、叙事和战役各关的衔接，我把它们合并成了一支部队。
+The maps are as close to the historical placement of roads and structures as possible. I have taken immense care in getting this right by using period maps and period aerial photographs. Some of the placements of which factory is which are conjecture (each is listed as part of the complex depicted), but the building placements are again as close as I could get them using the Editor. Weather conditions are also historical, and these conditions play an important role in some of the battles. I strove for "playable historical" in the design of the campaign, and I think the end result gets the gist of the types of situations actually faced in the battle for the city itself.	地图上的道路和建筑布局尽可能贴近史实。为此我下了极大功夫，参考了当时的地图和航拍照片。哪座厂房对应哪家工厂，有些出于推测（各厂均标为所描绘厂区的一部分），但建筑物的位置同样是我用编辑器所能做到的最接近史实的结果。天气也依据史实设定，并在部分战斗中起着重要作用。我在设计时追求“可玩的史实”，我想最终成果抓住了这场城区争夺战中真实局面的要点。
+The gist of the campaign when I started putting it together was to be a small scale, linked set of battles by a small sized force. "Mission creep" set in, but I think that the concept evolved into something equally interesting. Force preservation isn't always a necessary thing in CM- this campaign really enforces it. It is also hopefully showing the variety of terrain fought over in an urban battle in a varied way. The time allotted to the player is always generous, so the player should have the ability to explore different tactics and probe as necessary without losing flexibility of command.	最初动手时，我的设想是用一支小部队打一组规模不大、前后相连的战斗。后来“任务蔓延”，规模越做越大，但我觉得这个构想也因此变得同样有趣。在CM中，保存兵力并不总是必要的，而本战役确实要求你做到这一点。我也希望它能以多样的方式，展现城市战中各种不同的地形。给玩家的时间始终很宽裕，因此你可以尝试不同战术，按需要进行试探，而不会失去指挥上的灵活性。
+The maps are fairly large, and have lots of structures. Slower computers may struggle with some of the battles, as it is an urban setting. The unit counts are relatively low in most of the battles, but the number of structures will cause some issues with lower spec machines. Lowering settings has helped in testing.	地图相当大，建筑物也很多。由于是城市环境，配置较低的电脑运行某些战斗时可能会吃力。多数战斗的部队数量相对较少，但建筑物的数量会给低配置机器带来一些问题。测试表明，调低画面设置会有帮助。
+I hope you enjoy the campaign. I hope to do more using this linked concept for future modules, so feedback is welcome on the boards.	希望你喜欢这个战役。我希望今后能用这种前后相连的构想，为后续模块制作更多战役，欢迎在论坛上反馈意见。
+Campaign by benpark.	战役制作：benpark
+Thanks to Combatintman, snake_eye and Buzz for testing.	感谢Combatintman、snake_eye和Buzz参与测试。
+A huge thanks to BFC for the fantastic game, and for the game within a game called The Editor.	非常感谢BFC制作了这款出色的游戏，以及那个堪称“游戏中的游戏”的编辑器。
+Primary sources:	主要资料来源：
+WWW:	网络资料：
+# <<< Knock 'em all Down!

@@ -4,7 +4,7 @@
 use crate::*;
 use coke_host::{CokeTextRun, TextHookFn};
 use core::cell::{Cell, RefCell};
-use core::sync::atomic::{AtomicU32, Ordering};
+use core::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 use std::ffi::c_void;
 use std::sync::OnceLock;
 
@@ -14,14 +14,17 @@ const WIDTHS: usize = 0x14;
 const LISTS: usize = 0xf4;
 const TEXTURES: usize = 0x474;
 const FONT_BYTES: usize = TEXTURES + GLYPHS * 4;
-/// Font kind drawn as textured quads. The other kinds use glBitmap.
+/// Font kind drawn as textured quads, one matrix step per glyph.
 const TEXTURED: u32 = 2;
+/// Font kind drawn with glBitmap, which advances the raster position.
+const BITMAP: u32 = 0;
 const REFRESH_MS: u32 = 500;
 const MAX_RUN: usize = 512;
 
 static HOOK: OnceLock<TextHookFn> = OnceLock::new();
 static FIRST_LIST: AtomicU32 = AtomicU32::new(0);
 static LIST_SPAN: AtomicU32 = AtomicU32::new(0);
+static PENDING: AtomicBool = AtomicBool::new(false);
 
 thread_local! {
     static STATE: RefCell<State> = RefCell::new(State::default());
@@ -39,6 +42,7 @@ struct State {
 
 struct Font {
     index: u32,
+    bitmap: bool,
     first_list: u32,
     height: i32,
     widths: [u8; GLYPHS],
@@ -52,48 +56,46 @@ struct Run {
     width: i32,
 }
 
-struct Gl {
-    translate: unsafe extern "system" fn(f32, f32, f32),
-    push: unsafe extern "system" fn(),
-    pop: unsafe extern "system" fn(),
-    call_list: unsafe extern "system" fn(u32),
-    bind_texture: unsafe extern "system" fn(u32, u32),
-    level_parameter: unsafe extern "system" fn(u32, i32, u32, *mut i32),
-    tex_image: unsafe extern "system" fn(u32, i32, u32, u32, *mut u8),
+macro_rules! gl_table {
+    ($($field:ident $name:literal ($($arg:ty),*);)*) => {
+        struct Gl {
+            $($field: unsafe extern "system" fn($($arg),*),)*
+        }
+
+        fn gl() -> &'static Gl {
+            static GL: OnceLock<Gl> = OnceLock::new();
+            GL.get_or_init(|| unsafe {
+                let module = REAL_MODULE.load(Ordering::Acquire) as Hmodule;
+                Gl {
+                    $($field: core::mem::transmute::<
+                        *mut c_void,
+                        unsafe extern "system" fn($($arg),*),
+                    >(resolve(module, $name)),)*
+                }
+            })
+        }
+    };
 }
 
-fn gl() -> &'static Gl {
-    static GL: OnceLock<Gl> = OnceLock::new();
-    GL.get_or_init(|| unsafe {
-        let module = REAL_MODULE.load(Ordering::Acquire) as Hmodule;
-        Gl {
-            translate: core::mem::transmute::<*mut c_void, unsafe extern "system" fn(f32, f32, f32)>(
-                resolve(module, "glTranslatef"),
-            ),
-            push: core::mem::transmute::<*mut c_void, unsafe extern "system" fn()>(resolve(
-                module,
-                "glPushMatrix",
-            )),
-            pop: core::mem::transmute::<*mut c_void, unsafe extern "system" fn()>(resolve(
-                module,
-                "glPopMatrix",
-            )),
-            call_list: core::mem::transmute::<*mut c_void, unsafe extern "system" fn(u32)>(
-                resolve(module, "glCallList"),
-            ),
-            bind_texture: core::mem::transmute::<*mut c_void, unsafe extern "system" fn(u32, u32)>(
-                resolve(module, "glBindTexture"),
-            ),
-            level_parameter: core::mem::transmute::<
-                *mut c_void,
-                unsafe extern "system" fn(u32, i32, u32, *mut i32),
-            >(resolve(module, "glGetTexLevelParameteriv")),
-            tex_image: core::mem::transmute::<
-                *mut c_void,
-                unsafe extern "system" fn(u32, i32, u32, u32, *mut u8),
-            >(resolve(module, "glGetTexImage")),
-        }
-    })
+gl_table! {
+    translate "glTranslatef" (f32, f32, f32);
+    push "glPushMatrix" ();
+    pop "glPopMatrix" ();
+    call_list "glCallList" (u32);
+    bind_texture "glBindTexture" (u32, u32);
+    level_parameter "glGetTexLevelParameteriv" (u32, i32, u32, *mut i32);
+    tex_image "glGetTexImage" (u32, i32, u32, u32, *mut u8);
+    get_floats "glGetFloatv" (u32, *mut f32);
+    get_integers "glGetIntegerv" (u32, *mut i32);
+    enable "glEnable" (u32);
+    disable "glDisable" (u32);
+    blend_func "glBlendFunc" (u32, u32);
+    color "glColor4f" (f32, f32, f32, f32);
+    tex_env "glTexEnvi" (u32, u32, i32);
+    matrix_mode "glMatrixMode" (u32);
+    load_identity "glLoadIdentity" ();
+    ortho "glOrtho" (f64, f64, f64, f64, f64, f64);
+    bitmap "glBitmap" (i32, i32, f32, f32, f32, f32, *const u8);
 }
 
 pub fn supported() -> bool {
@@ -136,20 +138,28 @@ pub fn glyph(list: u32) -> bool {
         run.text.push(b' ' + glyph as u8);
         run.width += width;
     });
+    PENDING.store(true, Ordering::Relaxed);
     true
 }
 
-/// Draw the pending run. The engine has already advanced the matrix past it.
+/// Draw the pending run. The engine has already advanced the matrix past a
+/// textured run; a bitmap run starts at the current raster position.
 pub fn flush() {
-    if LIST_SPAN.load(Ordering::Relaxed) == 0 || DRAWING.get() {
+    if !PENDING.load(Ordering::Relaxed) || DRAWING.get() {
         return;
     }
+    PENDING.store(false, Ordering::Relaxed);
     let Some(run) = STATE.with_borrow_mut(|state| state.run.take()) else {
         return;
     };
     let gl = gl();
     DRAWING.set(true);
-    let rgb = run_color(gl, &run);
+    let bitmap = STATE.with_borrow(|state| state.fonts[run.font].bitmap);
+    let rgb = if bitmap {
+        raster_color(gl)
+    } else {
+        run_color(gl, &run)
+    };
     let (info, first_list, widths) = STATE.with_borrow(|state| {
         let font = &state.fonts[run.font];
         let info = CokeTextRun {
@@ -162,10 +172,22 @@ pub fn flush() {
         };
         (info, font.first_list, font.widths)
     });
+    let draw = || HOOK.get().is_some_and(|hook| unsafe { hook(&info) } != 0);
     unsafe {
+        if bitmap {
+            if at_raster_position(gl, draw) {
+                (gl.bitmap)(0, 0, 0.0, 0.0, run.width as f32, 0.0, core::ptr::null());
+            } else {
+                for byte in &run.text {
+                    (gl.call_list)(first_list + u32::from(byte - b' '));
+                }
+            }
+            DRAWING.set(false);
+            return;
+        }
         (gl.translate)(-(run.width as f32), 0.0, 0.0);
         (gl.push)();
-        let drawn = HOOK.get().is_some_and(|hook| hook(&info) != 0);
+        let drawn = draw();
         (gl.pop)();
         if drawn {
             (gl.translate)(run.width as f32, 0.0, 0.0);
@@ -180,7 +202,68 @@ pub fn flush() {
     DRAWING.set(false);
 }
 
-/// Each engine font bakes its color into the glyph textures.
+/// Run `draw` with one unit per pixel, the raster position as origin and the
+/// state the engine uses for textured fonts.
+unsafe fn at_raster_position(gl: &Gl, draw: impl FnOnce() -> bool) -> bool {
+    // GL_CURRENT_RASTER_POSITION_VALID
+    if gl_integer(0x0b08) == 0 {
+        return false;
+    }
+    let mut position = [0.0f32; 4];
+    let mut blend_color = [1.0f32; 4];
+    let mut viewport = [0i32; 4];
+    // The engine fades bitmap text with a constant blend color.
+    let faded = gl_integer(0x0be2) != 0 && gl_integer(0x0be1) == 0x8001;
+    unsafe {
+        (gl.get_floats)(0x0b07, position.as_mut_ptr()); // GL_CURRENT_RASTER_POSITION
+        (gl.get_integers)(0x0ba2, viewport.as_mut_ptr()); // GL_VIEWPORT
+        if faded {
+            (gl.get_floats)(0x8005, blend_color.as_mut_ptr()); // GL_BLEND_COLOR
+        }
+        let Some(_server) = overlay::save_server_attributes() else {
+            return false;
+        };
+        // Depth, alpha, lighting, fog, logic op, cull face, texgen S and T.
+        for state in [
+            0x0b71, 0x0bc0, 0x0b50, 0x0b60, 0x0bf1, 0x0b44, 0x0c60, 0x0c61,
+        ] {
+            (gl.disable)(state);
+        }
+        (gl.enable)(0x0de1); // GL_TEXTURE_2D
+        (gl.enable)(0x0be2); // GL_BLEND
+        (gl.blend_func)(0x0302, 0x0303); // SRC_ALPHA, ONE_MINUS_SRC_ALPHA
+        (gl.tex_env)(0x2300, 0x2200, 0x2100); // GL_MODULATE
+        (gl.color)(1.0, 1.0, 1.0, blend_color[3]);
+        let [x, y, width, height] = viewport.map(f64::from);
+        (gl.matrix_mode)(0x1701); // GL_PROJECTION
+        (gl.push)();
+        (gl.load_identity)();
+        (gl.ortho)(x, x + width, y, y + height, -1.0, 1.0);
+        (gl.matrix_mode)(0x1700); // GL_MODELVIEW
+        (gl.push)();
+        (gl.load_identity)();
+        // Textured runs sit 0.375 px below the pixel grid.
+        (gl.translate)(
+            position[0].floor() - 0.375,
+            position[1].floor() - 0.375,
+            0.0,
+        );
+        let drawn = draw();
+        (gl.pop)();
+        (gl.matrix_mode)(0x1701);
+        (gl.pop)();
+        drawn
+    }
+}
+
+fn raster_color(gl: &Gl) -> u32 {
+    let mut color = [0.0f32; 4];
+    unsafe { (gl.get_floats)(0x0b04, color.as_mut_ptr()) }; // GL_CURRENT_RASTER_COLOR
+    let [r, g, b, _] = color.map(|c| (c.clamp(0.0, 1.0) * 255.0).round() as u32);
+    r << 16 | g << 8 | b
+}
+
+/// Each textured font bakes its color into the glyph textures.
 fn run_color(gl: &Gl, run: &Run) -> u32 {
     let (known, texture) = STATE.with_borrow(|state| {
         let font = &state.fonts[run.font];
@@ -300,15 +383,25 @@ fn parse_font(index: u32, bytes: &[u8; FONT_BYTES]) -> Option<Font> {
     let height = word(HEIGHT) as i32;
     let contiguous =
         (0..GLYPHS).all(|i| Some(word(LISTS + i * 4)) == first_list.checked_add(i as u32));
-    if word(0) != TEXTURED || first_list == 0 || !contiguous || !(4..=128).contains(&height) {
+    let kind = word(0);
+    if !matches!(kind, TEXTURED | BITMAP)
+        || first_list == 0
+        || !contiguous
+        || !(4..=128).contains(&height)
+    {
         return None;
     }
+    let bitmap = kind == BITMAP;
     Some(Font {
         index,
+        bitmap,
         first_list,
         height,
         widths: bytes[WIDTHS..WIDTHS + GLYPHS].try_into().unwrap(),
-        textures: (0..GLYPHS).map(|i| word(TEXTURES + i * 4)).collect(),
+        textures: (0..GLYPHS)
+            .filter(|_| !bitmap)
+            .map(|i| word(TEXTURES + i * 4))
+            .collect(),
         rgb: None,
     })
 }
@@ -316,6 +409,7 @@ fn parse_font(index: u32, bytes: &[u8; FONT_BYTES]) -> Option<Font> {
 /// Forget the fonts when their lists or context go away.
 pub fn reset() {
     LIST_SPAN.store(0, Ordering::Relaxed);
+    PENDING.store(false, Ordering::Relaxed);
     STATE.with_borrow_mut(|state| *state = State::default());
 }
 
@@ -350,12 +444,17 @@ mod tests {
     }
 
     #[test]
-    fn only_textured_fonts_with_contiguous_lists_are_taken() {
+    fn only_known_fonts_with_contiguous_lists_are_taken() {
         let good = font_bytes();
-        assert_eq!(parse_font(24, &good).unwrap().first_list, 5377);
+        let font = parse_font(24, &good).unwrap();
+        assert_eq!((font.first_list, font.bitmap), (5377, false));
         let mut bitmap = good;
-        bitmap[0] = 0;
-        assert!(parse_font(0, &bitmap).is_none());
+        bitmap[0] = BITMAP as u8;
+        let font = parse_font(0, &bitmap).unwrap();
+        assert!(font.bitmap && font.textures.is_empty());
+        let mut unknown = good;
+        unknown[0] = 1;
+        assert!(parse_font(0, &unknown).is_none());
         let mut gap = good;
         gap[LISTS + 40] ^= 1;
         assert!(parse_font(0, &gap).is_none());

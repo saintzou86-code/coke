@@ -688,6 +688,7 @@ it was compiled against. The actual field order is:
 | v5 | `camera_apply`, `camera_wheel_delta`, `camera_input_capture` | Validated camera controls |
 | v7 | `range_control`, `range_read` | Shared native range preview control and result |
 | v8 | `range_capabilities` | Matched-build adapter and installed-hook flags |
+| v9 | `set_text_hook` | Replace the engine's text, one run at a time |
 
 A v1 mod can read `api_version`, `log`, `draw_text`, `get_width`, `get_height`
 and `get_fps` and nothing else. `mods/coke-fps` uses the v1 prefix, the v3 HUD
