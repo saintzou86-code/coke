@@ -109,6 +109,7 @@ Support matrix (one row per profile; see `profiles/README.md`):
 | CM Black Sea, Steam 32-bit | shipped `steam-32` (verified) | yes | yes | yes | yes | yes |
 | CM Shock Force 2, GOG 32-bit | `gog-32` (verified) | yes | yes | yes | yes | yes |
 | CM Cold War, GOG 32-bit | `gog-32` (verified) | yes | yes | yes | yes | yes |
+| CM Final Blitzkrieg, Steam 32-bit | `steam-32` (partial) | yes | yes | yes | yes | yes |
 | any other build | none -> safe mode | yes | no | no | no | yes |
 
 Native range support is tracked separately from the general proxy/mod-loader
@@ -119,6 +120,7 @@ matrix:
 | CM Black Sea, Steam 32-bit | supported | `[range]` and `[los]` profile; native Target preview and experimental terrain-paint hook documented in [title notes](titles/black-sea.md) |
 | CM Shock Force 2, GOG 32-bit | supported | `[range]` and `[terrain]` profile, verified clear and blocked preview in a live battle |
 | CM Cold War, GOG 32-bit | unavailable | native trace/draw adapter not yet verified |
+| CM Final Blitzkrieg, Steam 32-bit | supported | `[range]` and `[los]` profile; clear and blocked previews and terrain paint seen in live setup phases |
 
 The range ABI is title-neutral; engine adapters remain build-specific. API v8's
 `range_capabilities` distinguishes a configured adapter from an installed
@@ -531,7 +533,9 @@ Per frame, from the viewport log:
 Consequences:
 
 - The shadow FBO is bound only when a 3D scene is rendered. Menus never bind
-  one. This is the reliable "in game" signal (`FBO_LAST_TICK`, 2 s window).
+  one, but battles without a shadow pass do not either (seen on CMFB), so
+  `FBO_LAST_TICK` alone misses them. The battle signal also accepts a recent
+  scene viewport (`SCENE_VP_LAST_TICK`, 2 s window).
 - OpenGL viewport coordinates are bottom-left. Widget rects are top-down. Do not
   mix the two conventions.
 - The FPS overlay and all mod drawing happen in `wglSwapBuffers`, after the real
@@ -797,7 +801,27 @@ owner global. Windowed mode, F11, FPS, mods, live re-layout and battle-scene
 repair all work. Do not copy the SF2 or CMBS canvas/scene addresses into it.
 [titles/cold-war.md](titles/cold-war.md) has the current state.
 
-The profiles are the source of truth for all three titles; the values in §11 are
+### Final Blitzkrieg (Steam 32-bit)
+
+CMFB v2.11 (Steam build 13346501) is packed like CMBS: no relocations, always at
+`0x00400000`. The on-disk `SizeOfImage` is `0x01098000`; the live value is
+`0x00e71000`. Started outside Steam, the exe hands over to the launcher unless
+`SteamAppId=2676000` is set in its environment.
+
+The engine code is nearly the CMBS code. Matching instruction windows around
+each CMBS anchor gave one consistent candidate per field. The range, HUD, label
+and terrain draw functions have the same instruction count and differ only in
+addresses and three owner offsets: `0xc7d8` -> `0xc704`, `0xb384` -> `0xb2b0`
+and the ribbon pool `0xc99c` -> `0xc8c8`.
+
+Tested live on 2026-12-23 in the setup phase of two scenarios: canvas and widget
+re-layout across several sizes and F11, unit picking at 1920x1080, 1600x900 and
+2560x1421, clear and blocked CokeRange previews, terrain paint, and Coke Shot
+pan and yaw. The runs used a hidden desktop with injected cursor, focus and key
+state. Still open before `verified`: maximize, alt-tab and picking after F11 on
+a real desktop, and play beyond the setup phase.
+
+The profiles are the source of truth for every title; the values in §11 are
 the CMBS reference table only.
 
 ---

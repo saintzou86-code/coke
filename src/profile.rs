@@ -193,6 +193,15 @@ impl Los {
     }
 }
 
+/// Call sites of the native terrain painter, as RVAs. All four are required.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct TerrainPaint {
+    pub draw: u32,
+    pub draw_calls: [u32; 2],
+    pub distant_list_call: u32,
+    pub call_list_slot: u32,
+}
+
 /// Native range preview addresses on a matched engine image.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct RangePreview {
@@ -211,6 +220,16 @@ pub struct RangePreview {
     pub label_draw: u32,
     pub label_width: u32,
     pub label_background: u32,
+    pub terrain_paint: Option<TerrainPaint>,
+}
+
+/// The engine's font pointer table, for text replacement mods.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct TextFonts {
+    pub owner_ptr: u32,
+    /// Object offset of the first font pointer.
+    pub fonts_off: u32,
+    pub font_count: u32,
 }
 
 /// One build of one executable.
@@ -232,6 +251,7 @@ pub struct Profile {
     pub los: Option<Los>,
     pub terrain: Option<TerrainMap>,
     pub range: Option<RangePreview>,
+    pub text: Option<TextFonts>,
     /// Where this profile came from, for the selection log line.
     pub source: String,
 }
@@ -267,6 +287,9 @@ impl Profile {
         }
         if self.range.is_some() {
             v.push("range");
+        }
+        if self.text.is_some() {
+            v.push("text");
         }
         if v.is_empty() {
             "none".to_string()
@@ -353,6 +376,10 @@ pub fn los() -> Option<&'static Los> {
     profile().and_then(|p| p.los.as_ref())
 }
 
+pub fn text_fonts() -> Option<&'static TextFonts> {
+    profile().and_then(|p| p.text.as_ref())
+}
+
 pub fn terrain_anchors() -> Option<TerrainMap> {
     let p = profile()?;
     if let Some(t) = &p.terrain {
@@ -401,6 +428,7 @@ pub fn parse(text: &str, source: &str) -> Result<Profile, String> {
         los: None,
         terrain: None,
         range: None,
+        text: None,
         source: source.to_string(),
     };
     let mut section = String::new();
@@ -451,6 +479,9 @@ pub fn parse(text: &str, source: &str) -> Result<Profile, String> {
                         ribbon_pool_off: 0xc99c,
                         ..RangePreview::default()
                     });
+                }
+                "text" => {
+                    p.text.get_or_insert_default();
                 }
                 "profile" | "slots" | "rtti" => {}
                 other => unknown.push(format!("section [{other}]")),
@@ -529,10 +560,34 @@ pub fn parse(text: &str, source: &str) -> Result<Profile, String> {
                 let v = num(value)?;
                 p.rtti.push((key.to_string(), v));
             }
-            "range" => {
-                let r = p.range.get_or_insert_with(RangePreview::default);
+            "text" => {
+                let t = p.text.get_or_insert_default();
                 let v = num(value)?;
                 match key.to_ascii_lowercase().as_str() {
+                    "owner_ptr" => t.owner_ptr = v,
+                    "fonts_off" => t.fonts_off = v,
+                    "font_count" => t.font_count = v,
+                    _ => unknown.push(format!("{section}.{key}")),
+                }
+            }
+            "range" => {
+                let r = p.range.get_or_insert_with(RangePreview::default);
+                if key.eq_ignore_ascii_case("terrain_draw_calls") {
+                    let calls = value.split(',').map(num).collect::<Result<Vec<_>, _>>()?;
+                    r.terrain_paint.get_or_insert_default().draw_calls = calls
+                        .try_into()
+                        .map_err(|_| "[range] terrain_draw_calls needs two RVAs".to_string())?;
+                    continue;
+                }
+                let v = num(value)?;
+                match key.to_ascii_lowercase().as_str() {
+                    "terrain_draw" => r.terrain_paint.get_or_insert_default().draw = v,
+                    "terrain_distant_call" => {
+                        r.terrain_paint.get_or_insert_default().distant_list_call = v
+                    }
+                    "gl_call_list_slot" => {
+                        r.terrain_paint.get_or_insert_default().call_list_slot = v
+                    }
                     "command_states" => r.command_states = v,
                     "ribbon_pool_off" => r.ribbon_pool_off = v,
                     "draw_call" => r.draw_call = v,
@@ -761,6 +816,15 @@ pub fn validate_addresses(p: &Profile) -> Result<(), String> {
             }
         }
     }
+    if let Some(t) = &p.text {
+        if t.owner_ptr == 0 {
+            return Err("[text] has no owner_ptr".to_string());
+        }
+        check("text.owner_ptr", t.owner_ptr)?;
+        if t.fonts_off > 0x10000 || !(1..=256).contains(&t.font_count) {
+            return Err("[text] invalid fonts_off or font_count".to_string());
+        }
+    }
     if let Some(r) = p.range {
         if p.text_fnv1a.is_none()
             || (p.los.is_none() && p.terrain.is_none())
@@ -803,6 +867,20 @@ pub fn validate_addresses(p: &Profile) -> Result<(), String> {
                 return Err(format!("[range] missing {what}"));
             }
             check(&format!("range.{what}"), rva)?;
+        }
+        if let Some(t) = r.terrain_paint {
+            for (what, rva) in [
+                ("terrain_draw", t.draw),
+                ("terrain_draw_calls", t.draw_calls[0]),
+                ("terrain_draw_calls", t.draw_calls[1]),
+                ("terrain_distant_call", t.distant_list_call),
+                ("gl_call_list_slot", t.call_list_slot),
+            ] {
+                if rva == 0 {
+                    return Err(format!("[range] missing {what}"));
+                }
+                check(&format!("range.{what}"), rva)?;
+            }
         }
     }
     Ok(())
@@ -1021,6 +1099,7 @@ pub(crate) fn same_facts(a: &Profile, b: &Profile) -> bool {
         && a.los == b.los
         && a.terrain == b.terrain
         && a.range == b.range
+        && a.text == b.text
 }
 
 pub(crate) fn matches_build(p: &Profile, size: u32, timestamp: u32, hash: Option<u32>) -> bool {
@@ -1319,6 +1398,18 @@ GameView = 0x00826340
     }
 
     #[test]
+    fn terrain_paint_needs_every_anchor() {
+        let rel = format!("{PROFILE_DIR}/CM Black Sea.exe/steam-32.ini");
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(&rel);
+        let text = std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("{rel}: {e}"));
+        let paint = parse(&text, "t").unwrap().range.unwrap().terrain_paint;
+        assert_eq!(paint.unwrap().draw_calls, [0x39a84f, 0x39a961]);
+        let partial = parse(&text.replace("terrain_draw = ", "; "), "t").unwrap();
+        let e = validate_addresses(&partial).unwrap_err();
+        assert!(e.contains("terrain_draw"), "{e}");
+    }
+
+    #[test]
     fn no_profile_means_safe_mode() {
         let cfg = Config {
             profile: Some("none".to_string()),
@@ -1404,6 +1495,7 @@ GameView = 0x00826340
             format!("{profiles}/CM Black Sea.exe/steam-32.ini"),
             format!("{profiles}/CM Shock Force 2.exe/gog-32.ini"),
             format!("{profiles}/CM Cold War.exe/gog-32.ini"),
+            format!("{profiles}/CM Final Blitzkrieg.exe/steam-32.ini"),
         ] {
             let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(&rel);
             let text = std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("{rel}: {e}"));

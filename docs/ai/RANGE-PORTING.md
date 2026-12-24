@@ -38,6 +38,7 @@ Check top hits against their callers, callees and live behavior.
 | `point_vtable` | Resolve MSVC RTTI for `Vector3` and confirm the vtable is written to point objects at the trace and ribbon call sites. Points carry the vtable followed by three floats. |
 | `ribbon_pool_off` | Find the battle render code that resets the pool. Compare its owner-relative access with the working build and check it in a live battle. Defaults to CMBS's `0xc99c`. |
 | `label_draw`, `label_width`, `label_background` | Compare register and stack arguments, the native short-string layout and the world font field. Check placement in the live viewport. |
+| `terrain_draw`, `terrain_draw_calls`, `terrain_distant_call`, `gl_call_list_slot` | Optional LOS paint. Confirm both calls target the terrain draw, the distant call goes through the `glCallList` slot with the chunk in EAX and its entry in ESI, and the `TerrainMap` offsets in `src/range/terrain_overlay.rs` are unchanged. |
 
 Check the implicit object fields in `src/range.rs` too. These include the
 world's command and selected unit fields (`+0x38`, `+0x8a0`), the trace

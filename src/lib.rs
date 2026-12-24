@@ -38,6 +38,7 @@ mod profile;
 mod range;
 mod rtti;
 mod state;
+mod text;
 mod tuning;
 mod updates;
 mod util;

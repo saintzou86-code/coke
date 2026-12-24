@@ -1,0 +1,15 @@
+[package]
+name = "coke-zhcn"
+version = "0.1.0"
+edition = "2024"
+description = "Simplified Chinese text for Combat Mission"
+
+[lib]
+name = "coke_zhcn"
+crate-type = ["cdylib"]
+
+[dependencies]
+coke-host = { path = "../../crates/coke-host" }
+
+[profile.release]
+panic = "abort"

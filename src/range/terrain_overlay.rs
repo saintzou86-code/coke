@@ -15,11 +15,7 @@ use std::sync::{
 use std::time::{Duration, Instant};
 
 const HALF_WIDTH: f32 = 12.0;
-const TERRAIN_DRAW: u32 = 0x0032_6ad0;
-const TERRAIN_DRAW_SITES: [u32; 2] = [0x0039_a84f, 0x0039_a961];
 const COLOR_BUFFER_OFFSET: usize = 0x0011_6f44;
-const DISTANT_LIST_CALL: u32 = 0x0032_783c;
-const GL_CALL_LIST_SLOT: u32 = 0x005d_53bc;
 const DISTANT_CHUNKS_END: usize = 0x0011_6fc0;
 const COLOR_WIDTH_OFFSET: usize = 0x0c;
 const COLOR_HEIGHT_OFFSET: usize = 0x10;
@@ -380,17 +376,14 @@ impl Overlay {
     }
 }
 
+fn anchors() -> Option<profile::TerrainPaint> {
+    profile::profile()?.range?.terrain_paint
+}
+
 pub(super) fn hooks() -> Option<Vec<CallPatch>> {
-    let p = profile::profile()?;
-    if !p.exe.eq_ignore_ascii_case("CM Black Sea.exe")
-        || p.image_size != 0x00a5_f000
-        || p.pe_timestamp != 0x63d8_2c90
-        || p.text_fnv1a != Some(0xf7b8_0d9a)
-    {
-        return None;
-    }
-    let draw = profile::profile_addr(TERRAIN_DRAW)?;
-    let list_slot = profile::profile_addr(GL_CALL_LIST_SLOT)?;
+    let paint = anchors()?;
+    let draw = profile::profile_addr(paint.draw)?;
+    let list_slot = profile::profile_addr(paint.call_list_slot)?;
     let call_list = unsafe { rd_u32(list_slot) }? as usize;
     let color = REAL_GL_COLOR_3F.load(Ordering::Relaxed);
     let push = REAL_GL_PUSH_ATTRIB.load(Ordering::Relaxed);
@@ -413,7 +406,7 @@ pub(super) fn hooks() -> Option<Vec<CallPatch>> {
         })
         .ok()?;
     let mut hooks = Vec::new();
-    for site in TERRAIN_DRAW_SITES {
+    for site in paint.draw_calls {
         hooks.push(CallPatch::relative(
             profile::profile_addr(site)?,
             draw,
@@ -421,7 +414,7 @@ pub(super) fn hooks() -> Option<Vec<CallPatch>> {
         ));
     }
     hooks.push(CallPatch::imported(
-        profile::profile_addr(DISTANT_LIST_CALL)?,
+        profile::profile_addr(paint.distant_list_call)?,
         list_slot,
         distant_list as *const () as usize,
     ));
@@ -438,7 +431,7 @@ pub(super) fn available() -> bool {
 }
 
 unsafe extern "thiscall" fn draw_terrain(map: usize) {
-    let Some(address) = profile::profile_addr(TERRAIN_DRAW) else {
+    let Some(address) = anchors().and_then(|paint| profile::profile_addr(paint.draw)) else {
         return;
     };
     let original: unsafe extern "thiscall" fn(usize) = unsafe { core::mem::transmute(address) };

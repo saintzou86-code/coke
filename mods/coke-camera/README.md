@@ -7,7 +7,7 @@ game's `coke/` folder and create an empty
 
 It uses the host's validated camera API rather than CMBS addresses. In RTS mode,
 WASD emits constant-speed ground-relative pan commands, RMB emits cursor-delta
-yaw/pitch, Q/E orbit, and holding MMB while dragging translates the camera
+yaw/pitch, and holding MMB while dragging translates the camera
 along its 3D view plane. Shift boosts movement, Control slows it, and wheel
 input is coalesced by the host before being turned into gentle zoom steps.
 
@@ -28,6 +28,10 @@ camera controller, including native rollback and terrain-relative height
 fields, so tile visibility follows the moved camera.
 
 Set `enabled=0` in `coke-camera.ini` to return to vanilla camera input.
+
+Q/E do not move the camera by default, so they can be command hotkeys in the
+game's `hotkeys.txt`. The game's own Q/E camera rotation stays blocked while
+the mod is enabled. Set `orbit_keys=1` to orbit with Q/E.
 
 When enabled, the host claims the native camera input boundary: engine
 `GetAsyncKeyState` sites see neutral camera input, RMB drag messages and wheel

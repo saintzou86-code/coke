@@ -698,8 +698,9 @@ fps_hotkey=F10
 - **Values:** `0` or `1`
 - **Restart required:** yes
 
-Enable the CM:BS terrain painter in CokeRange. With the matching Black Sea
-profile, aim at a visible surface and press `Ctrl+Shift+T`. The painter uses
+Enable the terrain painter in CokeRange. It needs a profile with the
+`terrain_*` keys in `[range]` (Black Sea and Final Blitzkrieg, both Steam).
+Aim at a visible surface and press `Ctrl+Shift+T`. The painter uses
 the battle depth buffer to pick an observer and queries native visibility for
 the entire playable map in 16 m cells, with 8 m detail near the observer.
 Very large maps use coarser cells to stay within the scan limit.

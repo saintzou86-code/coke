@@ -69,6 +69,8 @@ pub static REAL_GL_CALL_LISTS: AtomicUsize = AtomicUsize::new(0);
 /// and never in the main menu or the briefing/purchase screens, so this is the
 /// signal that separates "in a battle" from "engine UI". See `in_game_scene`.
 pub static FBO_LAST_TICK: AtomicU32 = AtomicU32::new(0);
+/// Last battle-scene viewport. Battles without shadows never bind an FBO.
+pub static SCENE_VP_LAST_TICK: AtomicU32 = AtomicU32::new(0);
 
 pub static REAL_CLOSE_WINDOW: AtomicUsize = AtomicUsize::new(0);
 pub static REAL_METRICS: AtomicUsize = AtomicUsize::new(0);

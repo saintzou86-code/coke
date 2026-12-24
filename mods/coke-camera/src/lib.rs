@@ -59,6 +59,7 @@ struct Config {
     freecam_noclip: bool,
     zoom_reference_fov: f32,
     zoom_drag_floor: f32,
+    orbit_keys: bool,
 }
 
 impl Default for Config {
@@ -76,6 +77,7 @@ impl Default for Config {
             freecam_noclip: false,
             zoom_reference_fov: 45.0,
             zoom_drag_floor: 0.12,
+            orbit_keys: false,
         }
     }
 }
@@ -173,6 +175,7 @@ fn load_config() -> Config {
                     .unwrap_or(cfg.freecam_fkey as i32) as u8
             }
             "freecam_noclip" => cfg.freecam_noclip = yes,
+            "orbit_keys" => cfg.orbit_keys = yes,
             "zoom_reference_fov" => {
                 cfg.zoom_reference_fov = number.unwrap_or(cfg.zoom_reference_fov).clamp(5.0, 120.0)
             }
@@ -419,8 +422,12 @@ unsafe fn tick() {
         }
         // Orbit in the mod path. The engine hook masks Q/E so these keys can
         // never also invoke the native elevation bindings.
-        cmd.yaw =
-            (key_down(VK_E) as i32 - key_down(VK_Q) as i32) as f32 * 1.4 * speed_multiplier * dt;
+        if cfg.orbit_keys {
+            cmd.yaw = (key_down(VK_E) as i32 - key_down(VK_Q) as i32) as f32
+                * 1.4
+                * speed_multiplier
+                * dt;
+        }
         let rmb = key_down(VK_RBUTTON);
         let mmb = key_down(VK_MBUTTON);
         let close_camera_factor =

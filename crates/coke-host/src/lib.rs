@@ -67,7 +67,7 @@ pub struct CokeProfStats {
 }
 
 /// Current host API version. Bumped whenever the table grows.
-pub const COKE_HOST_API: u32 = 8;
+pub const COKE_HOST_API: u32 = 9;
 
 /// Size of the original v2 prefix, through the time callback.
 pub const COKE_HOST_V2_SIZE: usize = core::mem::offset_of!(CokeHost, draw_world_lines);
@@ -86,6 +86,8 @@ pub const COKE_HOST_V4_SIZE: usize = core::mem::offset_of!(CokeHost, camera_appl
 pub const COKE_HOST_V6_SIZE: usize = core::mem::offset_of!(CokeHost, range_control);
 /// Size through the v7 range-preview ABI.
 pub const COKE_HOST_V7_SIZE: usize = core::mem::offset_of!(CokeHost, range_capabilities);
+/// Size through the v8 range capabilities.
+pub const COKE_HOST_V8_SIZE: usize = core::mem::offset_of!(CokeHost, set_text_hook);
 
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
@@ -249,6 +251,27 @@ pub type RangeControlFn = unsafe extern "system" fn(u32, *const CokeRangePoint) 
 pub type RangeReadFn = unsafe extern "system" fn(*mut CokeRangeResult) -> i32;
 pub type RangeCapabilitiesFn = unsafe extern "system" fn() -> u32;
 
+/// One line of engine text. The pointer is valid only during the callback.
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct CokeTextRun {
+    /// Windows-1252 bytes, not NUL terminated.
+    pub text: *const u8,
+    pub len: u32,
+    /// Engine font index, stable for one title.
+    pub font: u32,
+    /// Advance width and line height in logical pixels.
+    pub width: i32,
+    pub height: i32,
+    /// Font color as 0x00RRGGBB.
+    pub rgb: u32,
+}
+
+/// Return 1 after drawing the run, or 0 to let the engine's text through.
+/// Runs on the GL thread with the origin at the run's bottom left, y up, and
+/// the engine's text state active. Leave GL state other than the matrix as found.
+pub type TextHookFn = unsafe extern "system" fn(*const CokeTextRun) -> i32;
+
 /// Host services exposed to a `coke` mod. `#[repr(C)]` so a C or Rust DLL can
 /// use the same layout. See the module docs for the append-only rule.
 #[repr(C)]
@@ -333,6 +356,11 @@ pub struct CokeHost {
     /// Return `RANGE_CAP_*` bits for the active matched title/build. A profiled
     /// backend is configured; a hook-installed backend is ready to draw.
     pub range_capabilities: Option<RangeCapabilitiesFn>,
+
+    // ---- v9 (appended) ----
+    /// Receive engine text runs. Call from `coke_init`. Returns 0 when the
+    /// matched profile has no `[text]` block or another mod owns the hook.
+    pub set_text_hook: Option<unsafe extern "system" fn(Option<TextHookFn>) -> i32>,
 }
 
 impl CokeHost {

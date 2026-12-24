@@ -8,6 +8,20 @@ Release notes for the Coke proxy.
 
 ---
 
+## Unreleased
+
+- Added a `partial` profile for Final Blitzkrieg Steam 32-bit, including
+  CokeRange, terrain LOS paint and Coke Shot.
+- Terrain LOS paint addresses moved from the DLL into the `[range]` block.
+  Update the Black Sea profile together with the DLL to keep the painter.
+- Fixed Coke Shot doing nothing in battles that draw no shadow pass. The proxy
+  took them for menus and dropped every camera command.
+- Coke Shot no longer orbits with Q/E by default, which clashed with command
+  hotkeys. Set `orbit_keys=1` in `coke-camera.ini` to restore it.
+- Host API v9 adds `set_text_hook`: a mod can replace the engine's text line by
+  line. It needs a profile with a `[text]` block (Final Blitzkrieg Steam).
+- Added the `coke-zhcn` prototype, Simplified Chinese for the main menu.
+
 ## 0.1.2
 
 - CokeRange adds configurable observer stances and terrain visibility overlays.

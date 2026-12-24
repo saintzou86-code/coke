@@ -9,7 +9,7 @@
 #endif
 
 #define COKE_CALL __stdcall
-#define COKE_HOST_API 8u
+#define COKE_HOST_API 9u
 #define COKE_PROF_VERSION 2u
 
 /* Match the x86 Windows ABI regardless of the consumer's ambient packing. */
@@ -114,6 +114,19 @@ typedef int32_t (COKE_CALL *RangeReadFn)(CokeRangeResult *);
 
 typedef uint32_t (COKE_CALL *RangeCapabilitiesFn)(void);
 
+/* Windows-1252 bytes, not NUL terminated, valid only during the callback. */
+typedef struct CokeTextRun {
+    const uint8_t *text;
+    uint32_t len;
+    uint32_t font;
+    int32_t width;
+    int32_t height;
+    uint32_t rgb;
+} CokeTextRun;
+
+/* Return 1 after drawing the run, or 0 to let the engine's text through. */
+typedef int32_t (COKE_CALL *TextHookFn)(const CokeTextRun *);
+
 typedef struct CokeHost {
     uint32_t api_version;
     void (COKE_CALL *log)(const char *);
@@ -154,6 +167,7 @@ typedef struct CokeHost {
     RangeControlFn range_control;
     RangeReadFn range_read;
     RangeCapabilitiesFn range_capabilities;
+    int32_t (COKE_CALL *set_text_hook)(TextHookFn);
 } CokeHost;
 
 #pragma pack(pop)
@@ -164,7 +178,8 @@ typedef struct CokeHost {
 #define COKE_HOST_V4_SIZE   offsetof(CokeHost, camera_apply)
 #define COKE_HOST_V6_SIZE   offsetof(CokeHost, range_control)
 #define COKE_HOST_V7_SIZE   offsetof(CokeHost, range_capabilities)
-#define COKE_HOST_V8_SIZE   sizeof(CokeHost)
+#define COKE_HOST_V8_SIZE   offsetof(CokeHost, set_text_hook)
+#define COKE_HOST_V9_SIZE   sizeof(CokeHost)
 
 #define COKE_RANGE_ENABLE_KEYS       1u
 #define COKE_RANGE_FROM_CURSOR       2u

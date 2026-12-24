@@ -234,6 +234,9 @@ pub fn fix_layout_viewport(x: i32, y: i32, w: i32, h: i32) -> (i32, i32, i32, i3
     // convention) after a mid-battle resize. Record the rect and let the
     // scene-rect repair handle any misplaced y; the matcher keys on
     // (w, h) = (canvas_w, canvas_h - inset) for ANY canvas the engine used.
+    if inset > 0 && x == 0 && w > 0 && h > 0 && is_scene_rect(w, h) {
+        SCENE_VP_LAST_TICK.store(unsafe { GetTickCount() }, Ordering::Relaxed);
+    }
     if cfg.scene_rect_fix && inset > 0 && x == 0 && w > 0 && h > 0 && is_scene_rect(w, h) {
         scene_vp_observed(x, y, w, h);
         // Diagnostic: capture the battle widget tree once per canvas epoch.
@@ -294,10 +297,19 @@ pub fn in_game_scene() -> bool {
     fbo_age_ms() < 2000
 }
 
+/// True while a battle is on screen, with or without a shadow pass.
+fn battle_on_screen() -> bool {
+    in_game_scene() || tick_age_ms(&SCENE_VP_LAST_TICK) < 2000
+}
+
 /// Milliseconds since the engine last bound an offscreen target, `u32::MAX` if
 /// it never has.
 pub fn fbo_age_ms() -> u32 {
-    let last = FBO_LAST_TICK.load(Ordering::Relaxed);
+    tick_age_ms(&FBO_LAST_TICK)
+}
+
+fn tick_age_ms(tick: &AtomicU32) -> u32 {
+    let last = tick.load(Ordering::Relaxed);
     if last == 0 {
         return u32::MAX;
     }
@@ -719,7 +731,7 @@ unsafe extern "system" fn hook_bind_framebuffer_arb(target: u32, framebuffer: u3
 pub extern "system" fn glCallList(list: u32) {
     require_forwarding();
     let real = REAL_GL_CALL_LIST.load(Ordering::Relaxed);
-    if real == 0 {
+    if real == 0 || text::glyph(list) {
         return;
     }
     let f: unsafe extern "system" fn(u32) = unsafe { core::mem::transmute(real) };
@@ -798,6 +810,7 @@ pub extern "system" fn glPopMatrix() {
     if real == 0 {
         return;
     }
+    text::flush();
     let f: unsafe extern "system" fn() = unsafe { core::mem::transmute(real) };
     perf::push_pop();
     unsafe { f() };
@@ -901,6 +914,8 @@ pub extern "system" fn glNewList(list: u32, mode: u32) {
     }
     let f: unsafe extern "system" fn(u32, u32) = unsafe { core::mem::transmute(real) };
     perf::list_new();
+    text::flush();
+    text::set_compiling(true);
     unsafe { f(list, mode) };
 }
 
@@ -911,6 +926,7 @@ pub extern "system" fn glEndList() {
     if real == 0 {
         return;
     }
+    text::set_compiling(false);
     let f: unsafe extern "system" fn() = unsafe { core::mem::transmute(real) };
     unsafe { f() };
 }
@@ -935,6 +951,7 @@ pub extern "system" fn glDeleteLists(list: u32, range: i32) {
     }
     let f: unsafe extern "system" fn(u32, i32) = unsafe { core::mem::transmute(real) };
     perf::list_deleted();
+    text::lists_deleted(list, range);
     unsafe { f(list, range) };
 }
 
@@ -969,6 +986,7 @@ pub extern "system" fn wglMakeCurrent(hdc: Hdc, hglrc: Hglrc) -> i32 {
     }
     let ok = unsafe { f(hdc, hglrc) };
     if ok != 0 && previous != hglrc {
+        text::reset();
         CONTEXT_PROCS.with(|cache| cache.borrow_mut().clear());
         PIXEL_BUFFERS.with(|cache| cache.set(None));
         if config().profile_dump {
@@ -1128,10 +1146,11 @@ pub extern "system" fn wglSwapBuffers(hdc: Hdc) -> i32 {
         return unsafe { f(hdc) };
     }
     static BATTLE_ACTIVE: AtomicU32 = AtomicU32::new(0);
-    let battle = in_game_scene() as u32;
+    let battle = battle_on_screen() as u32;
     if BATTLE_ACTIVE.swap(battle, Ordering::Relaxed) != battle {
         SCENE_GENERATION.fetch_add(1, Ordering::Relaxed);
     }
+    text::frame();
     unsafe { crate::range::install_from_swap() };
     let perf_entry = unsafe { perf::frame_begin() };
 

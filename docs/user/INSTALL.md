@@ -167,6 +167,8 @@ Every title needs one.
        steam-32.ini
      CM Cold War.exe\
        gog-32.ini
+     CM Final Blitzkrieg.exe\
+       steam-32.ini
      CM Shock Force 2.exe\
        gog-32.ini
    ```

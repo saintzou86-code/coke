@@ -1,0 +1,12 @@
+# 译文表，UTF-8 编码，修改后重启游戏生效。
+# 每行：英文原文<TAB>中文<TAB>对齐。对齐写 center 表示按原文居中，省略则左对齐。
+
+# 主菜单
+Battle	战斗	center
+Quick Battle	快速战斗	center
+Campaign	战役	center
+Saved Games & PBEM	存档与邮件对战	center
+Join Network Game	加入网络游戏	center
+Options	选项	center
+Scenario Editor	剧本编辑器	center
+End	退出	center

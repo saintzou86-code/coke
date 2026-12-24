@@ -17,8 +17,8 @@ in [FINDINGS.md](../FINDINGS.md), the adapter matching process is in
 | `.text` FNV-1a | `0xf7b80d9a` |
 
 All code locations below are RVAs relative to the preferred base. The overlay
-prototype refuses to install unless the executable name and all three identity
-values match this profile.
+prototype installs only when the matched profile has the `terrain_*` keys in
+`[range]` and every call site still holds its original bytes.
 
 ## Deployment tint and terrain overlay prototype
 

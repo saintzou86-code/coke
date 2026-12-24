@@ -12,6 +12,8 @@ profiles/
     gog-32.ini
   CM Cold War.exe/
     gog-32.ini
+  CM Final Blitzkrieg.exe/
+    steam-32.ini
 ```
 
 Every install needs a profile, including CM Black Sea. The DLL does not embed a
@@ -145,6 +147,14 @@ hud_draw = 0x001d42a0
 label_draw = 0x00210740
 label_width = 0x00210130
 label_background = 0x003e44a0
+terrain_draw = 0x00326ad0     ; optional terrain LOS paint; all four or none
+terrain_draw_calls = 0x0039a84f,0x0039a961
+terrain_distant_call = 0x0032783c
+gl_call_list_slot = 0x005d53bc
+[text]                        ; optional: engine fonts, for text replacement mods
+owner_ptr = 0x00d58030        ; verified CMFB example: global holding the font owner
+fonts_off = 0x40              ; object offset of the font pointer table
+font_count = 37
 ```
 
 The range host API is available from ABI v7. ABI v8 adds

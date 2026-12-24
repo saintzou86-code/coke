@@ -598,6 +598,7 @@ struct ModInit {
     hotkeys: Vec<(i32, hotkeys::HotkeyFn)>,
     enable_range_keys: bool,
     camera_capture: Option<i32>,
+    text_hook: Option<coke_host::TextHookFn>,
 }
 
 thread_local! {
@@ -618,6 +619,16 @@ unsafe extern "system" fn host_set_layer(layer: i32) {
             init.layer = layer;
         }
     });
+}
+
+unsafe extern "system" fn host_set_text_hook(hook: Option<coke_host::TextHookFn>) -> i32 {
+    MOD_INIT.with(|init| match init.borrow_mut().as_mut() {
+        Some(init) if hook.is_some() && crate::text::supported() => {
+            init.text_hook = hook;
+            1
+        }
+        _ => 0,
+    })
 }
 
 unsafe extern "system" fn host_range_control(
@@ -683,6 +694,7 @@ static COKE_HOST: CokeHost = CokeHost {
     range_control: Some(host_range_control),
     range_read: Some(crate::range::read),
     range_capabilities: Some(crate::range::capabilities),
+    set_text_hook: Some(host_set_text_hook),
 };
 
 type CokeFrameFn = unsafe extern "system" fn(i32, i32, f32);
@@ -831,6 +843,9 @@ pub unsafe fn load_coke_mods() {
                         }
                         if let Some(captured) = pending.camera_capture {
                             set_camera_input_capture(captured);
+                        }
+                        if let Some(hook) = pending.text_hook {
+                            crate::text::publish(hook);
                         }
                         hotkeys::publish(lib as usize, pending.hotkeys);
                         loaded += 1;
@@ -1157,11 +1172,12 @@ mod tests {
         assert!(coke_host::COKE_HOST_V4_SIZE == 132);
         assert!(coke_host::COKE_HOST_V6_SIZE == 144);
         assert!(coke_host::COKE_HOST_V7_SIZE == 152);
-        assert!(size_of::<CokeHost>() == 156);
+        assert!(coke_host::COKE_HOST_V8_SIZE == 156);
+        assert!(size_of::<CokeHost>() == 160);
     };
 
     #[test]
-    fn host_api_reports_v8() {
-        assert_eq!(COKE_HOST.api_version, 8);
+    fn host_api_reports_v9() {
+        assert_eq!(COKE_HOST.api_version, 9);
     }
 }
