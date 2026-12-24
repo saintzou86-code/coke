@@ -121,3 +121,41 @@ the red text.
 
 Run the checks in [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull
 request.
+
+## Experimental Vulkan backend
+
+Coke normally forwards to the system OpenGL driver. For experiments, a trusted
+32-bit Mesa Windows build can instead provide OpenGL through Zink and Vulkan.
+Keep Coke as the game's `opengl32.dll`; put Mesa's `opengl32.dll` under a
+different name, such as `coke-mesa.dll`, alongside its `libgallium_wgl.dll`.
+Do not replace the system DLL. Set these variables in the game process before
+launching it, using the absolute path to the renamed Mesa DLL:
+
+```powershell
+$env:COKE_OPENGL_BACKEND = 'D:\path\to\coke-mesa.dll'
+$env:GALLIUM_DRIVER = 'zink'
+```
+
+For an experimental image-quality preset, add the following before launch:
+
+```powershell
+$env:WGL_FORCE_MSAA = '4'
+$env:COKE_TEXTURE_ANISOTROPY = '16'
+```
+
+The first requests a 4x multisampled window framebuffer from Mesa. It does not
+make the game's offscreen framebuffers multisampled and is not FXAA. The
+second requests up to 16x anisotropy, capped by the driver, when the game sets
+a mipmapped minification filter through `glTexParameteri` for a 2D texture.
+It does not cover every texture path and is off when the variable is unset.
+Post-process FXAA, ambient occlusion, grading, sharpening and soft shadows are
+not provided by these settings.
+
+Launch the game from that environment and check `coke.log` for a `GL:` line
+identifying `zink` and the intended GPU. A launcher or an already-running Steam
+process may not pass these variables to the game. With `COKE_OPENGL_BACKEND`
+unset, Coke uses the system driver as before. An invalid backend or missing
+required export aborts startup; the eight Windows-private exports absent from
+Mesa are tolerated only until called, at which point the process aborts. This
+is experimental, and neither compatibility nor a performance improvement is
+guaranteed.

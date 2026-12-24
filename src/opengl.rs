@@ -598,8 +598,60 @@ type BindFramebuffer = unsafe extern "system" fn(u32, u32);
 
 thread_local! {
     static PIXEL_BUFFERS: std::cell::Cell<Option<bool>> = const { std::cell::Cell::new(None) };
+    static TEXTURE_ANISOTROPY: std::cell::Cell<Option<f32>> = const { std::cell::Cell::new(None) };
     static CONTEXT_PROCS: std::cell::RefCell<std::collections::HashMap<&'static [u8], usize>> =
         std::cell::RefCell::new(std::collections::HashMap::new());
+}
+
+fn mipmapped_filter(target: u32, parameter: u32, value: i32) -> bool {
+    target == 0x0de1 && parameter == 0x2801 && (0x2700..=0x2703).contains(&value)
+}
+
+fn texture_anisotropy() -> f32 {
+    TEXTURE_ANISOTROPY.with(|cache| {
+        if let Some(value) = cache.get() {
+            return value;
+        }
+        if wglGetCurrentContext().is_null() {
+            return 1.0;
+        }
+        let requested = std::env::var("COKE_TEXTURE_ANISOTROPY")
+            .ok()
+            .and_then(|value| value.parse::<f32>().ok())
+            .filter(|value| value.is_finite() && *value > 1.0)
+            .unwrap_or(1.0);
+        let get_string = REAL_GL_GET_STRING.load(Ordering::Relaxed);
+        let get_float = REAL_GL_GET_FLOATV.load(Ordering::Relaxed);
+        let mut value = 1.0f32;
+        if requested > 1.0 && get_string != 0 && get_float != 0 {
+            let get: unsafe extern "system" fn(u32) -> *const c_char =
+                unsafe { core::mem::transmute(get_string) };
+            let extensions = unsafe { get(0x1f03) };
+            if !extensions.is_null()
+                && unsafe { std::ffi::CStr::from_ptr(extensions) }
+                    .to_bytes()
+                    .split(|&byte| byte == b' ')
+                    .any(|ext| {
+                        ext == b"GL_EXT_texture_filter_anisotropic"
+                            || ext == b"GL_ARB_texture_filter_anisotropic"
+                    })
+            {
+                let get: unsafe extern "system" fn(u32, *mut f32) =
+                    unsafe { core::mem::transmute(get_float) };
+                unsafe { get(0x84ff, &mut value) };
+                value = if value.is_finite() {
+                    requested.min(value).max(1.0)
+                } else {
+                    1.0
+                };
+            }
+            log(&format!(
+                "texture anisotropy: requested={requested} effective={value}"
+            ));
+        }
+        cache.set(Some(value));
+        value
+    })
 }
 
 pub(crate) fn gl_proc(name: &'static [u8]) -> usize {
@@ -779,6 +831,37 @@ pub extern "system" fn glBindTexture(target: u32, texture: u32) {
     unsafe { f(target, texture) };
     if let Some(t) = started {
         perf::bind_texture_ns(perf::ticks_to_ns(unsafe { perf::now() }.saturating_sub(t)));
+    }
+}
+
+#[unsafe(no_mangle)]
+pub extern "system" fn glTexParameteri(target: u32, parameter: u32, value: i32) {
+    require_forwarding();
+    let real = REAL_GL_TEX_PARAMETERI.load(Ordering::Relaxed);
+    if real == 0 {
+        return;
+    }
+    let set: unsafe extern "system" fn(u32, u32, i32) = unsafe { core::mem::transmute(real) };
+    unsafe { set(target, parameter, value) };
+    if !mipmapped_filter(target, parameter, value) {
+        return;
+    }
+    let anisotropy = texture_anisotropy() as i32;
+    if anisotropy <= 1 {
+        return;
+    }
+    unsafe { set(target, 0x84fe, anisotropy) };
+    static REPORTED: AtomicU32 = AtomicU32::new(0);
+    if REPORTED.load(Ordering::Relaxed) == 0 && gl_integer(0x0b33) == 0 {
+        let module = REAL_MODULE.load(Ordering::Acquire) as Hmodule;
+        let get = unsafe { resolve(module, "glGetTexParameterfv") };
+        if !get.is_null() && REPORTED.swap(1, Ordering::Relaxed) == 0 {
+            let get: unsafe extern "system" fn(u32, u32, *mut f32) =
+                unsafe { core::mem::transmute(get) };
+            let mut actual = 0.0;
+            unsafe { get(target, 0x84fe, &mut actual) };
+            log(&format!("texture anisotropy: observed={actual}x"));
+        }
     }
 }
 
@@ -1005,6 +1088,7 @@ pub extern "system" fn wglMakeCurrent(hdc: Hdc, hglrc: Hglrc) -> i32 {
         text::reset();
         CONTEXT_PROCS.with(|cache| cache.borrow_mut().clear());
         PIXEL_BUFFERS.with(|cache| cache.set(None));
+        TEXTURE_ANISOTROPY.with(|cache| cache.set(None));
         if config().profile_dump {
             log(&format!(
                 "profile dump: GL context {previous:p} -> {hglrc:p}"
@@ -1381,4 +1465,18 @@ pub extern "system" fn wglSwapBuffers(hdc: Hdc) -> i32 {
         }
     }
     result
+}
+
+#[cfg(test)]
+mod quality_tests {
+    use super::mipmapped_filter;
+
+    #[test]
+    fn anisotropy_only_selects_mipmapped_2d_filters() {
+        assert!(mipmapped_filter(0x0de1, 0x2801, 0x2700));
+        assert!(mipmapped_filter(0x0de1, 0x2801, 0x2703));
+        assert!(!mipmapped_filter(0x0de1, 0x2801, 0x2601));
+        assert!(!mipmapped_filter(0x0de1, 0x2800, 0x2703));
+        assert!(!mipmapped_filter(0x806f, 0x2801, 0x2703));
+    }
 }

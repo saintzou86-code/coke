@@ -104,18 +104,60 @@ pub(crate) extern "C" fn first_forward(index: usize) -> usize {
     unsafe { *FORWARD_TABLE.load(Ordering::Acquire).add(index) }
 }
 
+extern "system" fn missing_backend_export() -> ! {
+    log("OpenGL forwarding: unsupported backend export called");
+    std::process::abort();
+}
+
+fn optional_backend_export(name: &str) -> bool {
+    matches!(
+        name,
+        "GlmfBeginGlsBlock"
+            | "GlmfCloseMetaFile"
+            | "GlmfEndGlsBlock"
+            | "GlmfEndPlayback"
+            | "GlmfInitPlayback"
+            | "GlmfPlayGlsRecord"
+            | "glDebugEntry"
+            | "wglGetDefaultProcAddress"
+    )
+}
+
+/// A trusted OpenGL DLL to use instead of the system one, such as Mesa.
+fn backend_override() -> Option<std::ffi::OsString> {
+    std::env::var_os("COKE_OPENGL_BACKEND")
+}
+
+/// Whether OpenGL comes from another DLL than the system's.
+pub(crate) fn external_backend() -> bool {
+    static EXTERNAL: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *EXTERNAL.get_or_init(|| backend_override().is_some())
+}
+
 unsafe fn load_forwarding() -> bool {
     unsafe {
-        let Some(path) = real_dll_path() else {
-            log("OpenGL forwarding: cannot prepare the system DLL");
-            return false;
+        let backend = backend_override();
+        let path = if let Some(ref backend) = backend {
+            let path = PathBuf::from(backend);
+            if !path.is_absolute() {
+                log("OpenGL forwarding: backend path must be absolute");
+                return false;
+            }
+            path
+        } else {
+            let Some(path) = real_dll_path() else {
+                log("OpenGL forwarding: cannot prepare the system DLL");
+                return false;
+            };
+            path
         };
+        log(&format!("OpenGL forwarding: loading {}", path.display()));
         use std::os::windows::ffi::OsStrExt;
         let wide_path: Vec<u16> = path.as_os_str().encode_wide().chain([0]).collect();
         let module = LoadLibraryExW(
             wide_path.as_ptr(),
             core::ptr::null_mut(),
-            LOAD_LIBRARY_SEARCH_SYSTEM32,
+            LOAD_LIBRARY_SEARCH_SYSTEM32 | if backend.is_some() { 0x0000_0100 } else { 0 },
         );
         if module.is_null() || module as usize == INSTANCE_BASE.load(Ordering::Acquire) {
             log(&format!(
@@ -128,6 +170,13 @@ unsafe fn load_forwarding() -> bool {
         for (slot, name) in table.iter_mut().zip(FORWARDED_NAMES) {
             *slot = resolve(module, name) as usize;
             if *slot == 0 {
+                if backend.is_some() && optional_backend_export(name) {
+                    log(&format!(
+                        "OpenGL forwarding: unavailable backend export {name}"
+                    ));
+                    *slot = missing_backend_export as *const () as usize;
+                    continue;
+                }
                 log(&format!("OpenGL forwarding: missing {name}"));
                 FreeLibrary(module);
                 return false;
@@ -185,6 +234,10 @@ unsafe fn load_forwarding() -> bool {
             Ordering::Relaxed,
         );
         REAL_GL_DRAW_PIXELS.store(resolve(module, "glDrawPixels") as usize, Ordering::Relaxed);
+        REAL_GL_TEX_PARAMETERI.store(
+            resolve(module, "glTexParameteri") as usize,
+            Ordering::Relaxed,
+        );
         REAL_GL_DISABLE.store(resolve(module, "glDisable") as usize, Ordering::Relaxed);
         REAL_GL_ENABLE.store(resolve(module, "glEnable") as usize, Ordering::Relaxed);
         // OpenGL 1.1 entry points live in opengl32.dll's export table and
@@ -447,5 +500,29 @@ fix_alt_tab={} limit_fps={} vsync={:?} priority={} affinity=0x{:x} scale_fixes={
             log(&format!("[pid {pid}] watcher thread {tid}"));
         }
         log("[init] done");
+    }
+}
+
+#[cfg(test)]
+mod backend_tests {
+    use super::optional_backend_export;
+
+    #[test]
+    fn only_known_private_exports_are_optional() {
+        for name in [
+            "GlmfBeginGlsBlock",
+            "GlmfCloseMetaFile",
+            "GlmfEndGlsBlock",
+            "GlmfEndPlayback",
+            "GlmfInitPlayback",
+            "GlmfPlayGlsRecord",
+            "glDebugEntry",
+            "wglGetDefaultProcAddress",
+        ] {
+            assert!(optional_backend_export(name), "{name}");
+        }
+        for name in ["glBegin", "glCallList", "wglGetProcAddress", "GlmfUnknown"] {
+            assert!(!optional_backend_export(name), "{name}");
+        }
     }
 }

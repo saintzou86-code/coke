@@ -310,7 +310,7 @@ glTexImage1D 308
 glTexImage2D 309 intercept
 glTexParameterf 310
 glTexParameterfv 311
-glTexParameteri 312
+glTexParameteri 312 intercept
 glTexParameteriv 313
 glTexSubImage1D 314
 glTexSubImage2D 315 intercept

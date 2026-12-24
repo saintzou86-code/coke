@@ -911,7 +911,14 @@ pub unsafe fn install_wndproc_hook(hwnd: Hwnd) {
         // which is not a callable code pointer here. Wait for the real one; the
         // watcher retries a few thousand times during startup, and again after the
         // engine destroys and recreates its window.
-        if !is_executable_ptr(current as usize) {
+        //
+        // The system driver subclasses the window itself, which ends that wait. A
+        // Mesa backend never does, so take the thunk once the engine's own ANSI
+        // procedure is behind it; CallWindowProcW accepts the thunk.
+        let engine_ready = external_backend()
+            && is_wndproc_thunk(current)
+            && is_executable_ptr(GetWindowLongA(hwnd, GWLP_WNDPROC) as usize);
+        if !is_executable_ptr(current as usize) && !engine_ready {
             static LOGGED: AtomicU32 = AtomicU32::new(0);
             if LOGGED.swap(1, Ordering::Relaxed) == 0 {
                 log(&format!(

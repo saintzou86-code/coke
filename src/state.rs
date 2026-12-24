@@ -57,6 +57,7 @@ pub static REAL_GL_BEGIN: AtomicUsize = AtomicUsize::new(0);
 pub static REAL_GL_END: AtomicUsize = AtomicUsize::new(0);
 pub static REAL_GL_DRAW_ELEMENTS: AtomicUsize = AtomicUsize::new(0);
 pub static REAL_GL_TEX_IMAGE2D: AtomicUsize = AtomicUsize::new(0);
+pub static REAL_GL_TEX_PARAMETERI: AtomicUsize = AtomicUsize::new(0);
 pub static REAL_GL_TEX_SUB_IMAGE2D: AtomicUsize = AtomicUsize::new(0);
 pub static REAL_GL_NEW_LIST: AtomicUsize = AtomicUsize::new(0);
 pub static REAL_GL_END_LIST: AtomicUsize = AtomicUsize::new(0);
