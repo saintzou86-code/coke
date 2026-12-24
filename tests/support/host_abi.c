@@ -9,6 +9,7 @@ _Static_assert(COKE_HOST_V6_SIZE == 144, "v5/v6 prefix");
 _Static_assert(COKE_HOST_V7_SIZE == 152, "v7 prefix");
 _Static_assert(COKE_HOST_V8_SIZE == 156, "v8 prefix");
 _Static_assert(COKE_HOST_V9_SIZE == 160, "v9 prefix");
+_Static_assert(COKE_HOST_V10_SIZE == 172, "v10 prefix");
 _Static_assert(sizeof(CokeTextRun) == 24, "text run");
 _Static_assert(sizeof(CokeProfStats) == 216, "frozen profiler snapshot");
 _Static_assert(offsetof(CokeProfStats, last_cpu_frame_ns) == 208, "profiler tail");

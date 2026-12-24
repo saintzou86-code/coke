@@ -67,7 +67,7 @@ pub struct CokeProfStats {
 }
 
 /// Current host API version. Bumped whenever the table grows.
-pub const COKE_HOST_API: u32 = 9;
+pub const COKE_HOST_API: u32 = 10;
 
 /// Size of the original v2 prefix, through the time callback.
 pub const COKE_HOST_V2_SIZE: usize = core::mem::offset_of!(CokeHost, draw_world_lines);
@@ -88,6 +88,8 @@ pub const COKE_HOST_V6_SIZE: usize = core::mem::offset_of!(CokeHost, range_contr
 pub const COKE_HOST_V7_SIZE: usize = core::mem::offset_of!(CokeHost, range_capabilities);
 /// Size through the v8 range capabilities.
 pub const COKE_HOST_V8_SIZE: usize = core::mem::offset_of!(CokeHost, set_text_hook);
+/// Size through the v9 text hook.
+pub const COKE_HOST_V9_SIZE: usize = core::mem::offset_of!(CokeHost, set_order_hook);
 
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
@@ -272,6 +274,23 @@ pub struct CokeTextRun {
 /// the engine's text state active. Leave GL state other than the matrix as found.
 pub type TextHookFn = unsafe extern "system" fn(*const CokeTextRun) -> i32;
 
+/// Movement commands for `order_move`, in the engine's own numbering.
+pub const ORDER_FIRST: u32 = 1;
+pub const ORDER_LAST: u32 = 11;
+
+/// Actions for `bind_order_key`.
+pub const ORDER_KEY_PREVIOUS_WAYPOINT: u32 = 1;
+pub const ORDER_KEY_NEXT_WAYPOINT: u32 = 2;
+/// The command panel's own button: deletes every waypoint of the selected units.
+pub const ORDER_KEY_CLEAR: u32 = 3;
+/// Pause or resume a real-time battle.
+pub const ORDER_KEY_PAUSE: u32 = 4;
+
+/// Called on the game thread when the player right-clicks the map with one of
+/// their own units selected and no command pending. Return 1 to use up the
+/// click, or 0 to leave it to the engine.
+pub type OrderHookFn = unsafe extern "system" fn() -> i32;
+
 /// Host services exposed to a `coke` mod. `#[repr(C)]` so a C or Rust DLL can
 /// use the same layout. See the module docs for the append-only rule.
 #[repr(C)]
@@ -361,6 +380,21 @@ pub struct CokeHost {
     /// Receive engine text runs. Call from `coke_init`. Returns 0 when the
     /// matched profile has no `[text]` block or another mod owns the hook.
     pub set_text_hook: Option<unsafe extern "system" fn(Option<TextHookFn>) -> i32>,
+
+    // ---- v10 (appended) ----
+    /// Receive right clicks on the map. Call from `coke_init`. Returns 0 when
+    /// the matched profile has no `[orders]` block or another mod owns the hook.
+    pub set_order_hook: Option<unsafe extern "system" fn(Option<OrderHookFn>) -> i32>,
+    /// Send the selected units to the cursor with movement command `ORDER_*`.
+    /// A nonzero second argument adds a waypoint instead of replacing the path.
+    /// Works only inside the order hook. Returns 1 when the order was accepted;
+    /// the engine drops it when the spot is out of reach.
+    pub order_move: Option<unsafe extern "system" fn(u32, i32) -> i32>,
+    /// Bind a virtual key, or side mouse button 5 or 6, to an `ORDER_KEY_*`
+    /// action. Call from `coke_init`. The game does not see a press that acted;
+    /// a press with Shift, Ctrl or Alt, or with nothing to act on, stays the
+    /// game's. Returns 0 when the key is taken or the profile has no `[orders]`.
+    pub bind_order_key: Option<unsafe extern "system" fn(i32, u32) -> i32>,
 }
 
 impl CokeHost {

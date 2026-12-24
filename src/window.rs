@@ -679,6 +679,13 @@ pub unsafe extern "system" fn custom_wndproc(
         if !current_window(hwnd) {
             return call_original(hwnd, msg, wparam, lparam);
         }
+        let replay = |msg, wparam, lparam| {
+            call_original(hwnd, msg, wparam, transform_client_lparam(lparam));
+        };
+        // Before the range tool, whose preview a right click only cancels.
+        if crate::orders::handle_message(msg, wparam, lparam, replay) {
+            return 0;
+        }
         if crate::range::handle_message(msg, wparam, lparam) {
             return 0;
         }
@@ -692,6 +699,7 @@ pub unsafe extern "system" fn custom_wndproc(
             }
             WM_SYSCOMMAND => {
                 match wparam & 0xFFF0 {
+                    SC_KEYMENU if lparam == 0 && crate::orders::swallow_menu_key() => return 0,
                     SC_CLOSE => {
                         if config().forced_exit {
                             log("SC_CLOSE: force-quitting");

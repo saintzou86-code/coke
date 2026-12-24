@@ -10,9 +10,15 @@ Release notes for the Coke proxy.
 
 ## Unreleased
 
+- Added `coke-rts`: a right click sends the selected units to that spot. Shift
+  adds a waypoint, Ctrl and Alt pick another order. The side mouse buttons step
+  through waypoints, V clears them and Space pauses a real-time battle. Settings
+  are in `coke\coke-rts.ini`. Update the DLL and the profile together.
 - Coke Shot turns the camera with the middle mouse button instead of the right
   one. The middle-button pan and `mmb_sensitivity` are gone. `wheel_invert=1`
   reverses the wheel.
+- Host API v10 adds `set_order_hook`, `order_move` and `bind_order_key`. They
+  need a profile with an `[orders]` block (Final Blitzkrieg and Black Sea, Steam 32-bit).
 - Replaced the Ctrl+Shift+T terrain LOS paint with a live line-of-sight tool
   that follows the cursor. It runs on background threads and shades the frame on
   the GPU, instead of tracing on the render thread. Hold C for a quick look

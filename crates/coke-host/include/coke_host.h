@@ -9,7 +9,7 @@
 #endif
 
 #define COKE_CALL __stdcall
-#define COKE_HOST_API 9u
+#define COKE_HOST_API 10u
 #define COKE_PROF_VERSION 2u
 
 /* Match the x86 Windows ABI regardless of the consumer's ambient packing. */
@@ -127,6 +127,9 @@ typedef struct CokeTextRun {
 /* Return 1 after drawing the run, or 0 to let the engine's text through. */
 typedef int32_t (COKE_CALL *TextHookFn)(const CokeTextRun *);
 
+/* Return 1 to use up the right click, or 0 to leave it to the engine. */
+typedef int32_t (COKE_CALL *OrderHookFn)(void);
+
 typedef struct CokeHost {
     uint32_t api_version;
     void (COKE_CALL *log)(const char *);
@@ -168,6 +171,9 @@ typedef struct CokeHost {
     RangeReadFn range_read;
     RangeCapabilitiesFn range_capabilities;
     int32_t (COKE_CALL *set_text_hook)(TextHookFn);
+    int32_t (COKE_CALL *set_order_hook)(OrderHookFn);
+    int32_t (COKE_CALL *order_move)(uint32_t, int32_t);
+    int32_t (COKE_CALL *bind_order_key)(int32_t, uint32_t);
 } CokeHost;
 
 #pragma pack(pop)
@@ -179,7 +185,8 @@ typedef struct CokeHost {
 #define COKE_HOST_V6_SIZE   offsetof(CokeHost, range_control)
 #define COKE_HOST_V7_SIZE   offsetof(CokeHost, range_capabilities)
 #define COKE_HOST_V8_SIZE   offsetof(CokeHost, set_text_hook)
-#define COKE_HOST_V9_SIZE   sizeof(CokeHost)
+#define COKE_HOST_V9_SIZE   offsetof(CokeHost, set_order_hook)
+#define COKE_HOST_V10_SIZE  sizeof(CokeHost)
 
 #define COKE_RANGE_ENABLE_KEYS       1u
 #define COKE_RANGE_FROM_CURSOR       2u

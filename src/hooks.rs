@@ -143,6 +143,9 @@ pub unsafe extern "system" fn hook_get_cursor_pos(pt: *mut Point) -> i32 {
         } else {
             CAMERA_CURSOR_ANCHOR_VALID.store(0, Ordering::Release);
         }
+        if let Some(click) = crate::orders::held_cursor() {
+            (lx, ly) = click;
+        }
         static GCP_LOG: AtomicU32 = AtomicU32::new(0);
         if GCP_LOG.fetch_add(1, Ordering::Relaxed) < 5 {
             let (sx, sy) = scale_xy();

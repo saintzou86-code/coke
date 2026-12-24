@@ -201,10 +201,12 @@ pub const WM_MBUTTONDBLCLK: u32 = 0x0209;
 pub const WM_MOUSEWHEEL: u32 = 0x020a;
 pub const WM_XBUTTONDOWN: u32 = 0x020b;
 pub const WM_XBUTTONUP: u32 = 0x020c;
+pub const WM_XBUTTONDBLCLK: u32 = 0x020d;
 
 pub const SC_MINIMIZE: usize = 0xF020;
 pub const SC_MAXIMIZE: usize = 0xF030;
 pub const SC_CLOSE: usize = 0xF060;
+pub const SC_KEYMENU: usize = 0xF100;
 pub const SC_RESTORE: usize = 0xF120;
 
 pub const HTCLIENT: isize = 1;

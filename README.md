@@ -83,6 +83,7 @@ Or donate for a profile: [Donate](docs/DONATIONS.md)
 | cokelos | aktion | LOS visualizer |
 | [CokeRange](mods/coke-range/README.md) | | Native ground-to-ground range preview for Black Sea Steam x86 |
 | [Coke Shot](mods/coke-camera/README.md) | aktion | RTS-like and free camera |
+| [Coke RTS](mods/coke-rts/README.md) | | Right-click movement orders |
 
 Extract `coke-mods.zip` or copy the contents of [dist/mods](dist/mods) into
 the game's `coke\` folder. The bundle includes Coke Shot. Create an empty

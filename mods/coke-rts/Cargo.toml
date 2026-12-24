@@ -1,0 +1,18 @@
+[package]
+name = "coke-rts"
+version = "0.1.0"
+edition = "2024"
+description = "coke/ mod: right click moves the selected units, as in an RTS"
+
+[lib]
+name = "coke_rts"
+crate-type = ["cdylib"]
+
+[dependencies]
+coke-host = { path = "../../crates/coke-host" }
+
+[profile.release]
+panic = "abort"
+opt-level = "z"
+lto = true
+codegen-units = 1

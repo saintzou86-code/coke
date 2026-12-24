@@ -15,7 +15,7 @@ mod sight;
 mod sight_settings;
 mod terrain_overlay;
 
-pub(crate) use sight::withholds;
+pub(crate) use sight::{key_down, withholds};
 
 const SCENE_TIMEOUT_MS: u32 = 650;
 const QUERY_INTERVAL_MS: u32 = 100;
@@ -475,6 +475,11 @@ fn toggle_terrain_los(state: &mut State, now: u32) -> bool {
     }
     state.sight.cycle();
     true
+}
+
+/// Whether a right click right now belongs to the range preview.
+pub(crate) fn previewing() -> bool {
+    STATE.try_lock().is_ok_and(|state| state.active())
 }
 
 pub fn handle_message(msg: u32, value: usize, flags: isize) -> bool {

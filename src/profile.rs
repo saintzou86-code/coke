@@ -244,6 +244,27 @@ pub struct TextFonts {
     pub font_count: u32,
 }
 
+/// Engine functions behind the movement commands, as RVAs. All are required.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Orders {
+    pub selected_unit: u32,
+    pub orders_allowed: u32,
+    /// Resolves the map tile under the cursor, or null when it is out of reach.
+    pub destination: u32,
+    pub place_battle: u32,
+    pub place_setup: u32,
+    pub place_deploy: u32,
+    pub delete_waypoint: u32,
+    pub delete_group_paths: u32,
+    pub select_waypoint: u32,
+    /// Handles the command panel's buttons by id.
+    pub view_command: u32,
+    pub toggle_pause: u32,
+    /// Battle owner offset of the turn phase, an index into `phase_table`.
+    pub phase_off: u32,
+    pub phase_table: u32,
+}
+
 /// One build of one executable.
 #[derive(Clone, Debug)]
 pub struct Profile {
@@ -264,6 +285,7 @@ pub struct Profile {
     pub terrain: Option<TerrainMap>,
     pub range: Option<RangePreview>,
     pub text: Option<TextFonts>,
+    pub orders: Option<Orders>,
     /// Where this profile came from, for the selection log line.
     pub source: String,
 }
@@ -302,6 +324,9 @@ impl Profile {
         }
         if self.text.is_some() {
             v.push("text");
+        }
+        if self.orders.is_some() {
+            v.push("orders");
         }
         if v.is_empty() {
             "none".to_string()
@@ -441,6 +466,7 @@ pub fn parse(text: &str, source: &str) -> Result<Profile, String> {
         terrain: None,
         range: None,
         text: None,
+        orders: None,
         source: source.to_string(),
     };
     let mut section = String::new();
@@ -494,6 +520,9 @@ pub fn parse(text: &str, source: &str) -> Result<Profile, String> {
                 }
                 "text" => {
                     p.text.get_or_insert_default();
+                }
+                "orders" => {
+                    p.orders.get_or_insert_default();
                 }
                 "profile" | "slots" | "rtti" => {}
                 other => unknown.push(format!("section [{other}]")),
@@ -579,6 +608,26 @@ pub fn parse(text: &str, source: &str) -> Result<Profile, String> {
                     "owner_ptr" => t.owner_ptr = v,
                     "fonts_off" => t.fonts_off = v,
                     "font_count" => t.font_count = v,
+                    _ => unknown.push(format!("{section}.{key}")),
+                }
+            }
+            "orders" => {
+                let o = p.orders.get_or_insert_default();
+                let v = num(value)?;
+                match key.to_ascii_lowercase().as_str() {
+                    "selected_unit" => o.selected_unit = v,
+                    "orders_allowed" => o.orders_allowed = v,
+                    "destination" => o.destination = v,
+                    "place_battle" => o.place_battle = v,
+                    "place_setup" => o.place_setup = v,
+                    "place_deploy" => o.place_deploy = v,
+                    "delete_waypoint" => o.delete_waypoint = v,
+                    "delete_group_paths" => o.delete_group_paths = v,
+                    "select_waypoint" => o.select_waypoint = v,
+                    "view_command" => o.view_command = v,
+                    "toggle_pause" => o.toggle_pause = v,
+                    "phase_off" => o.phase_off = v,
+                    "phase_table" => o.phase_table = v,
                     _ => unknown.push(format!("{section}.{key}")),
                 }
             }
@@ -910,6 +959,30 @@ pub fn validate_addresses(p: &Profile) -> Result<(), String> {
                 }
                 check(&format!("range.{what}"), rva)?;
             }
+        }
+    }
+    if let Some(o) = &p.orders {
+        if o.phase_off == 0 || o.phase_off > 0x100000 || o.phase_off % 4 != 0 {
+            return Err("[orders] invalid phase_off".to_string());
+        }
+        for (what, rva) in [
+            ("selected_unit", o.selected_unit),
+            ("orders_allowed", o.orders_allowed),
+            ("destination", o.destination),
+            ("place_battle", o.place_battle),
+            ("place_setup", o.place_setup),
+            ("place_deploy", o.place_deploy),
+            ("delete_waypoint", o.delete_waypoint),
+            ("delete_group_paths", o.delete_group_paths),
+            ("select_waypoint", o.select_waypoint),
+            ("view_command", o.view_command),
+            ("toggle_pause", o.toggle_pause),
+            ("phase_table", o.phase_table),
+        ] {
+            if rva == 0 {
+                return Err(format!("[orders] missing {what}"));
+            }
+            check(&format!("orders.{what}"), rva)?;
         }
     }
     Ok(())

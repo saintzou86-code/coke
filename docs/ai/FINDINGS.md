@@ -689,6 +689,7 @@ it was compiled against. The actual field order is:
 | v7 | `range_control`, `range_read` | Shared native range preview control and result |
 | v8 | `range_capabilities` | Matched-build adapter and installed-hook flags |
 | v9 | `set_text_hook` | Replace the engine's text, one run at a time |
+| v10 | `set_order_hook`, `order_move`, `bind_order_key` | Right clicks on the map, movement orders and order keys |
 
 A v1 mod can read `api_version`, `log`, `draw_text`, `get_width`, `get_height`
 and `get_fps` and nothing else. `mods/coke-fps` uses the v1 prefix, the v3 HUD

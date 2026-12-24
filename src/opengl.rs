@@ -1328,6 +1328,7 @@ pub extern "system" fn wglSwapBuffers(hdc: Hdc) -> i32 {
     unsafe {
         perf::frame_end(perf_entry);
         apply_queued_camera(battle != 0 && result != 0);
+        crate::orders::frame();
     }
 
     unsafe {

@@ -32,6 +32,7 @@ mod init;
 mod install;
 mod los;
 mod opengl;
+mod orders;
 mod overlay;
 mod perf;
 mod profile;

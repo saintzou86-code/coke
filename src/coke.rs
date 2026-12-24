@@ -599,6 +599,8 @@ struct ModInit {
     enable_range_keys: bool,
     camera_capture: Option<i32>,
     text_hook: Option<coke_host::TextHookFn>,
+    order_hook: Option<coke_host::OrderHookFn>,
+    order_keys: Vec<(i32, u32)>,
 }
 
 thread_local! {
@@ -625,6 +627,32 @@ unsafe extern "system" fn host_set_text_hook(hook: Option<coke_host::TextHookFn>
     MOD_INIT.with(|init| match init.borrow_mut().as_mut() {
         Some(init) if hook.is_some() && crate::text::supported() => {
             init.text_hook = hook;
+            1
+        }
+        _ => 0,
+    })
+}
+
+unsafe extern "system" fn host_set_order_hook(hook: Option<coke_host::OrderHookFn>) -> i32 {
+    MOD_INIT.with(|init| match init.borrow_mut().as_mut() {
+        Some(init) if hook.is_some() && crate::orders::supported() => {
+            init.order_hook = hook;
+            1
+        }
+        _ => 0,
+    })
+}
+
+unsafe extern "system" fn host_bind_order_key(vk: i32, action: u32) -> i32 {
+    MOD_INIT.with(|init| match init.borrow_mut().as_mut() {
+        Some(init)
+            if (0x05..=0xfe).contains(&vk)
+                && (coke_host::ORDER_KEY_PREVIOUS_WAYPOINT..=coke_host::ORDER_KEY_PAUSE)
+                    .contains(&action)
+                && init.order_keys.iter().all(|(key, _)| *key != vk)
+                && crate::orders::supported() =>
+        {
+            init.order_keys.push((vk, action));
             1
         }
         _ => 0,
@@ -695,6 +723,9 @@ static COKE_HOST: CokeHost = CokeHost {
     range_read: Some(crate::range::read),
     range_capabilities: Some(crate::range::capabilities),
     set_text_hook: Some(host_set_text_hook),
+    set_order_hook: Some(host_set_order_hook),
+    order_move: Some(crate::orders::order_move),
+    bind_order_key: Some(host_bind_order_key),
 };
 
 type CokeFrameFn = unsafe extern "system" fn(i32, i32, f32);
@@ -846,6 +877,12 @@ pub unsafe fn load_coke_mods() {
                         }
                         if let Some(hook) = pending.text_hook {
                             crate::text::publish(hook);
+                        }
+                        if let Some(hook) = pending.order_hook {
+                            crate::orders::publish(hook);
+                        }
+                        if !pending.order_keys.is_empty() {
+                            crate::orders::publish_keys(pending.order_keys);
                         }
                         hotkeys::publish(lib as usize, pending.hotkeys);
                         loaded += 1;
@@ -1173,11 +1210,12 @@ mod tests {
         assert!(coke_host::COKE_HOST_V6_SIZE == 144);
         assert!(coke_host::COKE_HOST_V7_SIZE == 152);
         assert!(coke_host::COKE_HOST_V8_SIZE == 156);
-        assert!(size_of::<CokeHost>() == 160);
+        assert!(coke_host::COKE_HOST_V9_SIZE == 160);
+        assert!(size_of::<CokeHost>() == 172);
     };
 
     #[test]
-    fn host_api_reports_v9() {
-        assert_eq!(COKE_HOST.api_version, 9);
+    fn host_api_reports_v10() {
+        assert_eq!(COKE_HOST.api_version, 10);
     }
 }
