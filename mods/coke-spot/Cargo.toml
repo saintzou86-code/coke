@@ -1,0 +1,18 @@
+[package]
+name = "coke-spot"
+version = "0.1.0"
+edition = "2024"
+description = "coke/ mod: sets how often units look for enemies"
+
+[lib]
+name = "coke_spot"
+crate-type = ["cdylib"]
+
+[dependencies]
+coke-host = { path = "../../crates/coke-host" }
+
+[profile.release]
+panic = "abort"
+opt-level = "z"
+lto = true
+codegen-units = 1

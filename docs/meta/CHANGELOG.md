@@ -10,6 +10,9 @@ Release notes for the Coke proxy.
 
 ## Unreleased
 
+- Added `coke-spot`: units look for enemies every 3.5 seconds instead of 7, and
+  at moving targets every 1.1 seconds instead of 2.2. Both intervals are set in
+  `coke\coke-spot.ini`.
 - Added `coke-rts`: a right click sends the selected units to that spot. Shift
   adds a waypoint, Ctrl and Alt pick another order. The side mouse buttons step
   through waypoints, V clears them and Space pauses a real-time battle. Settings
