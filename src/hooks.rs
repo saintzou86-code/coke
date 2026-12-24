@@ -131,7 +131,7 @@ pub unsafe extern "system" fn hook_get_cursor_pos(pt: *mut Point) -> i32 {
         let (cx, cy) = ((*pt).x - origin.x, (*pt).y - origin.y);
         let (gx, gy) = guard_drag_cursor(hwnd, cx, cy);
         let (mut lx, mut ly) = client_to_logical(gx, gy);
-        if camera_input_capture() && camera_rmb_held() {
+        if camera_dragging() {
             if CAMERA_CURSOR_ANCHOR_VALID.load(Ordering::Acquire) == 0 {
                 CAMERA_CURSOR_ANCHOR.store(pack_point(lx, ly), Ordering::Release);
                 CAMERA_CURSOR_ANCHOR_VALID.store(1, Ordering::Release);
@@ -140,6 +140,8 @@ pub unsafe extern "system" fn hook_get_cursor_pos(pt: *mut Point) -> i32 {
                 lx = ax;
                 ly = ay;
             }
+        } else {
+            CAMERA_CURSOR_ANCHOR_VALID.store(0, Ordering::Release);
         }
         static GCP_LOG: AtomicU32 = AtomicU32::new(0);
         if GCP_LOG.fetch_add(1, Ordering::Relaxed) < 5 {

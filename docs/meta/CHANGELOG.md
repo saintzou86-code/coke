@@ -10,6 +10,9 @@ Release notes for the Coke proxy.
 
 ## Unreleased
 
+- Coke Shot turns the camera with the middle mouse button instead of the right
+  one. The middle-button pan and `mmb_sensitivity` are gone. `wheel_invert=1`
+  reverses the wheel.
 - Replaced the Ctrl+Shift+T terrain LOS paint with a live line-of-sight tool
   that follows the cursor. It runs on background threads and shades the frame on
   the GPU, instead of tracing on the render thread. Hold C for a quick look

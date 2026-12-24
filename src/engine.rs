@@ -681,11 +681,7 @@ pub unsafe extern "system" fn hook_async_key_state(vk: i32) -> i16 {
             // elevation commands or synthetic yaw inputs.
             return 0;
         }
-        if camera_input_capture() && vk == 0x02 {
-            set_camera_rmb_held(state < 0);
-            return 0;
-        }
-        if camera_input_capture() && vk == 0x04 {
+        if camera_input_capture() && matches!(vk, 0x02 | 0x04) {
             return 0;
         }
         if camera_input_capture() && matches!(vk, 0x41 | 0x44 | 0x53 | 0x57) {
