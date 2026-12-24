@@ -8,7 +8,23 @@ CokeRange provides a surface-to-surface rangefinder in Combat Mission Black Sea 
 
 CokeRange reads the battle render target's depth at the cursor. Walls, roofs and depth-writing foliage can become the nearest surface. The origin uses the cursor position at the key press and waits for matching depth data. Pixels without a valid sample leave the preview waiting for a visible surface. Depth readback uses pixel-buffer objects and non-blocking fences. The range ribbon and visibility verdict use the native engine. A selected unit's Target verdict can also depend on its weapons, crew, optics and spotting state.
 
-On the Steam builds of Black Sea and Final Blitzkrieg, `Ctrl+Shift+T` toggles the experimental terrain LOS painter. It picks an observer surface under the cursor and classifies the map with the same native visibility routine as the range preview, including the engine's building and woodland blocking rules. The scan runs in small batches on the battle render thread. It samples at 16 m across the map and 8 m near the observer, with coarser cells on very large maps. Visible cells are green and blocked cells are red. Both nearby terrain and distant meshes use the resulting colors. Toggle again to clear the paint. Set `range_terrain_overlay_test=1` in `coke_config.ini` and restart to enable it.
+## Line-of-sight tool
+
+On the Steam builds of Black Sea and Final Blitzkrieg, hold **C** to shade the battlefield by what an observer at the cursor can see. Release it to hide the view. **Ctrl+Shift+T** keeps it on: it follows the cursor, a second press pins the spot, a third press or **Esc** switches it off.
+
+**C** alone no longer reaches the game in a battle. Combinations such as **Shift+C** still do.
+
+| Shade | Meaning |
+| --- | --- |
+| Green | A crouching soldier (1.25 m) is visible. |
+| Amber | Only a tall target such as a vehicle (2.55 m) is visible. |
+| Dark | Hidden. |
+
+While holding **C**, **Shift** switches the observer between prone, kneeling and standing. **P** also changes the stance and **H** raises the observer. While the tool is on, both keys belong to it and not to the selected unit. Aim at a roof to observe from the roof.
+
+The tool copies the ground, foliage, trees, walls and buildings from the engine and repeats its visibility rules on background threads, so the game keeps its frame rate. Samples checked against the engine's own answer agreed in 95 to 97 percent of cases; most differences are ground at the edge of tall growth that the tool calls hidden. Smoke, night, weather, optics and spotting are not part of it. Buildings count as solid boxes. Use the range ribbon or the Target command when a single line matters.
+
+Edit `coke\coke-range.ini` and restart the game to change the key, the colours, the target heights or the precision. Without the file the defaults apply.
 
 Build with `cargo build --release --locked` in this directory. Install `coke_range.dll` and `user_consent_coke_range.txt` under the game's `coke` directory. Update the host and the Black Sea profile together. The repository's packaging scripts include the submod.
 

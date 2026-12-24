@@ -202,6 +202,17 @@ pub struct TerrainPaint {
     pub call_list_slot: u32,
 }
 
+/// Where the engine keeps what blocks sight. All three are required.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct SightAnchors {
+    /// Battle owner offset of the building pointer vector.
+    pub buildings_off: u32,
+    /// Foliage height of ground type 0; its light share is 8 bytes on.
+    pub foliage_table: u32,
+    /// Light share of wall type 0; its peek flag is 0x22 bytes on.
+    pub wall_table: u32,
+}
+
 /// Native range preview addresses on a matched engine image.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct RangePreview {
@@ -221,6 +232,7 @@ pub struct RangePreview {
     pub label_width: u32,
     pub label_background: u32,
     pub terrain_paint: Option<TerrainPaint>,
+    pub sight: Option<SightAnchors>,
 }
 
 /// The engine's font pointer table, for text replacement mods.
@@ -588,6 +600,9 @@ pub fn parse(text: &str, source: &str) -> Result<Profile, String> {
                     "gl_call_list_slot" => {
                         r.terrain_paint.get_or_insert_default().call_list_slot = v
                     }
+                    "los_buildings_off" => r.sight.get_or_insert_default().buildings_off = v,
+                    "los_foliage_table" => r.sight.get_or_insert_default().foliage_table = v,
+                    "los_wall_table" => r.sight.get_or_insert_default().wall_table = v,
                     "command_states" => r.command_states = v,
                     "ribbon_pool_off" => r.ribbon_pool_off = v,
                     "draw_call" => r.draw_call = v,
@@ -867,6 +882,20 @@ pub fn validate_addresses(p: &Profile) -> Result<(), String> {
                 return Err(format!("[range] missing {what}"));
             }
             check(&format!("range.{what}"), rva)?;
+        }
+        if let Some(s) = r.sight {
+            if s.buildings_off == 0 || s.buildings_off > 0x100000 || s.buildings_off % 4 != 0 {
+                return Err("[range] invalid los_buildings_off".to_string());
+            }
+            for (what, rva) in [
+                ("los_foliage_table", s.foliage_table),
+                ("los_wall_table", s.wall_table),
+            ] {
+                if rva == 0 {
+                    return Err(format!("[range] missing {what}"));
+                }
+                check(&format!("range.{what}"), rva)?;
+            }
         }
         if let Some(t) = r.terrain_paint {
             for (what, rva) in [

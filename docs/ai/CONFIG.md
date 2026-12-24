@@ -698,14 +698,10 @@ fps_hotkey=F10
 - **Values:** `0` or `1`
 - **Restart required:** yes
 
-Enable the terrain painter in CokeRange. It needs a profile with the
-`terrain_*` keys in `[range]` (Black Sea and Final Blitzkrieg, both Steam).
-Aim at a visible surface and press `Ctrl+Shift+T`. The painter uses
-the battle depth buffer to pick an observer and queries native visibility for
-the entire playable map in 16 m cells, with 8 m detail near the observer.
-Very large maps use coarser cells to stay within the scan limit.
-Visible ground is green and blocked ground is red at both terrain detail
-levels. Press the combination again to clear the paint. See the
+Enable the native terrain painter that other mods reach through
+`RANGE_PAINT_TERRAIN`, and the `Ctrl+Shift+Y` test patch. It needs a profile
+with the `terrain_*` keys in `[range]` (Black Sea and Final Blitzkrieg, both
+Steam). The line-of-sight tool does not use it. See the
 [CM:BS title note](titles/black-sea.md#deployment-tint-and-terrain-overlay-prototype).
 
 ### `los_flip_x` / `los_flip_y`
@@ -749,12 +745,13 @@ los_clip_bottom_pct=17
 
 ---
 
-## CokeRange LOS paint
+## CokeRange line-of-sight tool
 
-LOS terrain painting is integrated into `coke_range.dll`; the release bundle
-no longer contains a separate `cokelos.dll`. The CokeRange consent file gates
-both the range preview and painter. `range_terrain_overlay_test` enables the
-matched-build terrain draw hook; `Ctrl+Shift+T` toggles the combined cursor
-terrain paint. The scan uses the game's observer and target postures. It
-samples at 16 m across the map and 8 m within 192 m of the observer, subject
-to the scan limit on large maps.
+Part of `coke_range.dll`; its consent file gates the hotkeys. It needs a
+profile with the `los_*` keys in `[range]`. See the
+[CokeRange README](../../mods/coke-range/README.md#line-of-sight-tool) for use.
+
+Its settings are in `coke\coke-range.ini`, not in this file. The hold key is a
+game key (`C` by default), so the proxy withholds it from the game's messages
+and `GetAsyncKeyState` while a battle is on screen. With Shift, Ctrl or Alt it
+still reaches the game.

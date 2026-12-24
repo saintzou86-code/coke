@@ -6,7 +6,7 @@ function Get-CokeMods {
     # Config is an optional .ini that lives next to the mod's Cargo.toml.
     @(
         [pscustomobject]@{ Name = "coke-fps";  Stem = "coke_fps";  Config = $null; ShipConsent = $true }
-        [pscustomobject]@{ Name = "coke-range"; Stem = "coke_range"; Config = $null; ShipConsent = $true }
+        [pscustomobject]@{ Name = "coke-range"; Stem = "coke_range"; Config = "coke-range.ini"; ShipConsent = $true }
         [pscustomobject]@{ Name = "coke-prof"; Stem = "coke_prof"; Config = "coke-prof.ini"; ShipConsent = $true }
         [pscustomobject]@{ Name = "coke-camera"; Stem = "coke_camera"; Config = "coke-camera.ini"; ShipConsent = $false }
         [pscustomobject]@{ Name = "coke-zhcn"; Stem = "coke_zhcn"; Config = "coke-zhcn.tsv"; ShipConsent = $false }

@@ -151,6 +151,9 @@ terrain_draw = 0x00326ad0     ; optional terrain LOS paint; all four or none
 terrain_draw_calls = 0x0039a84f,0x0039a961
 terrain_distant_call = 0x0032783c
 gl_call_list_slot = 0x005d53bc
+los_buildings_off = 0xc7a8    ; optional line-of-sight tool; all three or none
+los_foliage_table = 0x0065cd18
+los_wall_table = 0x00794b24
 [text]                        ; optional: engine fonts, for text replacement mods
 owner_ptr = 0x00d58030        ; verified CMFB example: global holding the font owner
 fonts_off = 0x40              ; object offset of the font pointer table

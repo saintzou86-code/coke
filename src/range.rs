@@ -11,14 +11,18 @@ use core::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 use std::collections::HashMap;
 use std::sync::{Mutex, OnceLock};
 
+mod sight;
+mod sight_settings;
 mod terrain_overlay;
+
+pub(crate) use sight::withholds;
 
 const SCENE_TIMEOUT_MS: u32 = 650;
 const QUERY_INTERVAL_MS: u32 = 100;
 const SOURCE_HEIGHTS: [f32; 4] = [0.25, 1.0, 2.0, 3.5];
 const TARGET_POSTURE: i32 = 4;
 
-#[derive(Clone, Copy, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(super) enum Stance {
     Prone,
     Kneeling,
@@ -141,6 +145,7 @@ impl DepthReadback {
 /// Delete resources while the context is still current. On subsequent binds
 /// the context can resolve its own functions and create fresh readback slots.
 pub(crate) unsafe fn release_depth_context(context: Hglrc) {
+    sight::release(context as usize);
     if let Some(contexts) = DEPTH_CONTEXTS.get()
         && let Some(mut state) = contexts.lock().unwrap().remove(&(context as usize))
         && let Some(api) = state.api
@@ -184,6 +189,7 @@ static STATE: Mutex<State> = Mutex::new(State {
     result: None,
     last_trace: None,
     terrain_overlay: terrain_overlay::Overlay::new(),
+    sight: sight::Sight::new(),
 });
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -212,6 +218,7 @@ struct State {
     result: Option<CokeRangeResult>,
     last_trace: Option<(u32, CokeRangeResult)>,
     terrain_overlay: terrain_overlay::Overlay,
+    sight: sight::Sight,
 }
 
 impl State {
@@ -390,24 +397,19 @@ pub unsafe extern "system" fn read(out: *mut CokeRangeResult) -> i32 {
     1
 }
 
-pub(crate) unsafe fn draw_terrain_status(width: i32, height: i32) {
-    use terrain_overlay::HudStatus;
-
+pub(crate) unsafe fn draw_sight_status(width: i32, height: i32) {
     struct StatusImage {
-        status: HudStatus,
+        status: sight::Status,
         pixels: Vec<u8>,
         width: i32,
         height: i32,
     }
     static IMAGE: Mutex<Option<StatusImage>> = Mutex::new(None);
 
-    if !terrain_overlay::available() {
-        return;
-    }
     let status = STATE.try_lock().ok().and_then(|state| {
         state
             .recent(unsafe { GetTickCount() })
-            .then(|| state.terrain_overlay.hud_status())
+            .then(|| state.sight.status(state.source_height, state.stance))
             .flatten()
     });
     let Some(status) = status else { return };
@@ -415,17 +417,7 @@ pub(crate) unsafe fn draw_terrain_status(width: i32, height: i32) {
         return;
     };
     if image.as_ref().is_none_or(|cached| cached.status != status) {
-        let label = match status {
-            HudStatus::Picking => "LOS: picking surface".to_owned(),
-            HudStatus::Scanning(percent) => format!("LOS: scanning {percent}%"),
-            HudStatus::Ready(s) => {
-                format!(
-                    "LOS: {}/{} visible, {} tiles",
-                    s.visible, s.sampled, s.tiles
-                )
-            }
-        };
-        let (pixels, width, height) = rasterise_text(&label, 0x00ff_ffff, 2);
+        let (pixels, width, height) = rasterise_text(&status.text(), 0x00ff_ffff, 2);
         *image = Some(StatusImage {
             status,
             pixels,
@@ -466,26 +458,22 @@ pub unsafe extern "system" fn capabilities() -> u32 {
             0
         }
         | if terrain_overlay::available() {
-            RANGE_CAP_TERRAIN_PAINT | RANGE_CAP_TERRAIN_LOS
+            RANGE_CAP_TERRAIN_PAINT
+        } else {
+            0
+        }
+        | if sight::available() {
+            RANGE_CAP_TERRAIN_LOS
         } else {
             0
         }
 }
 
 fn toggle_terrain_los(state: &mut State, now: u32) -> bool {
-    if !terrain_overlay::available() || !focused() {
+    if !sight::available() || !focused() || !state.recent(now) {
         return false;
     }
-    if state.terrain_overlay.stop_scan() {
-        return true;
-    }
-    if !state.recent(now) || !state.can_start {
-        return false;
-    }
-    let Some(pixel) = client_cursor() else {
-        return false;
-    };
-    state.terrain_overlay.start_scan(pixel, now);
+    state.sight.cycle();
     true
 }
 
@@ -493,10 +481,22 @@ pub fn handle_message(msg: u32, value: usize, flags: isize) -> bool {
     if !KEYS.load(Ordering::Acquire) || !matches!(msg, WM_KEYDOWN | WM_CHAR | WM_RBUTTONDOWN) {
         return false;
     }
+    let key = match (msg, u8::try_from(value)) {
+        (WM_KEYDOWN, Ok(vk)) => vk,
+        (WM_CHAR, Ok(letter)) if letter.is_ascii_alphanumeric() => letter.to_ascii_uppercase(),
+        _ => 0,
+    };
+    if withholds(i32::from(key)) {
+        return true;
+    }
+    if msg != WM_RBUTTONDOWN && unsafe { crate::wtree::dialog_open() } {
+        return false;
+    }
     let Ok(mut state) = STATE.try_lock() else {
         return false;
     };
-    if terrain_overlay::available()
+    if sight::available()
+        && sight_settings::settings().toggle
         && msg == WM_KEYDOWN
         && value == b'T' as usize
         && state.recent(unsafe { GetTickCount() })
@@ -520,7 +520,14 @@ pub fn handle_message(msg: u32, value: usize, flags: isize) -> bool {
         }
         return true;
     }
-    if !state.recent(unsafe { GetTickCount() }) || !state.can_start {
+    if state.sight.on() && msg != WM_RBUTTONDOWN && value == 27 {
+        // Swallow the whole key press, or the game opens its menu as well.
+        if msg == WM_CHAR {
+            state.sight.off();
+        }
+        return true;
+    }
+    if !state.recent(unsafe { GetTickCount() }) || !(state.can_start || state.sight.on()) {
         return false;
     }
     if state.active() && (msg == WM_RBUTTONDOWN || value == 27) {
@@ -531,7 +538,7 @@ pub fn handle_message(msg: u32, value: usize, flags: isize) -> bool {
         return false;
     }
     if matches!(value, 0x48 | 0x68) {
-        if !state.active() {
+        if !state.active() && !state.sight.on() {
             return false;
         }
         if unsafe { GetKeyState(0x11) < 0 || GetKeyState(0x12) < 0 } {
@@ -544,7 +551,7 @@ pub fn handle_message(msg: u32, value: usize, flags: isize) -> bool {
         return true;
     }
     if matches!(value, 0x50 | 0x70) {
-        if !state.active() {
+        if !state.active() && !state.sight.on() {
             return false;
         }
         if unsafe { GetKeyState(0x11) < 0 || GetKeyState(0x12) < 0 } {
@@ -556,7 +563,7 @@ pub fn handle_message(msg: u32, value: usize, flags: isize) -> bool {
         }
         return true;
     }
-    if !matches!(value, 0x54 | 0x74) {
+    if !matches!(value, 0x54 | 0x74) || !state.can_start {
         return false;
     }
     if unsafe { GetKeyState(0x11) < 0 || GetKeyState(0x12) < 0 } {
@@ -1365,6 +1372,7 @@ unsafe fn update(native: Native) {
     let now = unsafe { GetTickCount() };
     let Some(world) = (unsafe { range_world() }) else {
         state.terrain_overlay.clear();
+        state.sight.off();
         state.scene = None;
         state.can_start = false;
         state.cancel();
@@ -1372,6 +1380,7 @@ unsafe fn update(native: Native) {
     };
     let Some(owner) = (unsafe { rd_u32(native.owner_slot) }).filter(|&p| p != 0) else {
         state.terrain_overlay.clear();
+        state.sight.off();
         state.scene = None;
         state.can_start = false;
         state.cancel();
@@ -1379,6 +1388,7 @@ unsafe fn update(native: Native) {
     };
     let Some(terrain) = (unsafe { range_terrain() }) else {
         state.terrain_overlay.clear();
+        state.sight.off();
         state.scene = None;
         state.can_start = false;
         state.cancel();
@@ -1407,23 +1417,9 @@ unsafe fn update(native: Native) {
     state.can_start = command_allowed;
     state.unit_selected = unsafe { rd_u32(world + 0x8a0) } != Some(0);
     let generation = state.generation;
-    if let Some((pixel, since)) = state.terrain_overlay.scan_pick() {
-        if now.wrapping_sub(since) >= SCENE_TIMEOUT_MS {
-            state.terrain_overlay.stop_scan();
-        } else if let Some(aim) = unsafe { cursor(&terrain, generation, pixel, now, Some(since)) } {
-            let scan_origin = trace_source_origin(aim.point, state.source_height);
-            let scan_stance = state.stance;
-            state
-                .terrain_overlay
-                .begin_scan(&terrain, scan_origin, scan_stance);
-        }
-        return;
+    if sight::available() {
+        unsafe { update_sight(native, &mut state, scene, &terrain, now) };
     }
-    unsafe {
-        state
-            .terrain_overlay
-            .scan_frame(&terrain, native, scene.owner)
-    };
     if !state.active() {
         return;
     }
@@ -1475,6 +1471,39 @@ unsafe fn update(native: Native) {
     state.result = Some(result);
     if result.distance_m >= 0.25 {
         unsafe { draw(native, scene.owner, result, now, state.source_height, eye) };
+    }
+}
+
+unsafe fn update_sight(
+    native: Native,
+    state: &mut State,
+    scene: Scene,
+    terrain: &Terrain,
+    now: u32,
+) {
+    static STARTED: AtomicBool = AtomicBool::new(false);
+    if !STARTED.swap(true, Ordering::Relaxed) {
+        state.stance = sight_settings::settings().stance;
+    }
+    if state.sight.poll_key(now) {
+        state.stance = state.stance.next();
+        state.last_trace = None;
+    }
+    if !state.sight.on() {
+        return;
+    }
+    let aim = (state.sight.follows() && focused())
+        .then(client_cursor)
+        .flatten()
+        .and_then(|pixel| unsafe { cursor(terrain, state.generation, pixel, now, None) })
+        .map(|aim| aim.point);
+    let (height, stance) = (state.source_height, state.stance);
+    unsafe {
+        state.sight.frame(scene, terrain, aim, height, stance, now);
+        if sight_settings::settings().check {
+            state.sight.check(native, scene.owner, stance);
+        }
+        state.sight.draw();
     }
 }
 

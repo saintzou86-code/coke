@@ -1269,8 +1269,8 @@ pub extern "system" fn wglSwapBuffers(hdc: Hdc) -> i32 {
         let ph = PHYS_H.load(Ordering::Relaxed);
         if pw > 0 && ph > 0 {
             coke_frame(pw, ph, FPS_CACHED.load(Ordering::Relaxed) as f32 / 10.0);
+            crate::range::draw_sight_status(pw, ph);
             coke_hud(pw, ph, FPS_CACHED.load(Ordering::Relaxed) as f32 / 10.0);
-            crate::range::draw_terrain_status(pw, ph);
         }
     }
 

@@ -22,6 +22,10 @@ lto = true
 codegen-units = 1
 strip = false
 
+# The viewshed kernel is the one place where speed beats DLL size.
+[profile.release.package.coke-sight]
+opt-level = 3
+
 [profile.dev]
 panic = "abort"
 
@@ -29,6 +33,7 @@ panic = "abort"
 # Host ABI shared with the native mods. One definition of `CokeHost` so the
 # proxy and every mod cannot drift apart.
 coke-host = { path = "crates/coke-host" }
+coke-sight = { path = "crates/coke-sight" }
 # Reading the drag-and-drop PROFILES.zip. Deflate only; no compression or
 # encryption support is needed for a release bundle.
 zip = { version = "9.6", default-features = false, features = ["deflate-flate2-zlib-rs"] }

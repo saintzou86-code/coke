@@ -31,6 +31,7 @@ name = "coke"
 version = "0.1.2"
 dependencies = [
  "coke-host",
+ "coke-sight",
  "serde",
  "serde_json",
  "zip",
@@ -38,6 +39,10 @@ dependencies = [
 
 [[package]]
 name = "coke-host"
+version = "0.1.0"
+
+[[package]]
+name = "coke-sight"
 version = "0.1.0"
 
 [[package]]

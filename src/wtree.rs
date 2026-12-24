@@ -485,6 +485,16 @@ pub unsafe fn dump_widget_tree(reason: u32) {
     }
 }
 
+/// Whether a dialog, such as the save-game name box, sits above the battle
+/// screen, which is otherwise the root widget's only child.
+pub unsafe fn dialog_open() -> bool {
+    let children = || unsafe {
+        let root = rd_u32(app_object()? + 0x34)? as usize;
+        Some((rd_u32(root + 0x3c)?, rd_u32(root + 0x40)?))
+    };
+    children().is_some_and(|(begin, end)| end.saturating_sub(begin) > 4)
+}
+
 /// The widget that owns the 3D scene.
 ///
 /// Preferred anchor: the profile's stable scene-owner global. Some builds

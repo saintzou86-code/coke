@@ -36,14 +36,9 @@ terrain chunks with a display list call at RVA `0x0032783c`. The hook sets the
 color from the center of the chunk before calling the cached list. It restores
 the OpenGL color and lighting state after the distant pass.
 
-With `range_terrain_overlay_test=1`, press `Ctrl+Shift+T` while aiming at a
-visible surface. The painter picks the observer from the battle depth buffer
-and scans the map with the native range visibility routine, including building
-and woodland blocking. It traces in time-bounded batches on the render thread
-and submits the completed tile set to the terrain renderer. It starts with
-16 m cells and subdivides them to 8 m within 192 m of the observer. Very
-large maps use coarser cells to stay within the scan limit. A second press or a
-scene change clears the paint. See
-[CONFIG.md](../CONFIG.md#range_terrain_overlay_test) for the switch. The old
-standalone CokeLOS DLL is removed from the release bundle; its source remains
-as a development reference while this integration is validated.
+The line-of-sight tool (`src/range/sight.rs`) replaced a scan that called the
+native trace once per cell on the render thread and painted the result here.
+Frames fell from about 60 to 6 per second while that paint was visible. The
+tool now reads the occluders once, computes the viewshed in
+`crates/coke-sight` on worker threads and tints the finished frame from the
+scene depth. `RANGE_PAINT_TERRAIN` and the test patch still use this painter.

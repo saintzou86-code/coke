@@ -662,6 +662,12 @@ struct ScreenVertex {
 static WORLD_DRAW_LOGGED: AtomicU32 = AtomicU32::new(0);
 pub(crate) struct Restore<F: FnOnce()>(Option<F>);
 
+impl<F: FnOnce()> Restore<F> {
+    pub(crate) fn new(restore: F) -> Self {
+        Self(Some(restore))
+    }
+}
+
 impl<F: FnOnce()> Drop for Restore<F> {
     fn drop(&mut self) {
         if let Some(restore) = self.0.take() {
@@ -717,7 +723,7 @@ unsafe fn default_draw_framebuffer() -> Option<Restore<impl FnOnce()>> {
     Some(Restore(Some(move || unsafe { bind(target, previous) })))
 }
 
-fn buffer_binding_proc() -> usize {
+pub(crate) fn buffer_binding_proc() -> usize {
     let core = gl_proc(b"glBindBuffer\0");
     if core != 0 {
         core
@@ -726,7 +732,11 @@ fn buffer_binding_proc() -> usize {
     }
 }
 
-unsafe fn bind_zero(address: usize, target: u32, binding: u32) -> Option<Restore<impl FnOnce()>> {
+pub(crate) unsafe fn bind_zero(
+    address: usize,
+    target: u32,
+    binding: u32,
+) -> Option<Restore<impl FnOnce()>> {
     if address == 0 {
         return None;
     }

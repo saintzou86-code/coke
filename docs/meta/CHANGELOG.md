@@ -10,6 +10,12 @@ Release notes for the Coke proxy.
 
 ## Unreleased
 
+- Replaced the Ctrl+Shift+T terrain LOS paint with a live line-of-sight tool
+  that follows the cursor. It runs on background threads and shades the frame on
+  the GPU, instead of tracing on the render thread. Hold C for a quick look
+  and press Shift meanwhile to change the observer's stance.
+  Keys, colours and precision are set in `coke\coke-range.ini`.
+  Update the DLL and the profile together.
 - Added a `partial` profile for Final Blitzkrieg Steam 32-bit, including
   CokeRange, terrain LOS paint and Coke Shot.
 - Terrain LOS paint addresses moved from the DLL into the `[range]` block.

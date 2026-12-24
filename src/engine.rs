@@ -672,6 +672,9 @@ pub unsafe extern "system" fn hook_async_key_state(vk: i32) -> i16 {
     unsafe {
         let f: unsafe extern "system" fn(i32) -> i16 = core::mem::transmute(real);
         let state = f(vk);
+        if crate::range::withholds(vk) {
+            return 0;
+        }
         if camera_input_capture() && matches!(vk, 0x51 | 0x45) {
             // Q/E belong to the camera submod while capture is active. Never
             // let the game's configurable native action map turn them into

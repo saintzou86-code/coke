@@ -1,0 +1,11 @@
+[package]
+name = "coke-sight"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Viewshed kernel for CokeRange's line-of-sight tool"
+license = "MIT"
+publish = false
+
+[lib]
+name = "coke_sight"

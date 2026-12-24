@@ -1,18 +1,14 @@
-use super::{
-    CallPatch, Native, Point, STATE, Stance, Terrain, battle_cursor_ray, trace, trace_context,
-    trace_ground,
-};
+use super::{CallPatch, Point, STATE, Terrain, battle_cursor_ray, trace_ground};
 use crate::{
     REAL_GL_COLOR_3F, REAL_GL_DISABLE, REAL_GL_POP_ATTRIB, REAL_GL_PUSH_ATTRIB, log, profile,
     rd_bytes, rd_u32,
 };
-use coke_host::{CokeRangePoint, CokeTerrainTile};
+use coke_host::CokeTerrainTile;
 use std::cell::Cell;
 use std::sync::{
     Arc, OnceLock,
     atomic::{AtomicBool, Ordering},
 };
-use std::time::{Duration, Instant};
 
 const HALF_WIDTH: f32 = 12.0;
 const COLOR_BUFFER_OFFSET: usize = 0x0011_6f44;
@@ -22,10 +18,6 @@ const COLOR_HEIGHT_OFFSET: usize = 0x10;
 const CHUNK_COUNT_OFFSET: usize = 0x24;
 const CHUNKS_OFFSET: usize = 0x94;
 const CHUNK_COLOR_CACHE_OFFSET: usize = 0x6c;
-const MAX_SCAN_CELLS: usize = 65_536;
-const CHUNK_METRES: f32 = 16.0;
-const DETAILED_RADIUS: f32 = 192.0;
-const SCAN_FRAME_BUDGET: Duration = Duration::from_millis(2);
 
 const BLUE: [f32; 3] = [0.40, 0.45, 1.0];
 const RED: [f32; 3] = [1.0, 0.27, 0.22];
@@ -56,36 +48,6 @@ pub(super) struct Overlay {
     revision: u32,
     painted: Option<Arc<Paint>>,
     prepared: Option<(usize, u32)>,
-    scan_pick: Option<(Point, u32)>,
-    scan: Option<Scan>,
-    scan_active: bool,
-    summary: Option<ScanSummary>,
-}
-
-#[derive(Clone, Copy, PartialEq, Eq)]
-pub(super) enum HudStatus {
-    Picking,
-    Scanning(usize),
-    Ready(ScanSummary),
-}
-
-#[derive(Clone, Copy, Default, PartialEq, Eq)]
-pub(super) struct ScanSummary {
-    pub(super) visible: usize,
-    pub(super) sampled: usize,
-    pub(super) tiles: usize,
-}
-
-struct Scan {
-    origin: CokeRangePoint,
-    stance: Stance,
-    columns: usize,
-    rows: usize,
-    step: f32,
-    next: usize,
-    started: Instant,
-    tiles: Vec<CokeTerrainTile>,
-    summary: ScanSummary,
 }
 
 struct Patch {
@@ -109,10 +71,6 @@ impl Overlay {
             revision: 0,
             painted: None,
             prepared: None,
-            scan_pick: None,
-            scan: None,
-            scan_active: false,
-            summary: None,
         }
     }
 
@@ -124,158 +82,7 @@ impl Overlay {
         self.requested = None;
         self.patch = None;
         self.tiles.clear();
-        self.scan_pick = None;
-        self.scan = None;
-        self.scan_active = false;
-        self.summary = None;
         self.revision = self.revision.wrapping_add(1);
-    }
-
-    pub(super) fn start_scan(&mut self, pixel: Point, now: u32) {
-        self.scan_active = true;
-        self.scan_pick = Some((pixel, now));
-    }
-
-    pub(super) fn stop_scan(&mut self) -> bool {
-        let active = self.scan_active;
-        if active {
-            self.clear();
-        }
-        active
-    }
-
-    pub(super) fn scan_pick(&self) -> Option<(Point, u32)> {
-        self.scan_pick
-    }
-
-    pub(super) fn hud_status(&self) -> Option<HudStatus> {
-        if self.scan_pick.is_some() {
-            Some(HudStatus::Picking)
-        } else if let Some(scan) = self.scan.as_ref() {
-            Some(HudStatus::Scanning(
-                scan.next * 100 / (scan.columns * scan.rows),
-            ))
-        } else {
-            self.summary.map(HudStatus::Ready)
-        }
-    }
-
-    pub(super) fn begin_scan(&mut self, terrain: &Terrain, origin: CokeRangePoint, stance: Stance) {
-        self.scan_pick = None;
-        let mut step = CHUNK_METRES;
-        loop {
-            let columns = (terrain.world_w / step).ceil() as usize;
-            let rows = (terrain.world_h / step).ceil() as usize;
-            if columns.saturating_mul(rows) <= MAX_SCAN_CELLS {
-                self.scan = Some(Scan {
-                    origin,
-                    stance,
-                    columns,
-                    rows,
-                    step,
-                    next: 0,
-                    started: Instant::now(),
-                    tiles: Vec::new(),
-                    summary: ScanSummary::default(),
-                });
-                log(&format!(
-                    "cokerange: scanning native LOS at {:.2}, {:.2}, {:.2} ({columns}x{rows})",
-                    origin.x, origin.y, origin.z
-                ));
-                return;
-            }
-            step *= 2.0;
-        }
-    }
-
-    pub(super) unsafe fn scan_frame(&mut self, terrain: &Terrain, native: Native, owner: usize) {
-        let Some(scan) = self.scan.as_mut() else {
-            return;
-        };
-        let Some(context) = (unsafe { trace_context(owner) }) else {
-            return;
-        };
-        let start = Instant::now();
-        let height_ptr = terrain.height_ptr as *const f32;
-        let height_count = terrain.grid_w as usize * terrain.grid_h as usize;
-        let direct_heights =
-            unsafe { crate::coke::mod_span(height_ptr, height_count, false) }.is_some();
-        let cells = scan.columns * scan.rows;
-        // Use the live engine context on the battle render thread. Yield
-        // between batches so a large map does not stall a single frame.
-        while scan.next < cells {
-            let row = scan.next / scan.columns;
-            let column = scan.next % scan.columns;
-            let x0 = column as f32 * scan.step;
-            let y0 = row as f32 * scan.step;
-            let x1 = (x0 + scan.step).min(terrain.world_w);
-            let y1 = (y0 + scan.step).min(terrain.world_h);
-            let xm = (x0 + x1) * 0.5;
-            let ym = (y0 + y1) * 0.5;
-            let detailed = scan.step == CHUNK_METRES
-                && (xm - scan.origin.x).powi(2) + (ym - scan.origin.y).powi(2)
-                    <= DETAILED_RADIUS * DETAILED_RADIUS;
-            let children = [
-                (x0, y0, xm, ym),
-                (xm, y0, x1, ym),
-                (x0, ym, xm, y1),
-                (xm, ym, x1, y1),
-            ];
-            let area = [(x0, y0, x1, y1)];
-            for &(x0, y0, x1, y1) in if detailed { &children[..] } else { &area[..] } {
-                let x = (x0 + x1) * 0.5;
-                let y = (y0 + y1) * 0.5;
-                let target = CokeRangePoint {
-                    x,
-                    y,
-                    z: if direct_heights {
-                        crate::los::interpolate_terrain_height(terrain, x, y, |index| unsafe {
-                            height_ptr.add(index).read()
-                        })
-                    } else {
-                        unsafe { super::terrain_height(terrain, x, y) }
-                    },
-                };
-                let visible =
-                    u32::from(unsafe { trace(native, context, scan.origin, scan.stance, target) });
-                scan.summary.sampled += 1;
-                scan.summary.visible += visible as usize;
-                if let Some(last) = scan.tiles.last_mut()
-                    && last.visible == visible
-                    && last.y0 == y0
-                    && last.y1 == y1
-                    && last.x1 == x0
-                {
-                    last.x1 = x1;
-                } else {
-                    scan.tiles.push(CokeTerrainTile {
-                        x0,
-                        y0,
-                        x1,
-                        y1,
-                        visible,
-                    });
-                }
-            }
-            scan.next += 1;
-            if scan.next.is_multiple_of(4) && start.elapsed() >= SCAN_FRAME_BUDGET {
-                break;
-            }
-        }
-        if scan.next == cells {
-            let tiles = core::mem::take(&mut scan.tiles);
-            let summary = ScanSummary {
-                tiles: tiles.len(),
-                ..scan.summary
-            };
-            log(&format!(
-                "cokerange: LOS scan finished in {} ms",
-                scan.started.elapsed().as_millis()
-            ));
-            self.scan = None;
-            self.set_tiles(terrain.map, terrain.world_w, terrain.world_h, tiles);
-            self.summary = Some(summary);
-        }
     }
 
     pub(super) fn set_tiles(
@@ -290,7 +97,6 @@ impl Overlay {
         self.world_w = world_w;
         self.world_h = world_h;
         self.tiles = tiles;
-        self.summary = None;
         self.revision = self.revision.wrapping_add(1);
         log(&format!(
             "cokerange: LOS terrain paint tiles={}",
