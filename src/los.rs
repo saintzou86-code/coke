@@ -1159,9 +1159,14 @@ pub unsafe fn camera_apply_command(cmd: &CokeCameraCommand) -> bool {
     }
 }
 
+const CAMERA_BYTES: usize = 0x120;
+/// Set once the camera's culling planes match its view. Every native setter
+/// clears it; otherwise a turned camera keeps culling for the old direction.
+const CULLING_PLANES_VALID: usize = 0x11c;
+
 unsafe fn write_controller_camera_fields(ptr: usize, cam: &Camera) -> bool {
     unsafe {
-        if ptr < 0x10000 || !committed(ptr, 0x100) {
+        if ptr < 0x10000 || !committed(ptr, CAMERA_BYTES) {
             return false;
         }
         let relative_height = if rd_u32(ptr + 0xf8).unwrap_or(0) != 0 {
@@ -1175,7 +1180,7 @@ unsafe fn write_controller_camera_fields(ptr: usize, cam: &Camera) -> bool {
         let mut old = 0u32;
         if VirtualProtect(
             ptr as *mut core::ffi::c_void,
-            0x100,
+            CAMERA_BYTES,
             PAGE_READWRITE,
             &mut old,
         ) == 0
@@ -1195,8 +1200,17 @@ unsafe fn write_controller_camera_fields(ptr: usize, cam: &Camera) -> bool {
         if let Some(height) = relative_height {
             core::ptr::write_unaligned((ptr + 0xf0) as *mut f32, height);
         }
+        let planes_valid = (ptr + CULLING_PLANES_VALID) as *mut u8;
+        if planes_valid.read() == 1 {
+            planes_valid.write(0);
+        }
         let mut ignored = 0u32;
-        VirtualProtect(ptr as *mut core::ffi::c_void, 0x100, old, &mut ignored);
+        VirtualProtect(
+            ptr as *mut core::ffi::c_void,
+            CAMERA_BYTES,
+            old,
+            &mut ignored,
+        );
         controller_camera_with_ptr().is_some_and(|(current, actual)| {
             current == ptr
                 && (actual.pos.x - cam.pos.x).abs() < 0.05
